@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Акт осмотра по форме застройщика · Эксперт Новострой</title>
+<style>
+:root{
+  --brand:#424C5C;
+  --accent:#5D8CA3;
+  --text:#263241;
+  --muted:#667386;
+  --soft:#F6F8FB;
+  --line:#E2E7EF;
+  --white:#fff;
+  --ok:#2F7A52;
+  --ok-bg:#EAF7F0;
+  --warn:#6B4B00;
+  --warn-bg:#FFF8EA;
+  --warn-line:#D9B56A;
+  --shadow:0 12px 35px rgba(38,50,65,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EEF2F7;color:var(--text);font-family:Arial, Helvetica, sans-serif;line-height:1.45}
+button,input,a{font-family:inherit}
+.page{max-width:1180px;margin:0 auto;padding:28px 18px 90px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.hero{padding:28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-110px;bottom:-170px;width:420px;height:420px;background:radial-gradient(circle, rgba(93,138,163,.16), rgba(93,138,163,0) 70%);pointer-events:none}
+.header{display:grid;grid-template-columns:245px 1fr;gap:34px;align-items:center;position:relative;z-index:1}
+.logo img{max-width:220px;display:block;height:auto}
+.logo-fallback{color:var(--brand);font-size:25px;font-weight:800;display:none}
+.title{text-align:right}
+.title h1{margin:0;color:var(--brand);font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.title p{margin:10px 0 0;color:var(--muted);font-size:17px}
+.actions{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch;position:relative;z-index:1}
+.action-tile{border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:center;min-height:106px;border:1px solid var(--line);text-align:left}
+button.action-tile{cursor:pointer}
+.action-tile--blue{background:#F3F8FC;border-color:#C9DAE8;color:var(--accent);font-size:18px;font-weight:800}
+.action-tile--blue small{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.action-tile--warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn);font-size:18px;font-weight:800}
+.action-tile--warn small{display:block;margin-top:8px;font-size:13px;font-weight:600;color:#8b6a2a}
+.action-tile--counter{background:var(--soft)}
+.counter-line{display:flex;align-items:flex-end;gap:8px;color:var(--brand);font-weight:800;line-height:1}
+.counter-line .count-num{font-size:32px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+.counter-line .count-total{font-size:22px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+.counter-label{margin-top:8px;font-size:14px;color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:12px;margin-top:22px;padding:18px}
+.search{border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;color:var(--text);min-width:0}
+.toggle-btn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font-weight:750;color:var(--brand);cursor:pointer}
+.rooms{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.room-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.room-card summary{cursor:pointer;list-style:none;padding:20px 24px;color:var(--brand);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.room-card summary::-webkit-details-marker{display:none}
+.room-card summary em{font-style:normal;color:var(--muted);font-size:14px;font-weight:650}
+.room-body{padding:0 24px 22px}
+.construct-block{padding-top:22px}
+.construct-block h3{margin:0 0 12px;color:var(--brand);font-size:18px;display:flex;align-items:center;gap:10px}
+.construct-block h3 span{font-size:12px;background:var(--soft);border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:999px}
+.defects-list{display:grid;gap:12px}
+.defect-card{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;transition:.18s ease;position:relative}
+.defect-card.copied{background:var(--ok-bg);border-color:#B8DFC7}
+.defect-card.hidden,.defect-card.search-hidden{display:none}
+.defect-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.defect-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.defect-number{color:var(--brand);font-weight:900;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:13px}
+.app-point{color:var(--muted);background:#F9FAFC;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px}
+.photo-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--accent);background:#F3F8FC;border:1px solid #C9DAE8;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.photo-btn:hover{background:#EAF3F8}
+.copy-btn{border:1px solid #C9DAE8;background:#F3F8FC;color:var(--accent);font-weight:850;border-radius:12px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:#EAF3F8}
+.defect-card.copied .copy-btn{background:var(--ok);border-color:var(--ok);color:#fff}
+.defect-text{font-size:16px;color:var(--text);user-select:text}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#263241;color:#fff;padding:12px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s ease;z-index:200;font-weight:750}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(38,50,65,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal.open{display:flex}
+.modal-card{width:min(920px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 24px 80px rgba(38,50,65,.28);border:1px solid var(--line)}
+.modal-card--warm{border-color:var(--warn-line)}
+.modal-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:2}
+.modal-card--warm .modal-head{background:var(--warn-bg);border-bottom-color:var(--warn-line)}
+.modal-head h2{margin:0;color:var(--brand);font-size:24px}
+.modal-card--warm .modal-head h2{color:var(--warn)}
+.close{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:24px;line-height:1;color:var(--brand)}
+.modal-body{padding:22px}
+.video{aspect-ratio:16/9;background:linear-gradient(135deg,#EEF3F7,#F9FAFC);border:1px dashed #C9DAE8;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:18px;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}
+.step b{display:block;color:var(--brand);margin-bottom:6px}
+.explain-body p{margin:0 0 14px}
+.explain-body .lead{font-size:20px;font-weight:800;color:var(--warn)}
+.explain-body .sublead{font-style:italic}
+.explain-point{margin-top:18px;padding-top:18px;border-top:1px solid #F0D8A4}
+.explain-point:first-of-type{margin-top:0;padding-top:0;border-top:none}
+.explain-point h3{margin:0 0 10px;font-size:18px;color:var(--brand)}
+.back-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:999px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:900;box-shadow:0 10px 22px rgba(38,50,65,.22);z-index:50}
+.mobile-bar,.desktop-float{display:none}
+.desktop-float{position:fixed;right:18px;bottom:18px;width:245px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px rgba(38,50,65,.18);padding:12px;z-index:60}
+.desktop-float .mini-counter{font-weight:850;color:var(--brand);margin-bottom:10px}
+.desktop-float .mini-counter .count-num{font-size:24px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+.desktop-float .mini-counter .count-total{font-size:16px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+.desktop-float button{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #C9DAE8;background:#F3F8FC;color:var(--accent);font-weight:800;cursor:pointer}
+@media(max-width:900px){
+  .header,.actions,.toolbar,.steps{grid-template-columns:1fr}
+  .title{text-align:left}
+  .title h1{font-size:32px}
+  .page{padding:14px 12px 86px}
+  .hero,.toolbar{padding:20px}
+  .room-card summary{font-size:21px;padding:18px 20px}
+  .room-body{padding:0 16px 18px}
+  .defect-top{display:block}
+  .copy-btn{margin-top:10px;width:100%}
+  .counter{min-width:0}
+  .mobile-bar{display:grid;grid-template-columns:1fr auto;gap:10px;position:fixed;left:10px;right:10px;bottom:10px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px rgba(38,50,65,.18);padding:10px;z-index:60}
+  .mobile-bar .mini-counter{font-weight:850;color:var(--brand);align-self:center;padding-left:8px}
+  .mobile-bar .mini-counter .count-num{font-size:22px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+  .mobile-bar .mini-counter .count-total{font-size:15px;font-weight:800;font-family:Arial, Helvetica, sans-serif}
+  .mobile-bar button{padding:10px 12px;border-radius:12px;border:1px solid #C9DAE8;background:#F3F8FC;color:var(--accent);font-weight:800}
+  .back-top{display:none}
+}
+@media(min-width:901px){
+  .desktop-float{display:block}
+}
+@media print{
+  .actions,.toolbar,.copy-btn,.photo-btn,.modal,.mobile-bar,.desktop-float,.back-top{display:none!important}
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .card,.room-card,.defect-card{box-shadow:none}
+}
+
+/* v3 author version */
+.workflow-note{margin-top:14px;padding:14px 16px;border:1px solid #C9DAE8;background:#F3F8FC;color:#456F86;border-radius:16px;position:relative;z-index:1}
+.workflow-note b{color:#424C5C}
+.room-nav{margin-top:22px;padding:18px}
+.room-nav-title{color:#424C5C;font-weight:850;margin-bottom:12px}
+.room-chips{display:flex;flex-wrap:wrap;gap:10px}
+.room-chips a{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:999px;border:1px solid #C9DAE8;background:#F3F8FC;color:#5D8CA3;font-weight:800;text-decoration:none}
+.room-chips a:hover{background:#EAF3F8}
+.room-card summary em{background:#F6F8FB;border:1px solid #E2E7EF;border-radius:999px;padding:5px 10px}
+.guide-callout{margin:0 0 18px;border:1px solid #B8DFC7;background:#EAF7F0;color:#214C35;border-radius:18px;padding:16px}
+.guide-callout b{color:#2F7A52}
+.defect-card{border-left:4px solid transparent}
+.defect-card.copied{border-left-color:#2F7A52}
+.defect-card.copied .defect-number{background:#fff;border-color:#B8DFC7;color:#2F7A52}
+.desktop-float{width:270px}
+.desktop-float button{margin-top:6px}
+@media(max-width:900px){
+  .workflow-note{margin-top:12px}
+  .room-nav{padding:16px}
+  .room-chips{display:grid;grid-template-columns:1fr}
+  .room-chips a{justify-content:flex-start}
+  .room-card summary{display:grid;grid-template-columns:1fr;align-items:start}
+  .room-card summary em{width:max-content;margin-top:8px}
+}
+
+/* v4 fixes */
+.float-actions{
+  display:grid;
+  grid-template-columns:1fr 42px;
+  gap:8px;
+  align-items:center;
+}
+.float-actions button,
+.mobile-actions button{
+  margin-top:0 !important;
+}
+.float-up,
+.mobile-up{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  border:1px solid #C9DAE8;
+  background:#F3F8FC;
+  color:#5D8CA3;
+  font-weight:900;
+  font-size:20px;
+  text-decoration:none;
+  line-height:1;
+}
+.float-up:hover,
+.mobile-up:hover{
+  background:#EAF3F8;
+  text-decoration:none;
+}
+.mobile-actions{
+  display:grid;
+  grid-template-columns:1fr 42px;
+  gap:8px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .mobile-bar{
+    grid-template-columns:1fr auto !important;
+  }
+  .mobile-actions button{
+    font-size:13px;
+    padding:10px 11px !important;
+  }
+}
+</style>
+</head>
+<body id="top">
+<main class="page">
+<section class="hero card">
+<div class="header">
+<div class="logo">
+<img alt="Эксперт Новострой" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" src="assets/logo.png"/>
+<div class="logo-fallback">Эксперт Новострой</div>
+</div>
+<div class="title">
+<h1>Акт осмотра по форме застройщика</h1>
+<p>Инструмент для быстрого переноса замечаний в приложение или личный кабинет застройщика.</p>
+</div>
+</div>
+<div class="actions">
+<button class="action-tile action-tile--blue" id="openGuide" type="button">Инструкция<small>Пошагово: как переносить замечания в приложение застройщика.</small></button>
+<button class="action-tile action-tile--warn" id="openExplain" type="button">Пояснения по помещениям<small>Почему кухня и гостиная могут объединяться в одном помещении.</small></button>
+<div class="action-tile action-tile--counter">
+<div class="counter-line"><span class="count-num" id="copiedCount">0</span><span class="count-total">из 93</span></div>
+<div class="counter-label">замечаний скопировано</div>
+</div>
+</div>
+</section>
+<section class="toolbar card">
+<input class="search" id="search" placeholder="Поиск по замечаниям и помещениям" type="search"/>
+<button class="toggle-btn" id="hideCopied" type="button">Скрыть скопированные</button>
+<button class="toggle-btn" id="resetCopied" type="button">Сбросить отметки</button>
+</section>
+<section class="room-nav card" id="room-nav"><div class="room-nav-title">Быстрый переход к помещению</div><div class="room-chips"><a href="#room-1">Коридор (5.3 м²)</a><a href="#room-2">Комната (19.1 м²)</a><a href="#room-3">Балкон (0.8 м²)</a><a href="#room-4">Санузел (4.3 м²)</a><a href="#room-5">Кухня (19.1 м²)</a></div></section><section class="rooms" id="rooms">
+<details class="room-card" id="room-1" open="">
+<summary><span>Коридор (5.3 м²)</span><em data-room-counter="1">0 из 17 скопировано</em></summary>
+<div class="room-body">
+<section class="construct-block">
+<h3>ДВЕРИ <span>9</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ДВЕРИ" data-id="1" data-room="Коридор (5.3 м²)" data-text="Люфт дверного полотна входной двери в закрытом состоянии (ГОСТ 31173-2016 п.5.3.3, п.5.5.4, п.5.5.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№1</span>
+<span class="app-point">Входные двери регулировка</span>
+</div>
+<button class="copy-btn" data-copy-id="1" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверного полотна входной двери в закрытом состоянии (ГОСТ 31173-2016 п.5.3.3, п.5.5.4, п.5.5.5)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="2" data-room="Коридор (5.3 м²)" data-text="Люфт дверной ручки входной двери (ГОСТ 538-2014, п.5.3.2-п.5.3.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№2</span>
+<span class="app-point">Входные двери несоответствие фурнитуры</span>
+</div>
+<button class="copy-btn" data-copy-id="2" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверной ручки входной двери (ГОСТ 538-2014, п.5.3.2-п.5.3.3)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="3" data-room="Коридор (5.3 м²)" data-text="Механические повреждения или следы коррозии фурнитуры: петли, ручки, замки, стопоры входной двери (ГОСТ 31173-2016: п.5.5.6; ГОСТ 538-2001 п.5.6.4)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№3</span>
+<a class="photo-btn" download="photo_3.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Входные двери несоответствие фурнитуры</span>
+</div>
+<button class="copy-btn" data-copy-id="3" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Механические повреждения или следы коррозии фурнитуры: петли, ручки, замки, стопоры входной двери (ГОСТ 31173-2016: п.5.5.6; ГОСТ 538-2001 п.5.6.4)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="4" data-room="Коридор (5.3 м²)" data-text="Некорректное примыкание дверных доборов или наличников входной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№4</span>
+<span class="app-point">Входные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="4" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректное примыкание дверных доборов или наличников входной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="5" data-room="Коридор (5.3 м²)" data-text="Неукомплектованность фурнитуры дверного блока входной двери: отсутствует замок, ручка или фиксатор (ГОСТ 538-2014 п.5.9.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№5</span>
+<span class="app-point">Входные двери несоответствие фурнитуры</span>
+</div>
+<button class="copy-btn" data-copy-id="5" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Неукомплектованность фурнитуры дверного блока входной двери: отсутствует замок, ручка или фиксатор (ГОСТ 538-2014 п.5.9.1)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="6" data-room="Коридор (5.3 м²)" data-text="Отклонение дверного блока входной двери от вертикали более 1,5 мм на 1м длины, более 3 мм на высоту изделия (ГОСТ 31173—2016 п.Г.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№6</span>
+<span class="app-point">Входные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="6" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение дверного блока входной двери от вертикали более 1,5 мм на 1м длины, более 3 мм на высоту изделия (ГОСТ 31173—2016 п.Г.6)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="7" data-room="Коридор (5.3 м²)" data-text="Механические повреждения входной двери: царапины, сколы, вмятины, трещины (ГОСТ 31173-2016 п.5.6.6-п.5.6.7)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№7</span>
+<span class="app-point">Входные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="7" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Механические повреждения входной двери: царапины, сколы, вмятины, трещины (ГОСТ 31173-2016 п.5.6.6-п.5.6.7)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="8" data-room="Коридор (5.3 м²)" data-text="Загрязнение дверного блока входной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019, п.7.11)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№8</span>
+<a class="photo-btn" download="photo_8.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Входные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="8" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение дверного блока входной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019, п.7.11)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="9" data-room="Коридор (5.3 м²)" data-text="Ночной замок не работает">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№9</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="9" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Ночной замок не работает</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОЛ <span>3</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОЛ" data-id="10" data-room="Коридор (5.3 м²)" data-text="Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№10</span>
+<span class="app-point">Пол. Порожки сколы/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="10" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="11" data-room="Коридор (5.3 м²)" data-text="Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№11</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="11" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="12" data-room="Коридор (5.3 м²)" data-text="Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№12</span>
+<a class="photo-btn" download="photo_12.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="12" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОТОЛОК <span>2</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="13" data-room="Коридор (5.3 м²)" data-text="Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№13</span>
+<span class="app-point">Потолок. Непрокрас/Загрязнение</span>
+</div>
+<button class="copy-btn" data-copy-id="13" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</div>
+</article>
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="14" data-room="Коридор (5.3 м²)" data-text="Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№14</span>
+<span class="app-point">Потолок. Плинтус/Молдинг</span>
+</div>
+<button class="copy-btn" data-copy-id="14" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>СТЕНА <span>3</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="СТЕНА" data-id="15" data-room="Коридор (5.3 м²)" data-text="Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№15</span>
+<span class="app-point">Стена. Обои повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="15" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="16" data-room="Коридор (5.3 м²)" data-text="Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№16</span>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="16" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="17" data-room="Коридор (5.3 м²)" data-text="Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№17</span>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="17" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+</div>
+</section>
+</div>
+</details>
+<details class="room-card" id="room-2" open="">
+<summary><span>Комната (19.1 м²)</span><em data-room-counter="2">0 из 30 скопировано</em></summary>
+<div class="room-body">
+<section class="construct-block">
+<h3>ДВЕРИ <span>8</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ДВЕРИ" data-id="18" data-room="Комната (19.1 м²)" data-text="Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№18</span>
+<span class="app-point">Межкомнатные двери несоответствие фурнитуры</span>
+</div>
+<button class="copy-btn" data-copy-id="18" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="19" data-room="Комната (19.1 м²)" data-text="Люфт дверного полотна межкомнатной двери в закрытом состоянии (ГОСТ 475-2016 п.5.7.4, п.5.4.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№19</span>
+<a class="photo-btn" download="photo_19.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="19" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверного полотна межкомнатной двери в закрытом состоянии (ГОСТ 475-2016 п.5.7.4, п.5.4.2)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="20" data-room="Комната (19.1 м²)" data-text="Загрязнение дверного блока межкомнатной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№20</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="20" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение дверного блока межкомнатной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="21" data-room="Комната (19.1 м²)" data-text="Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№21</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="21" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="22" data-room="Комната (19.1 м²)" data-text="Зазоры в местах неподвижных соединений элементов дверного блока межкомнатной двери более 0,3 мм (ГОСТ 475-2016 п.5.3.7)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№22</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="22" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Зазоры в местах неподвижных соединений элементов дверного блока межкомнатной двери более 0,3 мм (ГОСТ 475-2016 п.5.3.7)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="23" data-room="Комната (19.1 м²)" data-text="Не закреплены доборы, наличники и дверные коробки межкомнатной двери (ГОСТ 475-2016 п.5.4.8)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№23</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="23" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Не закреплены доборы, наличники и дверные коробки межкомнатной двери (ГОСТ 475-2016 п.5.4.8)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="24" data-room="Комната (19.1 м²)" data-text="Некорректное примыкание дверных доборов или наличников межкомнатной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№24</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="24" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректное примыкание дверных доборов или наличников межкомнатной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="25" data-room="Комната (19.1 м²)" data-text="В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№25</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="25" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1 <span>8</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="26" data-room="Комната (19.1 м²)" data-text="Дефекты на ПВХ-профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 30673-2013 п.4.2.8; ГОСТ 30674—2023 п.5.4.7)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№26</span>
+<span class="app-point">Оконный/балконный блок. Блок повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="26" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Дефекты на ПВХ-профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 30673-2013 п.4.2.8; ГОСТ 30674—2023 п.5.4.7)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="27" data-room="Комната (19.1 м²)" data-text="Угловые и Т-образные соединения профилей не герметичны, зазоры более 0,6мм (ГОСТ 30674—2023 п.5.2.4)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№27</span>
+<span class="app-point">Оконный/балконный блок. Блок повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="27" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Угловые и Т-образные соединения профилей не герметичны, зазоры более 0,6мм (ГОСТ 30674—2023 п.5.2.4)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="28" data-room="Комната (19.1 м²)" data-text="Некорректный монтаж штапика оконного блока: щели или уступы между смежными изделиями (ГОСТ 30674—2023 п.5.3.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№28</span>
+<a class="photo-btn" download="photo_28.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Оконный/балконный блок. Блок повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="28" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж штапика оконного блока: щели или уступы между смежными изделиями (ГОСТ 30674—2023 п.5.3.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="29" data-room="Комната (19.1 м²)" data-text="Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№29</span>
+<span class="app-point">Оконный/балконный блок. Стеклопакет/трещина/окалины</span>
+</div>
+<button class="copy-btn" data-copy-id="29" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="30" data-room="Комната (19.1 м²)" data-text="Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№30</span>
+<span class="app-point">Оконный/балконный блок. Загрязнение</span>
+</div>
+<button class="copy-btn" data-copy-id="30" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="31" data-room="Комната (19.1 м²)" data-text="Нарушена герметичность внутреннего монтажного шва оконного блока (ГОСТ 30971—2012 п.5.1.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№31</span>
+<span class="app-point">Оконный/балконный блок. Продувание/несоответствие утепление</span>
+</div>
+<button class="copy-btn" data-copy-id="31" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Нарушена герметичность внутреннего монтажного шва оконного блока (ГОСТ 30971—2012 п.5.1.2)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="32" data-room="Комната (19.1 м²)" data-text="Отсутствует внешний слой герметизации монтажного шва оконного блока: ПСУЛ, герметик или нащельник (ГОСТ 30971-2012 п.А.2.1-А.2.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№32</span>
+<span class="app-point">Оконный/балконный блок. Продувание/несоответствие утепление</span>
+</div>
+<button class="copy-btn" data-copy-id="32" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует внешний слой герметизации монтажного шва оконного блока: ПСУЛ, герметик или нащельник (ГОСТ 30971-2012 п.А.2.1-А.2.6)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="33" data-room="Комната (19.1 м²)" data-text="Отсутствуют или некорректно установлены элементы лицевой фурнитуры (ГОСТ 23166—2024 п.5.6.6.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№33</span>
+<span class="app-point">Оконный/балконный блок. Фурнитура несоответствие/отсутствие</span>
+</div>
+<button class="copy-btn" data-copy-id="33" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствуют или некорректно установлены элементы лицевой фурнитуры (ГОСТ 23166—2024 п.5.6.6.1)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОЛ <span>6</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОЛ" data-id="34" data-room="Комната (19.1 м²)" data-text="Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№34</span>
+<a class="photo-btn" download="photo_34.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Пол. Порожки сколы/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="34" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="35" data-room="Комната (19.1 м²)" data-text="Наличие зазора между напольным плинтусом и стеной (СП 71.13330.2017 п. 8.14.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№35</span>
+<span class="app-point">Пол. Плинтус/молдинг</span>
+</div>
+<button class="copy-btn" data-copy-id="35" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Наличие зазора между напольным плинтусом и стеной (СП 71.13330.2017 п. 8.14.1)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="36" data-room="Комната (19.1 м²)" data-text="Загрязнение поверхности пола: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№36</span>
+<span class="app-point">Пол или Сантехника. Клининг</span>
+</div>
+<button class="copy-btn" data-copy-id="36" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение поверхности пола: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="37" data-room="Комната (19.1 м²)" data-text="Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№37</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="37" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="38" data-room="Комната (19.1 м²)" data-text="Нарушение маскировки примыкания напольного покрытия к трубам отопления (СП 73.13330.2016 п.4.4; СП 71.13330.2017 п.8.10.14)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№38</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="38" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Нарушение маскировки примыкания напольного покрытия к трубам отопления (СП 73.13330.2016 п.4.4; СП 71.13330.2017 п.8.10.14)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="39" data-room="Комната (19.1 м²)" data-text="Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№39</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="39" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОТОЛОК <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="40" data-room="Комната (19.1 м²)" data-text="Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№40</span>
+<span class="app-point">Потолок. Плинтус/Молдинг</span>
+</div>
+<button class="copy-btn" data-copy-id="40" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ОТОПЛЕНИЕ 1 <span>3</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ОТОПЛЕНИЕ 1" data-id="41" data-room="Комната (19.1 м²)" data-text="Загрязнение или непрокрас трубопровода отопления (ГОСТ 31311—2022 п. 10.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№41</span>
+<span class="app-point">Отопление. Трубы ЦО непрокрас</span>
+</div>
+<button class="copy-btn" data-copy-id="41" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение или непрокрас трубопровода отопления (ГОСТ 31311—2022 п. 10.3)</div>
+</article>
+<article class="defect-card" data-construct="ОТОПЛЕНИЕ 1" data-id="42" data-room="Комната (19.1 м²)" data-text="Вертикальные трубопроводы имеют отклонение от вертикали более чем 2 мм на 1 м длины (СП 73.13330-2016 п.6.1.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№42</span>
+<span class="app-point">Отопление. Трубы ЦО непрокрас</span>
+</div>
+<button class="copy-btn" data-copy-id="42" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Вертикальные трубопроводы имеют отклонение от вертикали более чем 2 мм на 1 м длины (СП 73.13330-2016 п.6.1.5)</div>
+</article>
+<article class="defect-card" data-construct="ОТОПЛЕНИЕ 1" data-id="43" data-room="Комната (19.1 м²)" data-text="Отсутствует отопление">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№43</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="43" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует отопление</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>СТЕНА <span>4</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="СТЕНА" data-id="44" data-room="Комната (19.1 м²)" data-text="Внутренний откос имеет механические дефекты: трещины, царапины, шагрень, сколы, загрязнение, щели (СП 71.13330.2017 п.7.5.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№44</span>
+<span class="app-point">Оконные откосы несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="44" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Внутренний откос имеет механические дефекты: трещины, царапины, шагрень, сколы, загрязнение, щели (СП 71.13330.2017 п.7.5.5)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="45" data-room="Комната (19.1 м²)" data-text="Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№45</span>
+<span class="app-point">Стена. Обои повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="45" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="46" data-room="Комната (19.1 м²)" data-text="Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№46</span>
+<a class="photo-btn" download="photo_46.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="46" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="47" data-room="Комната (19.1 м²)" data-text="Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№47</span>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="47" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+</div>
+</section>
+</div>
+</details>
+<details class="room-card" id="room-3" open="">
+<summary><span>Балкон (0.8 м²)</span><em data-room-counter="3">0 из 2 скопировано</em></summary>
+<div class="room-body">
+<section class="construct-block">
+<h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1 <span>2</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="48" data-room="Балкон (0.8 м²)" data-text="Некорректный уплотнитель на створке, раме или стеклопакете оконного блока (ГОСТ 30674—2023 Д.7.1; ГОСТ 23166—2024 п.5.6.5.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№48</span>
+<span class="app-point">Оконный/балконный блок. Продувание/несоответствие утепление</span>
+</div>
+<button class="copy-btn" data-copy-id="48" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный уплотнитель на створке, раме или стеклопакете оконного блока (ГОСТ 30674—2023 Д.7.1; ГОСТ 23166—2024 п.5.6.5.6)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="49" data-room="Балкон (0.8 м²)" data-text="Дефекты на алюминиевом профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 21519-2022 п.5.2.23; п.5.2.25)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№49</span>
+<span class="app-point">Оконный/балконный блок. Блок повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="49" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Дефекты на алюминиевом профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 21519-2022 п.5.2.23; п.5.2.25)</div>
+</article>
+</div>
+</section>
+</div>
+</details>
+<details class="room-card" id="room-4" open="">
+<summary><span>Санузел (4.3 м²)</span><em data-room-counter="4">0 из 22 скопировано</em></summary>
+<div class="room-body">
+<section class="construct-block">
+<h3>САНТЕХНИКА <span>3</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="САНТЕХНИКА" data-id="50" data-room="Санузел (4.3 м²)" data-text="Не герметизирован или некорректно загерметизирован стык унитаза, ванны или раковины с покрытием финишной отделки">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№50</span>
+<span class="app-point">Сантехника. Ванна/туалет/раковина - несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="50" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Не герметизирован или некорректно загерметизирован стык унитаза, ванны или раковины с покрытием финишной отделки</div>
+</article>
+<article class="defect-card" data-construct="САНТЕХНИКА" data-id="51" data-room="Санузел (4.3 м²)" data-text="Отсутствует горячее водоснабжение">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№51</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="51" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует горячее водоснабжение</div>
+</article>
+<article class="defect-card" data-construct="САНТЕХНИКА" data-id="52" data-room="Санузел (4.3 м²)" data-text="Механические дефекты на поверхности смесителя (на поверхностях арматуры санитарно-технической) (ГОСТ 19681—2016 п.5.2.14, 5.2.20, 5.2.24, 5.2.26)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№52</span>
+<a class="photo-btn" download="photo_52.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Сантехника. Ванна/туалет/раковина - повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="52" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Механические дефекты на поверхности смесителя (на поверхностях арматуры санитарно-технической) (ГОСТ 19681—2016 п.5.2.14, 5.2.20, 5.2.24, 5.2.26)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ДВЕРИ <span>7</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ДВЕРИ" data-id="53" data-room="Санузел (4.3 м²)" data-text="Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№53</span>
+<span class="app-point">Межкомнатные двери несоответствие фурнитуры</span>
+</div>
+<button class="copy-btn" data-copy-id="53" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="54" data-room="Санузел (4.3 м²)" data-text="Люфт дверного полотна межкомнатной двери в закрытом состоянии (ГОСТ 475-2016 п.5.7.4, п.5.4.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№54</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="54" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Люфт дверного полотна межкомнатной двери в закрытом состоянии (ГОСТ 475-2016 п.5.7.4, п.5.4.2)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="55" data-room="Санузел (4.3 м²)" data-text="Механические повреждения межкомнатной двери: царапины, сколы, вмятины, трещины (ГОСТ 475-2016 п.5.6.4)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№55</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="55" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Механические повреждения межкомнатной двери: царапины, сколы, вмятины, трещины (ГОСТ 475-2016 п.5.6.4)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="56" data-room="Санузел (4.3 м²)" data-text="Загрязнение дверного блока межкомнатной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№56</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="56" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение дверного блока межкомнатной двери строительными составами: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="57" data-room="Санузел (4.3 м²)" data-text="Зазоры в местах неподвижных соединений элементов дверного блока межкомнатной двери более 0,3 мм (ГОСТ 475-2016 п.5.3.7)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№57</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="57" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Зазоры в местах неподвижных соединений элементов дверного блока межкомнатной двери более 0,3 мм (ГОСТ 475-2016 п.5.3.7)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="58" data-room="Санузел (4.3 м²)" data-text="Некорректное примыкание дверных доборов или наличников межкомнатной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№58</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="58" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректное примыкание дверных доборов или наличников межкомнатной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)</div>
+</article>
+<article class="defect-card" data-construct="ДВЕРИ" data-id="59" data-room="Санузел (4.3 м²)" data-text="В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№59</span>
+<span class="app-point">Межкомнатные двери повреждения/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="59" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОЛ <span>5</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОЛ" data-id="60" data-room="Санузел (4.3 м²)" data-text="Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№60</span>
+<span class="app-point">Пол. Порожки сколы/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="60" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="61" data-room="Санузел (4.3 м²)" data-text="Изменение характерного звучания при простукивании плитки напольной: пустоты в кладке плитки (СП 71.13330.2017 п. 8.14.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№61</span>
+<span class="app-point">Пол. Плитка несоответствие/пустоты</span>
+</div>
+<button class="copy-btn" data-copy-id="61" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Изменение характерного звучания при простукивании плитки напольной: пустоты в кладке плитки (СП 71.13330.2017 п. 8.14.1)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="62" data-room="Санузел (4.3 м²)" data-text="Уступы между смежными изделиями напольной плитки более 1мм (СП 71.13330.2017 п.8.14.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№62</span>
+<span class="app-point">Пол. Плитка несоответствие/пустоты</span>
+</div>
+<button class="copy-btn" data-copy-id="62" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Уступы между смежными изделиями напольной плитки более 1мм (СП 71.13330.2017 п.8.14.1)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="63" data-room="Санузел (4.3 м²)" data-text="Отклонения поверхности напольной плитки от плоскости при проверке двухметровой контрольной рейкой более 4мм (СП 71.13330.2017 п.8.14.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№63</span>
+<span class="app-point">Пол. Плитка несоответствие/пустоты</span>
+</div>
+<button class="copy-btn" data-copy-id="63" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонения поверхности напольной плитки от плоскости при проверке двухметровой контрольной рейкой более 4мм (СП 71.13330.2017 п.8.14.1)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="64" data-room="Санузел (4.3 м²)" data-text="Отклонение ширины межплиточного шва напольной плитки более 0,5мм (СП 71.13330.2017 п.7.4.13; п.7.14.17)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№64</span>
+<span class="app-point">Плитка несоответствие/пустоты/затирка</span>
+</div>
+<button class="copy-btn" data-copy-id="64" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение ширины межплиточного шва напольной плитки более 0,5мм (СП 71.13330.2017 п.7.4.13; п.7.14.17)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОТОЛОК <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="65" data-room="Санузел (4.3 м²)" data-text="Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№65</span>
+<span class="app-point">Потолок. Непрокрас/Загрязнение</span>
+</div>
+<button class="copy-btn" data-copy-id="65" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>СТЕНА <span>5</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="СТЕНА" data-id="66" data-room="Санузел (4.3 м²)" data-text="Загрязнение облицовки финишного покрытия поверхности настенной плитки (СП 71.13330.2017 п.7.4.12)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№66</span>
+<span class="app-point">Плитка несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="66" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение облицовки финишного покрытия поверхности настенной плитки (СП 71.13330.2017 п.7.4.12)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="67" data-room="Санузел (4.3 м²)" data-text="Уступы между смежными изделиями настенной плитки свыше 1мм (ГОСТ 27180-2019 п.5.7.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№67</span>
+<a class="photo-btn" download="photo_67.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Стена. Швы</span>
+</div>
+<button class="copy-btn" data-copy-id="67" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Уступы между смежными изделиями настенной плитки свыше 1мм (ГОСТ 27180-2019 п.5.7.1)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="68" data-room="Санузел (4.3 м²)" data-text="Неровность плоскости облицовки настенной плитки более 2мм при контроле двухметровой рейкой (СП 71.13330.2017 п.7.4.17)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№68</span>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="68" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Неровность плоскости облицовки настенной плитки более 2мм при контроле двухметровой рейкой (СП 71.13330.2017 п.7.4.17)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="69" data-room="Санузел (4.3 м²)" data-text="Отклонение ширины межплиточного шва настенной плитки более 0.5мм (СП 71.13330.2017 п.7.4.17)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№69</span>
+<span class="app-point">Стена. Швы</span>
+</div>
+<button class="copy-btn" data-copy-id="69" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение ширины межплиточного шва настенной плитки более 0.5мм (СП 71.13330.2017 п.7.4.17)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="70" data-room="Санузел (4.3 м²)" data-text="Некорректное заполнение межплиточных швов настенной плитки (СП 71.13330.2017 п.7.4.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№70</span>
+<span class="app-point">Стена. Швы</span>
+</div>
+<button class="copy-btn" data-copy-id="70" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректное заполнение межплиточных швов настенной плитки (СП 71.13330.2017 п.7.4.13)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ЭЛЕКТРИКА <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ЭЛЕКТРИКА" data-id="71" data-room="Санузел (4.3 м²)" data-text="Рамки розеток или выключателя не плотно прилегают к поверхности финишной отделки (ГОСТ IЕС 60309-1-2016 п.15.4)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№71</span>
+<span class="app-point">Электрика. Розетки/выключатели несоответствие/отсутствие</span>
+</div>
+<button class="copy-btn" data-copy-id="71" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Рамки розеток или выключателя не плотно прилегают к поверхности финишной отделки (ГОСТ IЕС 60309-1-2016 п.15.4)</div>
+</article>
+</div>
+</section>
+</div>
+</details>
+<details class="room-card" id="room-5" open="">
+<summary><span>Кухня (19.1 м²)</span><em data-room-counter="5">0 из 22 скопировано</em></summary>
+<div class="room-body">
+<section class="construct-block">
+<h3>САНТЕХНИКА <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="САНТЕХНИКА" data-id="72" data-room="Кухня (19.1 м²)" data-text="Отсутствует горячее водоснабжение">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№72</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="72" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует горячее водоснабжение</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1 <span>7</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="73" data-room="Кухня (19.1 м²)" data-text="Некорректный монтаж штапика оконного блока: щели или уступы между смежными изделиями (ГОСТ 30674—2023 п.5.3.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№73</span>
+<span class="app-point">Оконный/балконный блок. Блок повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="73" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж штапика оконного блока: щели или уступы между смежными изделиями (ГОСТ 30674—2023 п.5.3.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="74" data-room="Кухня (19.1 м²)" data-text="Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№74</span>
+<span class="app-point">Оконный/балконный блок. Стеклопакет/трещина/окалины</span>
+</div>
+<button class="copy-btn" data-copy-id="74" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="75" data-room="Кухня (19.1 м²)" data-text="Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№75</span>
+<span class="app-point">Оконный/балконный блок. Загрязнение</span>
+</div>
+<button class="copy-btn" data-copy-id="75" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="76" data-room="Кухня (19.1 м²)" data-text="Некорректное примыкание подоконной доски к раме или откосу оконного блока, имеются разрывы, щели и зазоры (ГОСТ 30971-2012 п.Г.2.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№76</span>
+<span class="app-point">Оконный/балконный блок. Подоконник повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="76" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректное примыкание подоконной доски к раме или откосу оконного блока, имеются разрывы, щели и зазоры (ГОСТ 30971-2012 п.Г.2.3)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="77" data-room="Кухня (19.1 м²)" data-text="Нарушена герметичность внутреннего монтажного шва оконного блока (ГОСТ 30971—2012 п.5.1.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№77</span>
+<span class="app-point">Оконный/балконный блок. Продувание/несоответствие утепление</span>
+</div>
+<button class="copy-btn" data-copy-id="77" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Нарушена герметичность внутреннего монтажного шва оконного блока (ГОСТ 30971—2012 п.5.1.2)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="78" data-room="Кухня (19.1 м²)" data-text="Отсутствуют или некорректно установлены элементы лицевой фурнитуры (ГОСТ 23166—2024 п.5.6.6.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№78</span>
+<span class="app-point">Оконный/балконный блок. Фурнитура несоответствие/отсутствие</span>
+</div>
+<button class="copy-btn" data-copy-id="78" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствуют или некорректно установлены элементы лицевой фурнитуры (ГОСТ 23166—2024 п.5.6.6.1)</div>
+</article>
+<article class="defect-card" data-construct="ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1" data-id="79" data-room="Кухня (19.1 м²)" data-text="Выход подоконника за пределы стены менее 50 мм (ГОСТ 34378-2018 п.7.3.2.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№79</span>
+<span class="app-point">Оконный/балконный блок. Подоконник повреждение</span>
+</div>
+<button class="copy-btn" data-copy-id="79" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Выход подоконника за пределы стены менее 50 мм (ГОСТ 34378-2018 п.7.3.2.2)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОЛ <span>5</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОЛ" data-id="80" data-room="Кухня (19.1 м²)" data-text="Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№80</span>
+<span class="app-point">Пол. Порожки сколы/несоответствие</span>
+</div>
+<button class="copy-btn" data-copy-id="80" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж порожной планки: зазоры, щели, искривление (СП 29.13330.2011 п.5.29)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="81" data-room="Кухня (19.1 м²)" data-text="Деформация соединительных замков ламината: щели более 0,2 мм (ГОСТ 32304-2013 п.4.1)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№81</span>
+<a class="photo-btn" download="photo_81.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="81" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Деформация соединительных замков ламината: щели более 0,2 мм (ГОСТ 32304-2013 п.4.1)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="82" data-room="Кухня (19.1 м²)" data-text="Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№82</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="82" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="83" data-room="Кухня (19.1 м²)" data-text="Нарушение маскировки примыкания напольного покрытия к трубам отопления (СП 73.13330.2016 п.4.4; СП 71.13330.2017 п.8.10.14)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№83</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="83" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Нарушение маскировки примыкания напольного покрытия к трубам отопления (СП 73.13330.2016 п.4.4; СП 71.13330.2017 п.8.10.14)</div>
+</article>
+<article class="defect-card" data-construct="ПОЛ" data-id="84" data-room="Кухня (19.1 м²)" data-text="Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№84</span>
+<span class="app-point">Пол. Ламинат просадка/повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="84" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ПОТОЛОК <span>2</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="85" data-room="Кухня (19.1 м²)" data-text="Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№85</span>
+<span class="app-point">Потолок. Непрокрас/Загрязнение</span>
+</div>
+<button class="copy-btn" data-copy-id="85" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</div>
+</article>
+<article class="defect-card" data-construct="ПОТОЛОК" data-id="86" data-room="Кухня (19.1 м²)" data-text="Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№86</span>
+<span class="app-point">Потолок. Плинтус/Молдинг</span>
+</div>
+<button class="copy-btn" data-copy-id="86" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ОТОПЛЕНИЕ 1 <span>2</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ОТОПЛЕНИЕ 1" data-id="87" data-room="Кухня (19.1 м²)" data-text="Загрязнение или непрокрас трубопровода отопления (ГОСТ 31311—2022 п. 10.3)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№87</span>
+<span class="app-point">Отопление. Трубы ЦО непрокрас</span>
+</div>
+<button class="copy-btn" data-copy-id="87" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Загрязнение или непрокрас трубопровода отопления (ГОСТ 31311—2022 п. 10.3)</div>
+</article>
+<article class="defect-card" data-construct="ОТОПЛЕНИЕ 1" data-id="88" data-room="Кухня (19.1 м²)" data-text="Отсутствует отопление">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№88</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="88" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует отопление</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>СТЕНА <span>3</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="СТЕНА" data-id="89" data-room="Кухня (19.1 м²)" data-text="Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№89</span>
+<span class="app-point">Стена. Обои повреждения</span>
+</div>
+<button class="copy-btn" data-copy-id="89" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="90" data-room="Кухня (19.1 м²)" data-text="Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№90</span>
+<a class="photo-btn" download="photo_90.jpg" href="assets/sample_photo.jpg">Скачать фото</a>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="90" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+<article class="defect-card" data-construct="СТЕНА" data-id="91" data-room="Кухня (19.1 м²)" data-text="Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№91</span>
+<span class="app-point">Стена. Отклонение уровня стен</span>
+</div>
+<button class="copy-btn" data-copy-id="91" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>ЭЛЕКТРИКА <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="ЭЛЕКТРИКА" data-id="92" data-room="Кухня (19.1 м²)" data-text="Рамки розеток или выключателя не плотно прилегают к поверхности финишной отделки (ГОСТ IЕС 60309-1-2016 п.15.4)">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№92</span>
+<span class="app-point">Электрика. Розетки/выключатели несоответствие/отсутствие</span>
+</div>
+<button class="copy-btn" data-copy-id="92" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Рамки розеток или выключателя не плотно прилегают к поверхности финишной отделки (ГОСТ IЕС 60309-1-2016 п.15.4)</div>
+</article>
+</div>
+</section>
+<section class="construct-block">
+<h3>КОНДИЦИОНЕР <span>1</span></h3>
+<div class="defects-list">
+<article class="defect-card" data-construct="КОНДИЦИОНЕР" data-id="93" data-room="Кухня (19.1 м²)" data-text="Отсутствует пульт кондиционера">
+<div class="defect-top">
+<div class="defect-meta">
+<span class="defect-number">№93</span>
+<span class="app-point">Отсутствует</span>
+</div>
+<button class="copy-btn" data-copy-id="93" type="button">Скопировать</button>
+</div>
+<div class="defect-text" tabindex="0">Отсутствует пульт кондиционера</div>
+</article>
+</div>
+</section>
+</div>
+</details>
+</section>
+</main>
+<a aria-label="Наверх" class="back-top" href="#top">↑</a>
+<div class="desktop-float">
+<div class="mini-counter"><span class="count-num" id="desktopCopied">0</span> <span class="count-total">из 93</span><br/>замечаний скопировано</div>
+
+<div class="float-actions"><button id="openGuideFloat" type="button">Инструкция</button><a aria-label="К быстрому переходу" class="float-up" href="#room-nav">↑</a></div></div>
+<div class="mobile-bar">
+<div class="mini-counter"><span class="count-num" id="mobileCopied">0</span> <span class="count-total">из 93</span> скопировано</div>
+
+<div class="mobile-actions"><button id="openGuideMobile" type="button">Инструкция</button><a aria-label="К быстрому переходу" class="mobile-up" href="#room-nav">↑</a></div></div>
+<div aria-hidden="true" class="modal" id="guideModal">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Инструкция</h2>
+<button aria-label="Закрыть" class="close" data-close="guideModal" type="button">×</button>
+</div>
+<div class="modal-body">
+<div class="video">
+<div><b>Видеоинструкция</b><br/>Сюда можно вставить готовый видеоплеер: Rutube, VK Video, YouTube или ваш внутренний плеер.</div>
+</div>
+<div class="guide-callout"><b>Главная логика:</b> копируйте замечания по одному и сразу переносите их в приложение застройщика. После копирования карточка с замечанием подсветится зеленым — так вы не потеряетесь в списке.</div><div class="steps">
+<div class="step"><b>1. Откройте приложение застройщика</b><span>Выберите объект и раздел внесения замечаний.</span></div>
+<div class="step"><b>2. Найдите помещение</b><span>Сверьтесь с помещением и конструктивом в нашем акте. В случае если конструктив у нас отмечен как «Отсутствует» — выберете любой подходящий конструктив в приложении застройщика.</span></div>
+<div class="step"><b>3. Скопируйте замечание</b><span>Нажмите кнопку «Скопировать», перейдите в приложение застройщика, вставьте текст замечания в нужное поле, при необходимости выберите требуемый конструктив.</span></div>
+<div class="step"><b>4. Отмечайте прогресс</b><span>Скопированное замечание будет отмечено, чтобы вы не запутались и не пропустили пункты.</span></div>
+<div class="step"><b>5. Двигайтесь по порядку</b><span>Переносите замечания сверху вниз, помещение за помещением.</span></div>
+<div class="step"><b>6. Проверьте итог</b><span>После внесения всех замечаний проверьте итоговый список в приложении застройщика по количеству внесенных замечаний.</span></div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="explainModal">
+<div class="modal-card modal-card--warm">
+<div class="modal-head">
+<h2>Пояснения по помещениям</h2>
+<button aria-label="Закрыть" class="close" data-close="explainModal" type="button">×</button>
+</div>
+<div class="modal-body explain-body">
+<p class="lead">Уважаемые клиенты!</p>
+<p class="sublead">Чтобы избежать недопонимания при передаче замечаний застройщику, просим учесть важную особенность нашего акта-осмотра.</p>
+<div class="explain-point">
+<h3><b>1. Мы фиксируем реальные стены, а не виртуальные зоны</b></h3>
+<p>В наших актах мы делим помещения только по существующим перегородкам. Если между зоной «Кухни» и «Гостиной» нет стены — для нас это единое пространство. Пунктирные линии на планах застройщика носят маркетинговый характер; судебные эксперты и строительные нормы их не учитывают.</p>
+<p>Поэтому всё большое помещение в нашем акте обозначено как «Кухня». В планировке застройщика оно может значиться как «Комната», «Гостиная» или «Кухня-ниша». Аналогично с коридорами: «Холл 1» и «Холл 2» при отсутствии дверей — это один коридор.</p>
+</div>
+<div class="explain-point">
+<h3><b>2. Как переносить замечания в приложение застройщика</b></h3>
+<p>Все дефекты, указанные в нашем акте для «Кухни», относятся ко всему пространству. Просим вносить их в обе графы приложения застройщика: и в «Кухню-нишу», и в «Гостиную/Комнату».</p>
+<p>Исключение: дефекты окон и радиаторов отопления дублировать не нужно, их копируйте только в «Гостиную/Комнату».</p>
+</div>
+<div class="explain-point">
+<h3><b>3. Почему это важно</b></h3>
+<p>Дублирование гарантирует, что застройщик не откажется устранять недостатки формальной отговоркой «это относится к другой зоне». Это стандартный подход, который используют эксперты при разборе споров.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast">Скопировано</div>
+<script>
+const STORAGE_KEY = 'copy-act-v2-copied';
+const total = 93;
+let hideCopied = false;
+function loadCopied() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
+  catch(e) { return new Set(); }
+}
+function saveCopied(set) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+}
+let copied = loadCopied();
+function updateState() {
+  document.querySelectorAll('.defect-card').forEach(card => {
+    const id = card.dataset.id;
+    const isCopied = copied.has(id);
+    card.classList.toggle('copied', isCopied);
+    if (hideCopied && isCopied) card.classList.add('hidden'); else card.classList.remove('hidden');
+    const btn = card.querySelector('.copy-btn');
+    if (btn) btn.textContent = isCopied ? 'Скопировано' : 'Скопировать';
+  });
+  document.getElementById('copiedCount').textContent = copied.size;
+  document.getElementById('mobileCopied').textContent = copied.size;
+  document.getElementById('desktopCopied').textContent = copied.size;
+}
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+}
+function toast(message) {
+  const t = document.getElementById('toast');
+  t.textContent = message;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1400);
+}
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-copy-id]');
+  if (btn) {
+    const card = btn.closest('.defect-card');
+    const id = card.dataset.id;
+    const text = card.dataset.text;
+    try {
+      await copyText(text);
+      copied.add(id);
+      saveCopied(copied);
+      updateState();
+      toast('Скопировано');
+    } catch(err) { toast('Не удалось скопировать'); }
+    return;
+  }
+});
+document.querySelectorAll('.defect-text').forEach(el => {
+  el.addEventListener('click', async () => {
+    const card = el.closest('.defect-card');
+    const id = card.dataset.id;
+    try {
+      await copyText(card.dataset.text);
+      copied.add(id);
+      saveCopied(copied);
+      updateState();
+      toast('Скопировано');
+    } catch(err) { toast('Не удалось скопировать'); }
+  });
+});
+document.getElementById('hideCopied').addEventListener('click', () => {
+  hideCopied = !hideCopied;
+  document.getElementById('hideCopied').textContent = hideCopied ? 'Показать скопированные' : 'Скрыть скопированные';
+  updateState();
+});
+document.getElementById('resetCopied').addEventListener('click', () => {
+  if (!confirm('Сбросить все отметки «Скопировано»?')) return;
+  copied = new Set();
+  saveCopied(copied);
+  updateState();
+});
+document.getElementById('search').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.defect-card').forEach(card => {
+    const hay = (card.dataset.text + ' ' + card.dataset.room + ' ' + card.dataset.construct).toLowerCase();
+    card.classList.toggle('search-hidden', q && !hay.includes(q));
+  });
+});
+function openModal(id) { const m = document.getElementById(id); m.classList.add('open'); m.setAttribute('aria-hidden','false'); }
+function closeModal(id) { const m = document.getElementById(id); m.classList.remove('open'); m.setAttribute('aria-hidden','true'); }
+document.getElementById('openGuide').addEventListener('click', () => openModal('guideModal'));
+document.getElementById('openGuideMobile').addEventListener('click', () => openModal('guideModal'));
+document.getElementById('openGuideFloat').addEventListener('click', () => openModal('guideModal'));
+document.getElementById('openExplain').addEventListener('click', () => openModal('explainModal'));
+document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) closeModal(modal.id); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id)); });
+updateState();
+
+(function(){
+  const oldUpdateState = updateState;
+  updateState = function(){
+    oldUpdateState();
+    document.querySelectorAll('.room-card').forEach(room => {
+      const cards = [...room.querySelectorAll('.defect-card')];
+      const done = cards.filter(card => copied.has(card.dataset.id)).length;
+      const counter = room.querySelector('[data-room-counter]');
+      if (counter) counter.textContent = `${done} из ${cards.length} скопировано`;
+    });
+  };
+  updateState();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо · Альбом осмотра · Фото ожидаются</title>
+<style>
+:root{
+  --brand:#424C5C;--accent:#5D8AA3;--soft:#F6F8FB;--line:#E2E7EF;
+  --text:#263241;--muted:#667386;--status-bg:#FFF8EA;--status-border:#D9B56A;--status-text:#6B4B00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF2F7;color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.page{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+.cover,.panel,.room{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 35px rgba(38,50,65,.07)}
+.cover{padding:28px}
+.header{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:start}
+.logo{font-size:25px;font-weight:800;color:var(--brand)}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.contact-row{display:flex;gap:8px}.contact-row span{color:#263241}.contact-row a{color:var(--accent);text-decoration:none;font-weight:650}
+.title{text-align:center;margin-top:32px}h1{margin:0;color:var(--brand);font-size:44px;letter-spacing:-.02em}
+.meta{margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.meta p{margin:0 0 6px}.meta p:last-child{margin-bottom:0}.meta b{font-weight:750}
+.photo-status{margin-top:18px;border:1px solid var(--status-border);background:var(--status-bg);color:var(--status-text);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.photo-status .icon{width:32px;height:32px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid var(--status-border)}
+.photo-status h2{margin:0 0 4px;font-size:18px;color:var(--status-text)}.photo-status p{margin:0;color:var(--status-text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;align-items:baseline;gap:12px}
+.stat strong{font-size:30px;color:var(--brand)}.stat span{color:var(--muted);font-size:15px}
+.panel{margin-top:24px;padding:24px}.panel h2{margin:0 0 10px;color:var(--brand);font-size:28px}.panel-text{margin:0 0 18px;color:var(--muted)}
+.priority-group{border:1px solid #D9B56A;border-radius:20px;padding:18px 20px}.priority-group h3{margin:0 0 12px;color:var(--brand)}
+.priority-row{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.priority-row:first-of-type{border-top:0}.priority-num{color:var(--brand);font-weight:750}
+.room{margin-top:24px;overflow:hidden}.room-title{padding:20px 24px;border-bottom:1px solid var(--line);color:var(--brand);font-size:24px;font-weight:750}
+.defect{padding:20px 24px;border-bottom:1px solid var(--line)}.defect:last-child{border-bottom:0}.defect.has-photo{display:grid;grid-template-columns:220px 1fr;gap:20px}
+.photo-placeholder{aspect-ratio:3/4;border-radius:18px;border:1px dashed var(--status-border);background:var(--status-bg);color:var(--status-text);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-weight:650;flex-direction:column}
+.photo-placeholder span{font-size:13px;font-weight:400;margin-top:4px;color:var(--status-text);opacity:.78}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chip{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750}.chip.warn{background:#FFF6E2;border:1px solid #D9B56A;color:#6B4B00}
+.defect h3{margin:0 0 12px;font-size:18px;color:var(--text)}.recommendation{border-top:1px solid var(--line);padding-top:12px}.recommendation b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+.demo-note{margin:18px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:900px){.header,.contacts,.stats,.defect.has-photo{grid-template-columns:1fr}.title{text-align:left}h1{font-size:38px}.photo-status{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="cover">
+    <div class="header">
+      <div class="logo">Эксперт Новострой</div>
+      <div class="contacts">
+        <div class="contact-row"><span>Сайт</span><a href="#">expert-novostroy.ru</a></div>
+        <div class="contact-row"><span>МАКС</span><a href="#">max.ru/id730291384501_biz</a></div>
+        <div class="contact-row"><span>Телефон</span><a href="#">+74951528580</a></div>
+        <div class="contact-row"><span>ВК</span><a href="#">vk.com/expert.novostroy</a></div>
+        <div class="contact-row"><span>Почта</span><a href="#">info@expert-novostroy.ru</a></div>
+        <div class="contact-row"><span>TG</span><a href="#">t.me/expert_novostroy_ru</a></div>
+      </div>
+    </div>
+    <div class="title"><h1>Альбом осмотра</h1></div>
+    <div class="meta">
+      <p><b>Дата осмотра:</b> 19.05.2026</p>
+      <p><b>Специалист:</b> Даушев Вадим Аслямович</p>
+      <p><b>Адрес объекта:</b> Российская Федерация, город Москва, улица Эдварда Грига, дом 7, квартира 666</p>
+      <p><b>Заказчик осмотра:</b> Иванов Иван Иванович</p>
+    </div>
+    <div class="photo-status" role="status">
+      <div class="icon">⏳</div>
+      <div>
+        <h2>Фотофиксация обрабатывается</h2>
+        <p>Замечания и рекомендации уже доступны. Фотофиксация будет добавлена автоматически после выгрузки фотографий специалистом, обычно на следующий рабочий день.</p>
+      </div>
+    </div>
+    <p class="demo-note">По моему мнению, этот статус лучше располагать сразу под данными осмотра: клиент увидит его до статистики, важных замечаний и списка помещений.</p>
+    <div class="stats">
+      <div class="stat"><strong>109</strong><span>замечаний в альбоме</span></div>
+      <div class="stat"><strong>41</strong><span>замечание с фото</span></div>
+      <div class="stat"><strong>8</strong><span>в первую очередь</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>На что обратить внимание в первую очередь</h2>
+    <p class="panel-text">Это не юридическая категория и не прогноз действий застройщика, а навигация по замечаниям, на которые стоит обратить внимание в первую очередь.</p>
+    <div class="priority-group">
+      <h3>Сантехника и водоснабжение</h3>
+      <div class="priority-row"><div class="priority-num">№25</div><div>Не герметизирован стык унитаза, ванны или раковины</div></div>
+      <div class="priority-row"><div class="priority-num">№17</div><div>Следы влаги, плесени и грибка на полу</div></div>
+    </div>
+  </section>
+  <section class="room">
+    <div class="room-title">Помещение №1 · Прихожая</div>
+    <article class="defect has-photo">
+      <div class="photo-placeholder">Фото будет добавлено после выгрузки специалистом.</div>
+      <div>
+        <div class="chips"><span class="chip warn">В первую очередь</span></div>
+        <h3>№1. Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)</h3>
+        <div class="recommendation">
+          <b>Что сделать</b>
+          <p>Необходимо отрегулировать или закрепить ручку. Если механизм поврежден, заменить фурнитуру.</p>
+        </div>
+      </div>
+    </article>
+    <article class="defect">
+      <h3>№2. Отклонение блока межкомнатной двери от вертикали более допустимого значения</h3>
+      <div class="recommendation">
+        <b>Что сделать</b>
+        <p>Нужно отрегулировать дверной блок и проверить корректность открывания после устранения.</p>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>

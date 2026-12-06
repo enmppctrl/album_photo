@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Оценка для банка · Эксперт Новострой</title>
+<style>
+:root{
+  --brand:#424C5C;
+  --accent:#5D8CA3;
+  --text:#263241;
+  --muted:#667386;
+  --soft:#F6F8FB;
+  --soft2:#EEF3F7;
+  --line:#E2E7EF;
+  --white:#fff;
+  --ok:#2F7A52;
+  --ok-bg:#EAF7F0;
+  --warn:#6B4B00;
+  --warn-bg:#FFF8EA;
+  --warn-line:#D9B56A;
+  --danger:#8A2E2A;
+  --danger-bg:#FFF0EF;
+  --danger-line:#F1B6B1;
+  --partner:#1D4776;
+  --shadow:0 12px 35px rgba(38,50,65,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#EEF2F7;
+  color:var(--text);
+  font-family:Arial, Helvetica, sans-serif;
+  line-height:1.5;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+.page{max-width:1180px;margin:0 auto;padding:28px 18px 76px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.hero{padding:28px;position:relative;overflow:hidden}
+.hero:after{
+  content:"";position:absolute;right:-120px;bottom:-170px;width:420px;height:420px;
+  background:radial-gradient(circle, rgba(93,140,163,.16), rgba(93,140,163,0) 70%);
+  pointer-events:none;
+}
+.header{display:grid;grid-template-columns:245px 1fr;gap:34px;align-items:center;position:relative;z-index:1}
+.logo img{max-width:215px;height:auto;display:block}
+.logo-fallback{display:none;color:var(--brand);font-weight:850;font-size:25px}
+.title{text-align:right}
+.title h1{margin:0;color:var(--brand);font-size:42px;line-height:1.1;letter-spacing:-.025em}
+.title p{margin:10px 0 0;color:var(--muted);font-size:17px}
+.partner-row{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  position:relative;
+  z-index:1;
+}
+.role-card{
+  border-radius:18px;
+  padding:18px;
+  border:1px solid var(--line);
+  background:var(--soft);
+}
+.role-card b{display:block;color:var(--brand);font-size:18px;margin-bottom:6px}
+.role-card.partner{
+  background:#F7FAFD;
+  border-color:#C9DAE8;
+}
+.partner-logo-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:10px;
+}
+.partner-logo-wrap img{
+  max-width:210px;
+  max-height:54px;
+  object-fit:contain;
+  display:block;
+}
+.role-card.partner b{color:var(--partner)}
+.urgent{
+  margin-top:18px;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:20px;
+  padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:flex-start;position:relative;z-index:1
+}
+.urgent .icon{font-size:28px;line-height:1}
+.urgent b{display:block;color:var(--danger);margin-bottom:6px;font-size:18px}
+.urgent p{margin:0;color:#76312F}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:22px;margin-top:24px}
+.toc{padding:20px;position:sticky;top:16px;align-self:start}
+.toc h2{margin:0 0 14px;font-size:20px;color:var(--brand)}
+.toc a{display:block;padding:10px 12px;border-radius:12px;color:var(--text);font-size:15px}
+.toc a:hover{background:var(--soft);color:var(--accent);text-decoration:none}
+.content{display:flex;flex-direction:column;gap:22px}
+.section{padding:26px;scroll-margin-top:18px}
+.section h2{margin:0 0 12px;color:var(--brand);font-size:30px;line-height:1.15}
+.section h3{margin:22px 0 10px;color:var(--brand);font-size:20px}
+.section p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card{border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:18px}
+.info-card.white{background:#fff}
+.info-card h3{margin:0 0 8px;font-size:18px}
+.info-card p:last-child{margin-bottom:0}
+.big-step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.big-step:first-child{border-top:0}
+.step-number{
+  width:48px;height:48px;border-radius:999px;background:#F3F8FC;border:1px solid #C9DAE8;
+  color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px
+}
+.big-step h3{margin:0 0 6px}
+.big-step p{margin:0}
+.bullets{padding-left:0;list-style:none;margin:12px 0 0}
+.bullets li{position:relative;padding-left:26px;margin:9px 0}
+.bullets li:before{
+  content:"";width:8px;height:8px;border-radius:999px;background:var(--accent);position:absolute;left:4px;top:.65em
+}
+.callout{border-radius:18px;padding:18px;margin:16px 0;border:1px solid var(--line)}
+.callout b{display:block;margin-bottom:6px}
+.callout.good{background:var(--ok-bg);border-color:#B8DFC7;color:#214C35}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-line);color:#6B4B00}
+.callout.danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.timeline{display:grid;gap:12px;margin-top:14px}
+.timeline-item{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:flex-start}
+.timeline-dot{
+  width:28px;height:28px;border-radius:999px;background:#F3F8FC;border:1px solid #C9DAE8;color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;margin-top:2px
+}
+.timeline-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+.timeline-card b{display:block;color:var(--brand);margin-bottom:4px}
+.doc-table{
+  width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);
+  border-radius:18px;background:#fff;margin-top:16px
+}
+.doc-table th,.doc-table td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.doc-table th{color:var(--brand);background:var(--soft);font-size:14px}
+.doc-table tr:last-child td{border-bottom:0}
+.deadlines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.deadline-card{border-radius:18px;padding:18px;border:1px solid var(--line);background:#fff}
+.deadline-card.danger{background:var(--danger-bg);border-color:var(--danger-line)}
+.deadline-card.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.deadline-card.good{background:var(--ok-bg);border-color:#B8DFC7}
+.deadline-card b{display:block;font-size:22px;color:var(--brand);margin-bottom:6px}
+.deadline-card.danger b{color:var(--danger)}
+.deadline-card.warn b{color:var(--warn)}
+.deadline-card.good b{color:var(--ok)}
+.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.info-btn{
+  border:1px solid #C9DAE8;
+  background:#F3F8FC;
+  color:var(--accent);
+  font-weight:850;
+  border-radius:16px;
+  padding:14px 16px;
+  cursor:pointer;
+  text-align:left;
+}
+.info-btn:hover{background:#EAF3F8}
+.bank-list{display:grid;gap:10px;margin-top:12px}
+.bank-row{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:12px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+}
+.bank-row b{color:var(--brand)}
+.faq details{border:1px solid var(--line);background:#fff;border-radius:18px;margin-top:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:16px 18px;color:var(--brand);font-weight:850;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"Раскрыть";float:right;color:var(--accent);font-size:13px}
+.faq details[open] summary:after{content:"Свернуть"}
+.faq .answer{padding:0 18px 18px;color:var(--text)}
+.partner-contact{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:20px;
+  align-items:center;
+}
+.partner-contact img{max-width:240px;width:100%;height:auto}
+.cta{background:linear-gradient(135deg,var(--brand),#5D6879);color:#fff;border-radius:24px;padding:26px}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.84)}
+.cta a{color:#fff;font-weight:850;text-decoration:underline}
+.footer{color:var(--muted);text-align:center;padding:26px 12px 0;font-size:14px}
+.back-toc{
+  position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:999px;background:var(--brand);color:white;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(38,50,65,.22);font-weight:900;z-index:50
+}
+.back-toc:hover{text-decoration:none;background:#313B49}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(38,50,65,.42);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:100;
+}
+.modal.open{display:flex}
+.modal-card{
+  width:min(900px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:24px;
+  box-shadow:0 24px 80px rgba(38,50,65,.28);
+  border:1px solid var(--line);
+}
+.modal-head{
+  position:sticky;
+  top:0;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:18px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  z-index:2;
+}
+.modal-head h2{margin:0;color:var(--brand);font-size:24px}
+.close{
+  border:1px solid var(--line);
+  background:#fff;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:24px;
+  line-height:1;
+  color:var(--brand);
+}
+.modal-body{padding:22px}
+.modal-body h3{color:var(--brand);margin:18px 0 8px}
+@media(max-width:980px){
+  .header,.layout,.partner-row,.grid-2,.grid-3,.deadlines,.button-grid,.partner-contact{grid-template-columns:1fr}
+  .toc{position:static}
+  .title{text-align:left}
+  .title h1{font-size:36px}
+  .urgent{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .doc-table,.doc-table thead,.doc-table tbody,.doc-table th,.doc-table td,.doc-table tr{display:block}
+  .doc-table thead{display:none}
+  .doc-table tr{border-bottom:1px solid var(--line)}
+  .doc-table tr:last-child{border-bottom:0}
+  .doc-table td{border-bottom:0;padding:10px 14px}
+  .doc-table td:before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;font-weight:850;margin-bottom:4px}
+  .bank-row{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .page{padding:14px 12px 62px}
+  .hero,.section,.toc,.cta{padding:20px}
+  .title h1{font-size:30px}
+  .big-step{grid-template-columns:48px 1fr}
+  .step-number{width:38px;height:38px;font-size:16px}
+  .back-toc{right:12px;bottom:12px}
+}
+@media print{
+  body{background:white}
+  .page{max-width:none;padding:0}
+  .toc,.back-toc,.footer,.modal,.button-grid{display:none}
+  .card,.section{box-shadow:none;border-color:#ddd}
+  .layout{display:block}
+  .content{gap:12px}
+}
+
+/* v3 corrections */
+.partner-name{color:#1D4776;font-weight:850}
+.header{grid-template-columns:1fr !important}
+.title{text-align:left !important}
+.role-logo-wrap{display:flex;align-items:center;gap:14px;margin-bottom:10px;min-height:54px}
+.role-logo-wrap img{max-width:210px;max-height:54px;object-fit:contain;display:block}
+.step-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-title h2{margin:0 !important}
+.step-badge{width:42px;height:42px;border-radius:999px;background:#F3F8FC;border:1px solid #C9DAE8;color:#5D8CA3;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
+.simple-list{margin:14px 0 0;padding-left:22px}
+.simple-list li{margin:10px 0}
+.back-toc{min-width:132px;width:auto;padding:0 18px;border-radius:999px;gap:8px}
+@media(max-width:520px){
+  .back-toc{min-width:48px;width:48px;padding:0}
+  .back-toc span{display:none}
+  .step-title{align-items:flex-start}
+  .step-badge{width:36px;height:36px}
+}
+
+/* v4 corrections */
+.partner-name{
+  color:#1D4776 !important;
+  font-weight:inherit !important;
+}
+
+/* Fix inline bold words inside alert/callout text */
+.urgent b{
+  display:inline;
+  margin:0;
+  font-size:inherit;
+  color:inherit;
+}
+.urgent > div > b:first-child{
+  display:block;
+  color:#8A2E2A;
+  margin-bottom:6px;
+  font-size:18px;
+}
+.callout b{
+  display:inline;
+  margin:0;
+}
+.callout > b:first-child{
+  display:block;
+  margin-bottom:6px;
+}
+.hero > .callout.good > b:first-child{
+  font-size:26px;
+  line-height:1.15;
+}
+
+/* Compact contacts */
+.contacts-compact{
+  padding:20px 22px !important;
+}
+.contacts-compact h2{
+  margin-bottom:10px !important;
+}
+.contact-partner-name{
+  color:#fff !important;
+}
+.contacts-compact .partner-contact{
+  grid-template-columns:190px 1fr;
+  gap:16px;
+}
+.contacts-compact .partner-contact img{
+  max-width:180px;
+}
+.contacts-compact p{
+  margin-bottom:8px;
+}
+.contacts-compact .partner-name{
+  color:#fff !important;
+}
+
+/* Back-to-contents button: compact arrow on all devices */
+.back-toc{
+  width:48px !important;
+  min-width:48px !important;
+  height:48px !important;
+  padding:0 !important;
+  border-radius:999px !important;
+  font-size:22px;
+  line-height:1;
+}
+@media(max-width:980px){
+  .contacts-compact .partner-contact{
+    grid-template-columns:1fr;
+  }
+}
+
+.content-only{margin-top:24px}
+.content-only .content{display:flex;flex-direction:column;gap:22px}
+.object-check{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;margin-top:14px}
+.object-check__image img{width:100%;display:block;border:1px solid var(--line);border-radius:18px;background:#fff}
+.object-check__text .callout{margin-top:12px}
+.compact-bullets{margin-top:10px}
+.compact-bullets li{margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+@media (max-width: 940px){
+  .object-check{grid-template-columns:1fr}
+}
+
+.object-check{grid-template-columns:1fr 340px;align-items:start}
+.object-check__text{order:1}
+.object-check__image{order:2}
+.deadlines.three-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.deadline-note{margin-top:16px}
+.deadline-note h3{margin:0 0 10px 0;font-size:22px;color:var(--ink)}
+.deadline-note p{margin:0;color:var(--muted);line-height:1.6}
+@media (max-width: 940px){
+  .object-check{grid-template-columns:1fr}
+  .object-check__image{order:2}
+  .object-check__text{order:1}
+  .deadlines.three-cards{grid-template-columns:1fr}
+}
+
+.object-check{grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.object-preview{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;text-align:left}
+.object-preview img{width:100%;display:block;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 10px 24px rgba(38,50,65,.10)}
+.object-preview__badge{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#edf5fb;border:1px solid #bfd0dd;color:var(--brand);font-weight:700;font-size:14px}
+.object-preview__caption{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.45}
+.object-check__text{min-height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+.object-check__text .callout{margin-top:0;margin-bottom:12px}
+.modal-card--image{width:min(900px,100%)}
+.modal-image-body{padding:18px}
+.modal-image{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+@media (max-width: 940px){
+  .object-check{grid-template-columns:1fr;gap:14px}
+  .object-check__image{order:1}
+  .object-check__text{order:2}
+  .object-check__text .callout{order:1;margin-bottom:12px}
+  .object-check__text .bullets{order:2}
+  .object-preview__badge{font-size:13px;padding:7px 12px}
+}
+
+/* v8 object section refinements */
+.object-check{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"text image" "callout image";column-gap:24px;row-gap:18px;align-items:start;margin-top:14px}
+.object-check__text{grid-area:text;min-height:auto;display:block}
+.object-check__image{grid-area:image;order:initial}
+.object-check__callout{grid-area:callout}
+.object-check__text .bullets{margin-top:0}
+.object-check__text .callout{margin:0}
+.object-preview{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.object-preview img{width:100%;display:block;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 10px 24px rgba(38,50,65,.10)}
+.object-preview__badge,.object-preview__caption{display:none !important}
+@media (max-width: 940px){
+  .object-check{grid-template-columns:1fr;grid-template-areas:"text" "image" "callout";gap:16px}
+  .object-check__text,.object-check__image,.object-check__callout{order:initial}
+  .object-check__callout .callout{margin:0}
+}
+
+/* v9 object block final polish */
+#object.section{
+  padding-bottom:24px;
+}
+#object > p{
+  margin-bottom:14px;
+}
+.object-check{
+  display:grid !important;
+  grid-template-columns:260px minmax(0, 1fr) !important;
+  grid-template-areas:"image content" !important;
+  gap:18px !important;
+  align-items:start !important;
+  margin-top:0 !important;
+}
+.object-check__image{
+  grid-area:image !important;
+}
+.object-check__content{
+  grid-area:content !important;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.object-check__content .bullets{
+  margin-top:0;
+}
+.object-check__content .callout{
+  margin:0;
+}
+.object-preview{
+  display:block !important;
+  width:100% !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  cursor:pointer !important;
+  line-height:0 !important;
+}
+.object-preview img{
+  width:100% !important;
+  height:250px !important;
+  object-fit:cover !important;
+  object-position:top center !important;
+  display:block !important;
+  border:1px solid var(--line) !important;
+  border-radius:18px !important;
+  background:#fff !important;
+  box-shadow:0 10px 24px rgba(38,50,65,.10) !important;
+}
+.object-preview__badge,
+.object-preview__caption{
+  display:none !important;
+}
+.modal-card--image{
+  width:max-content !important;
+  max-width:calc(100vw - 36px) !important;
+}
+.modal-image-body{
+  padding:18px !important;
+}
+.modal-image{
+  width:auto !important;
+  height:auto !important;
+  max-width:calc(100vw - 72px) !important;
+  max-height:calc(90vh - 100px) !important;
+  object-fit:contain !important;
+  margin:0 auto !important;
+  display:block !important;
+}
+@media (max-width: 940px){
+  .object-check{
+    grid-template-columns:1fr !important;
+    grid-template-areas:"image" "content" !important;
+    gap:14px !important;
+  }
+  .object-preview img{
+    height:auto !important;
+    object-fit:contain !important;
+  }
+  .object-check__content{
+    gap:12px;
+  }
+}
+</style>
+</head>
+<body id="top">
+<main class="page">
+<section class="hero card">
+<div class="header">
+<div class="title">
+<h1>Оценка для банка</h1>
+<p>Что делать после фотосъемки объекта и как получить отчет у партнера <span class="partner-name">Центр Инновация</span>.</p>
+</div>
+</div>
+<div class="partner-row">
+<div class="role-card">
+<div class="role-logo-wrap"><img alt="Эксперт Новострой" src="assets/logo.png"/></div>
+<b>Что делает Эксперт Новострой</b>
+Проводим фотосъемку объекта для оценки и передаем фотографии партнеру <span class="partner-name">Центр Инновация</span>. Подскажем общий порядок взаимодействия с партнером.
+</div>
+<div class="role-card partner">
+<div class="partner-logo-wrap"><img alt="Центр Инновация" src="assets/partner_logo.png"/></div>
+<b>Что делает <span class="partner-name">Центр Инновация</span></b>
+Принимает документы, проверяет комплект, готовит отчет об оценке и уведомляет о готовности.
+</div>
+</div>
+<div class="urgent">
+<div>
+<b>Важно уложиться в срок после фотосъемки</b>
+<p>Фотографии объекта актуальны <b>90 дней до изготовления отчета</b>. Если вы не успеете подписать акт приема-передачи (<b>АПП</b>) и загрузить документы в личный кабинет <span class="partner-name">Центр Инновация</span> в этот срок, то может потребоваться повторный выезд для новых фотографий.</p>
+</div>
+</div>
+<div class="callout good">
+<b>180 дней</b>
+  После изготовления срок действия оценочного альбома для передачи в банк составляет 180 дней. Пожалуйста, не затягивайте с этим, иначе банк по закону имеет право не принять просроченный альбом и потребовать новую оценку.
+</div>
+</section>
+<div class="content-only">
+<div class="content">
+<section class="section card" id="sms"><div class="step-title"><span class="step-badge">1</span><h2>СМС и вход в личный кабинет</h2></div>
+<div class="callout warn">
+  После осмотра объекта специалистом и передачи фотографий в <span class="partner-name">Центр Инновация</span> на ваш номер телефона должна прийти СМС с логином и паролем.
+</div>
+<ol class="simple-list">
+<li>Перейдите в личный кабинет: <a href="https://my.centr-i.ru"><b>my.centr-i.ru</b></a>.</li>
+<li>Используйте логин и пароль, которые пришли СМС на указанный номер телефона.</li>
+<li>Не удаляйте СМС. Сохраните до завершения оценки, чтобы при необходимости снова войти в личный кабинет <span class="partner-name">Центр Инновация</span>.</li>
+</ol>
+<div class="callout warn">
+<b>Если СМС не пришла</b>
+  Сразу сообщите менеджерам <b>Эксперт Новострой</b>, мы вышлем СМС повторно.
+</div>
+</section>
+<section class="section card" id="object"><div class="step-title"><span class="step-badge">2</span><h2>Проверьте раздел «Объект оценки»</h2></div><p>Перед загрузкой документов проверьте, что данные объекта указаны корректно.</p><div class="object-check"><div class="object-check__image"><button aria-label="Открыть скриншот раздела Объект оценки" class="object-preview" data-open="modal-object-preview" type="button"><img alt="Скриншот раздела Объект оценки" src="assets/object_screen.png"/></button></div><div class="object-check__content"><ul class="bullets"><li>жилой комплекс;</li><li>адрес объекта недвижимости;</li><li>стоимость объекта;</li></ul><div class="callout good"><b>После проверки нажмите подтверждение</b>Поставьте галочку подтверждения, если данные указаны верно. Без этого задание на оценку <strong>не пойдет в работу</strong>.</div></div></div></section>
+<section class="section card" id="docs"><div class="step-title"><span class="step-badge">3</span><h2>Раздел «Загрузить документы»</h2></div><p>Если какого-то документа пока нет, не затягивайте: уточните у <span class="partner-name">Центр Инновация</span>, можно ли загрузить его позже.</p><div class="callout warn"><b>Документы должны быть читаемыми</b>Чтобы заказ быстрее ушел в работу, соблюдайте несколько простых правил:<ul class="bullets compact-bullets"><li>документы в формате PDF или DOCX от застройщика загружайте как есть;</li><li>если документы в бумажном виде, по возможности загружайте именно сканы документов, а не фотографии, весь текст на документе должен хорошо читаться;</li><li>если вам доступно только фото, <strong>пожалуйста</strong> обрезайте лишние поля и не допускайте попадания в кадр пальцев и посторонних предметов.</li><li>подходящие форматы для загрузки: PDF и JPG;</li><li>документы из нескольких страниц лучше собирать в один файл, в идеале — в многостраничный PDF, если есть такая возможность;</li></ul></div><div class="button-grid"><button class="info-btn" data-open="modal-egrn" type="button">Что такое ЕГРН?</button><button class="info-btn" data-open="modal-tech" type="button">Что такое технический паспорт?</button><button class="info-btn" data-open="modal-no-tech" type="button">Можно ли без техпаспорта?</button></div><div class="callout good"><b>Если сомневаетесь, загрузились ли документы</b>Проверьте статус в личном кабинете. Если не получается подгрузить документы в личном кабинете, то документы можно отправить на почту <a href="mailto:info@centr-i.ru">info@centr-i.ru</a> — в теме письма <b>укажите номер заказа</b> (логин, который был указан в СМС).</div></section>
+<section class="section card" id="deadlines">
+<h2>Сроки и ограничения</h2>
+<div class="deadlines three-cards"><div class="deadline-card danger"><b>Если АПП не подписан</b><p>Нужно успеть подписать акт приема-передачи и загрузить документы в личный кабинет в течение 90 дней после фотосъемки.</p></div><div class="deadline-card warn"><b>2–4 рабочих дня</b><p>Обычно столько занимает подготовка отчета после загрузки полного комплекта документов.</p></div><div class="deadline-card good"><b>180 дней</b><p>Срок действия готового оценочного альбома после изготовления.</p></div></div><div class="deadline-note"><h3>Почему важно не затягивать</h3><p>Фотографии нужны оценщику как актуальное подтверждение состояния объекта. Если срок актуальности фото истечет, <span class="partner-name">Центр Инновация</span> не сможет использовать старые фотографии, и потребуется повторная фотосъемка.</p></div></section>
+<section class="section card" id="bank-specific">
+<h2>Особенности по банкам</h2>
+<p>У разных банков отличаются требования к отчету, формату передачи и электронной подписи.<br/><strong><span class="partner-name">Центр Инновация</span> знает требования банков и готовит отчет под конкретный банк.</strong></p>
+<div class="button-grid">
+<button class="info-btn" data-open="modal-banks" type="button">Как отчет передается в банк?</button>
+<button class="info-btn" data-open="modal-ecp" type="button">Когда нужна ЭЦП?</button>
+<button class="info-btn" data-open="modal-mkb" type="button">МКБ и ДОМ.РФ</button>
+</div>
+<div class="bank-list">
+<div class="bank-row">
+<b>Сбербанк</b>
+<span>Отчет готовится и подписывается в ДомКлик. После подписания он отображается в личном кабинете клиента в ДомКлик.</span>
+</div>
+<div class="bank-row">
+<b>ВТБ</b>
+<span>На текущий момент отчет может направляться напрямую на почту банка.</span>
+</div>
+<div class="bank-row">
+<b>ДОМ.РФ</b>
+<span>Отчет загружается в «Мобильный оценщик». Клиенту направляют ID отчета для менеджера банка.</span>
+</div>
+<div class="bank-row">
+<b>Райффайзенбанк</b>
+<span>Отчет загружается в «Мобильный оценщик», клиент получает ID отчета и сообщает его менеджеру банка.</span>
+</div>
+</div>
+</section>
+<section class="section card" id="ready">
+<h2>Когда отчет готов</h2>
+<p>После подготовки отчета вам поступит СМС о готовности. В личном кабинете можно получить отчет в электронном виде.</p>
+<ul class="bullets">
+<li>отчет в PDF;</li>
+<li>страницы отчета с печатями компании;</li>
+<li>PDF с электронной подписью, если он доступен в личном кабинете.</li>
+</ul>
+<div class="callout good">
+<b>Обычно банку достаточно PDF</b>
+          Но если банк просит другой формат, бумажный оригинал или файл с электронной подписью, ориентируйтесь на требования банка и личного кабинета <span class="partner-name">Центр Инновация</span>.
+        </div>
+</section>
+<section class="cta contacts-compact" id="contacts">
+<h2>Контакты <span class="contact-partner-name">Центр Инновация</span></h2>
+<div class="partner-contact">
+<div><img alt="Центр Инновация" src="assets/partner_logo.png"/></div>
+<div>
+<p>По вопросам личного кабинета, загрузки документов, статуса отчета и требований банка обращайтесь по контактам:</p>
+<p><br/>
+            Телефон: <a href="tel:+74956986037">+7 (495) 698-60-37</a><br/>
+            E-mail: <a href="mailto:info@centr-i.ru">info@centr-i.ru</a><br/>
+            Личный кабинет: <a href="https://my.centr-i.ru">my.centr-i.ru</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<div class="footer">
+    Инструкция носит информационный характер. Отчет об оценке готовит партнер <span class="partner-name">Центр Инновация</span>; Эксперт Новострой выполняет фотосъемку объекта для оценки.
+  </div>
+</main>
+<div aria-hidden="true" class="modal" id="modal-egrn">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Что такое ЕГРН и где его брать</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-egrn" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>Выписка из ЕГРН — это выписка из Единого государственного реестра недвижимости. В ней указаны основные данные об объекте: адрес, площадь, правообладатели и другая информация.</p>
+<h3>Когда ЕГРН нужна</h3>
+<ul class="bullets">
+<li>если квартира уже оформлена в собственность;</li>
+<li>если ЕГРН требует банк;</li>
+<li>если ЕГРН используется вместо технического паспорта.</li>
+</ul>
+<p>ЕГРН можно заказать после постановки дома на кадастровый учет. Если собственность еще не оформлена, раздел с правообладателями может быть пустым.</p><p>Портал «Госуслуги» — самый быстрый способ. Собственник может оформить онлайн-выписку о своей недвижимости всего за 1 минуту. Для этого перейдите на страницу <a href="https://www.gosuslugi.ru/online-egrn" rel="noopener noreferrer" target="_blank">Госуслуг для получения онлайн-выписки</a>.</p>
+<div class="callout warn">
+<b>Если ЕГРН заменяет технический паспорт</b>
+        Нужна электронная выписка с планом. Выписка из МФЦ может не подойти, потому что план часто слишком мелкий и данные плохо читаются.
+      </div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-tech">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Что такое технический паспорт</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-tech" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>Технический паспорт — документ с планировкой объекта и данными по помещениям. В разных источниках он может называться техническим паспортом, техническим описанием, поэтажным планом с экспликацией.</p>
+<h3>Что подходит для оценки</h3>
+<ul class="bullets">
+<li>технический паспорт на квартиру;</li>
+<li>техпаспорт на дом, если в нем есть данные по вашей квартире;</li>
+<li>две страницы по квартире: экспликация и поэтажный план;</li>
+<li>техническое описание, если в нем есть план и площади помещений.</li>
+</ul>
+<p>Обычно документ предоставляет застройщик после постановки дома на кадастровый учет. У ПИК его можно скачать в личном кабинете после кадастра. У некоторых застройщиков документ может предоставляться платно.</p>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-no-tech">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Можно ли сделать оценку без техпаспорта</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-no-tech" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>Иногда оценку можно подготовить без технического паспорта, если банк согласует такой вариант. В этом случае обычно нужна электронная выписка ЕГРН с планом.</p>
+<h3>Что нужно сделать</h3>
+<ul class="bullets">
+<li>согласовать с банком возможность оценки без техпаспорта;</li>
+<li>заказать электронную ЕГРН с планом. Например <a href="https://www.gosuslugi.ru/600359/1/form" rel="noopener noreferrer" target="_blank">через «Госуслуги»</a>;</li>
+<li>в личном кабинете <span class="partner-name">Центр Инновация</span> поставить галочку «оценка без тех. паспорта» в разделе клиентской поддержки.</li>
+</ul>
+<h3>По текущей практике чаще принимают</h3>
+<p>Сбербанк, Райффайзенбанк, Промсвязьбанк, Россельхозбанк, ВТБ. Клиентам других банков лучше обязательно уточнять возможность у банка.</p>
+<h3>По текущей практике не принимают</h3>
+<p>Газпромбанк, Металлинвест, Транскапитал.</p>
+<div class="callout warn">
+<b>Важно</b>
+        Перечень банков и требования могут меняться. Если вы хотите делать оценку без техпаспорта, сначала согласуйте это с банком и <span class="partner-name">Центр Инновация</span>.
+      </div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-banks">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Как отчет передается в банк</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-banks" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>Порядок передачи отчета зависит от банка. Где-то отчет загружается через специальную платформу, где-то клиент сам передает PDF менеджеру банка, а где-то банк может попросить бумажный оригинал.</p>
+<ul class="bullets">
+<li><b>ВТБ:</b> на текущий момент отчет может отправляться напрямую на почту банка.</li>
+<li><b>Сбербанк:</b> отчет готовится и подписывается в ДомКлик, затем отображается в личном кабинете клиента.</li>
+<li><b>ДОМ.РФ:</b> отчет загружается в «Мобильный оценщик», клиенту отправляют ID отчета для менеджера банка.</li>
+<li><b>Райффайзенбанк:</b> отчет загружается в «Мобильный оценщик», клиент получает ID отчета и сообщает его менеджеру банка.</li>
+<li><b>Остальные банки:</b> формат передачи зависит от договоренности с менеджером банка.</li>
+</ul>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-ecp">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Если банку нужен отчет с ЭЦП</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-ecp" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>ЭЦП — электронная цифровая подпись. Некоторые банки принимают отчет только в электронном формате с подписью оценочной компании.</p>
+<h3>На текущий момент с ЭЦП обычно работают</h3>
+<p>Газпромбанк, МКБ, ДОМ.РФ, Банк Санкт-Петербург, Транскапитал, Металлинвест.</p>
+<div class="callout warn">
+<b>Перечень меняется</b>
+        Требования банков периодически обновляются. Если менеджер банка попросит отчет с ЭЦП, сообщите об этом <span class="partner-name">Центр Инновация</span>.
+      </div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-mkb">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Особенности МКБ и ДОМ.РФ</h2>
+<button aria-label="Закрыть" class="close" data-close="modal-mkb" type="button">×</button>
+</div>
+<div class="modal-body">
+<p>Для МКБ и ДОМ.РФ важно указать электронную почту в личном кабинете <span class="partner-name">Центр Инновация</span>. По готовности на почту может быть отправлен архив с отчетом об оценке и ЭЦП, который нужно переслать в банк или менеджеру банка.</p>
+<div class="callout warn">
+<b>Почему это важно</b>
+        Эти банки могут принимать отчет только в определенном цифровом формате. Если почта не указана, получение нужного комплекта может затянуться.
+      </div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal" id="modal-object-preview"><div class="modal-card modal-card--image"><div class="modal-head"><h2>Раздел «Объект оценки»</h2><button aria-label="Закрыть" class="close" data-close="modal-object-preview" type="button">×</button></div><div class="modal-body modal-image-body"><img alt="Скриншот раздела Объект оценки в полном размере" class="modal-image" src="assets/object_screen.png"/></div></div></div><script>
+function openModal(id){
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+function closeModal(id){
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+document.querySelectorAll('[data-open]').forEach(btn => {
+  btn.addEventListener('click', () => openModal(btn.dataset.open));
+});
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal(modal.id);
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal.open').forEach(modal => closeModal(modal.id));
+  }
+});
+</script>
+</body>
+</html>
