@@ -99,7 +99,7 @@
           <p class="card-copy">Скачайте акт или скопируйте ссылку, чтобы отправить её застройщику.</p>
         </div>
         <div class="actions">
-          <a class="button button--primary" href="../пример документа без фото.pdf" download="Акт осмотра.pdf">Скачать</a>
+          <a class="button button--primary" href="пример документа без фото.pdf" download="Акт осмотра.pdf">Скачать</a>
           <button class="button" id="copy-act" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>Скопировать ссылку</button>
         </div>
       </article>
@@ -164,7 +164,7 @@
     const toast = document.getElementById("copy-toast");
     let toastTimer;
     copyButton.addEventListener("click", async () => {
-      const link = new URL("../пример документа без фото.pdf", window.location.href).href;
+      const link = new URL("пример документа без фото.pdf", window.location.href).href;
       let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
