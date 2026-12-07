@@ -437,6 +437,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 <style>
 .toolbar-inner{flex-wrap:wrap}
 .print-actions{display:flex;justify-content:flex-end;gap:10px;flex:0 1 auto}
+.cover-print-actions{justify-content:center;margin:16px auto 0}
 .print-button{font-size:13px;line-height:1.25;text-align:center}
 .print-button.photos{background:#5D8AA3}
 .print-button.photos:hover{background:#4B768D}
@@ -445,6 +446,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 @media(max-width:900px){
   .toolbar-inner{display:block;padding:14px}
   .print-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .cover-print-actions{justify-content:flex-start;margin-top:12px}
   .print-button{width:100%;min-width:0;min-height:46px;padding:9px 6px;font-size:11px;border-radius:12px;overflow-wrap:anywhere}
 }
 @media print{
@@ -453,6 +455,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
   body[data-act-print-mode]>.toolbar,
   body[data-act-print-mode]>.page,
   body[data-act-print-mode]>.back-to-priority{display:none!important}
+  .print-actions{display:none!important}
   body[data-act-print-mode]>#act-print-document{display:block!important;max-width:none!important;margin:0!important;padding:0!important;color:#111!important}
   #act-print-document *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .act-print-header{display:grid;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr);align-items:start;gap:5mm;margin:0 0 12mm}
@@ -490,7 +493,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 }
 </style>
 </head>
-<body id="top"><div class="toolbar"><div class="toolbar-inner"><div class="print-actions"><button class="print-button" onclick="printInspectionAct('text')" type="button">Акт осмотра PDF только текст</button><button class="print-button photos" onclick="printInspectionAct('photos')" type="button">Акт осмотра PDF только+фото</button></div></div></div>
+<body id="top">
 <main class="page">
 <section class="cover">
 <div class="header">
@@ -499,6 +502,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 </div>
 <div class="title-row"><div class="title-block">
 <h1>Альбом осмотра</h1>
+<div class="print-actions cover-print-actions"><button class="print-button" onclick="printInspectionAct('text')" type="button">Акт осмотра PDF только текст</button><button class="print-button photos" onclick="printInspectionAct('photos')" type="button">Акт осмотра PDF текст+фото</button></div>
 </div><div class="meta act-meta" data-component="inspection-meta"><p class="meta-line" data-field="inspection_date"><strong class="meta-label">Дата осмотра:</strong> <span class="meta-value" data-bind="inspection.date">19.05.2026</span></p><p class="meta-line" data-field="specialist_name"><strong class="meta-label">Специалист:</strong> <span class="meta-value" data-bind="specialist.full_name">Даушев Вадим Аслямович</span></p><p class="meta-line" data-field="object_address"><strong class="meta-label">Адрес объекта:</strong> <span class="meta-value" data-bind="object.address">Российская Федерация, город Москва, внутригородская территория муниципальный округ Коммунарка, улица Эдварда Грига, дом 7, квартира 666</span></p><p class="meta-line" data-field="customer_name"><strong class="meta-label">Заказчик осмотра:</strong> <span class="meta-value" data-bind="customer.full_name">Иванов Иван Иванович</span></p></div></div>
 <div class="stats"><div class="stat"><strong>109</strong><span>замечаний в акте</span></div><div class="stat"><strong>41</strong><span>замечание с фото</span></div><div class="stat"><strong>8</strong><span>в первую очередь</span></div></div>
 </section>
