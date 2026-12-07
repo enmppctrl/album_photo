@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f7">
+  <title>Результаты осмотра · Оплата подтверждена · Эксперт Новострой</title>
+  <style>
+    :root{color-scheme:light;--brand:#424c5c;--accent:#5d8aa3;--accent-dark:#456f86;--text:#263241;--muted:#667386;--soft:#f6f8fb;--blue:#f1f7fa;--line:#e2e7ef;--white:#fff;--gold:#ffa828;--shadow:0 8px 26px rgba(38,50,65,.06);--radius:19px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#eef2f7;color:var(--text);font:15px/1.48 Arial,Helvetica,sans-serif}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid #8bb9cf;outline-offset:3px}
+    .wrap{width:min(1140px,calc(100% - 36px));margin:0 auto}
+    .hero{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;gap:26px;padding:23px 27px;margin:17px 0 12px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+    .hero-logo{display:block;width:200px;max-width:100%;height:auto}
+    h1{margin:0;color:var(--brand);font-size:clamp(30px,4vw,41px);line-height:1.08;letter-spacing:-.03em}
+    .hero-copy{max-width:660px;margin:8px 0 0;color:var(--muted);font-size:16px}
+    main{display:grid;gap:12px;padding-bottom:29px}
+    .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .act-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:19px 21px;border-top:3px solid var(--gold)}
+    .payment-state{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 20px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+    .payment-copy{display:flex;align-items:flex-start;flex-direction:column;gap:8px;min-width:0}
+    .payment-state p{margin:0;color:#667386;font-size:14px;font-weight:400}
+    .payment-badge{display:inline-flex;flex:none;align-items:center;gap:6px;padding:6px 10px;border:1px solid #8b6842;border-radius:999px;background:#fff0c2;color:#694b2d;font-size:12px;font-weight:800;white-space:nowrap}
+    .payment-badge svg{display:block;width:14px;height:14px;flex:none}
+    .payment-badge--paid{border-color:#b9ddc9;background:#edf8f1;color:#216b43}
+    .payment-badge--paid svg{color:#216b43}
+    .receipt-title{font-size:17px;line-height:1.25}
+    .payment-button{background:#765a3a;border-color:#765a3a;font-size:15px}
+    .payment-button:hover:not(:disabled){background:#62492e;border-color:#62492e}
+    .label{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:var(--accent-dark);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    .label svg{width:16px;height:16px;flex:none}
+    h3{margin:0;color:var(--brand);font-size:18px;line-height:1.25}
+    .card-copy{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px}
+    .button{display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border:1px solid #c9dae8;border-radius:12px;background:var(--blue);color:var(--accent-dark);font:700 13px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+    .button:hover:not(:disabled){background:#e8f1f6;border-color:#9ebdce;transform:translateY(-1px)}
+    .button--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+    .button--primary:hover:not(:disabled){background:#303a49;border-color:#303a49}
+    .button:disabled{background:#f4f6f8;border-color:#e4e9ef;color:#98a3b2;cursor:default}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .service-card{position:relative;display:flex;flex-direction:column;padding:18px;color:inherit;text-decoration:none}
+    .service-card h3{padding-right:26px;font-size:17px}
+    .service-card .card-copy{flex:1}
+    .service-card .actions{margin-top:14px}
+    .service-card .button{width:100%}
+    .service-link{cursor:pointer}
+    .card-arrow{position:absolute;top:17px;right:17px;display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--accent-dark);font-size:15px;line-height:1;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+    .thermal{background:linear-gradient(145deg,#fff 55%,#f3f8fb);border-color:#d6e3eb}
+    .instructions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .instruction-card{background:var(--soft);box-shadow:none}
+    .instruction-card .card-arrow{background:#fff}
+    .footer{padding:16px 0 23px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+    .footer-brand{font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px}
+    .footer a{color:var(--accent-dark);font-weight:700;text-decoration:none}
+    .footer a:hover{text-decoration:underline}
+    .footer-phone{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+    .footer-phone svg{width:16px;height:16px;flex:none}
+    .toast{position:fixed;left:50%;bottom:22px;z-index:5;transform:translate(-50%,16px);padding:11px 16px;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(38,50,65,.2);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+    .toast.show{transform:translate(-50%,0);opacity:1}
+    [hidden]{display:none!important}
+    @media(hover:hover) and (pointer:fine){
+      .service-link{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+      .service-link:hover{transform:translateY(-3px);border-color:#bfd2df;box-shadow:0 13px 30px rgba(38,50,65,.12)}
+      .service-link:hover .card-arrow{transform:translate(2px,-2px);background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+    }
+    @media(max-width:760px){
+      .wrap{width:min(100% - 28px,560px)}
+      .hero{grid-template-columns:1fr;gap:13px;padding:20px;margin:12px 0 12px;border-radius:21px}
+      .hero-logo{width:200px;max-width:100%}
+      .hero-copy{font-size:15px}
+      .act-card{grid-template-columns:1fr;gap:13px;padding:17px}
+      .payment-state{grid-template-columns:1fr;gap:12px;padding:17px}
+      .payment-copy{align-items:flex-start;flex-direction:column;gap:8px}
+      .actions{display:grid;grid-template-columns:1fr 1fr}
+      .act-card .actions{display:flex;justify-content:flex-start}
+      .service-grid,.instructions{grid-template-columns:1fr;gap:12px}
+      .service-card{padding:17px}
+      .footer-inner{display:grid;gap:9px}
+      .footer-links{gap:7px 13px}
+    }
+    @media(max-width:390px){.actions{grid-template-columns:1fr}.hero{padding:18px}.hero-logo{width:200px;max-width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <img class="hero-logo" src="assets/Эксперт Новострой прозрачный фон.webp" alt="Эксперт Новострой">
+      <div>
+        <h1 id="page-title">Результаты осмотра</h1>
+        <p class="hero-copy">Акт осмотра, рекомендации и памятка — всё нужное после приёмки в одном месте.</p>
+      </div>
+    </section>
+  </header>
+  <section class="wrap payment-state" aria-label="Статус оплаты">
+    <div class="payment-copy">
+      <span class="payment-badge payment-badge--paid" role="status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Оплачено</span>
+      <h3 class="receipt-title">Кассовый чек</h3>
+      <p>Чек по подтверждённой оплате доступен для скачивания.</p>
+    </div>
+    <!-- Подставить ссылку на чек, полученную из CRM. -->
+    <a class="button button--primary payment-button" id="receipt-download" href="receipt.pdf" download="Кассовый чек.pdf">Скачать чек</a>
+  </section>
+
+  <main class="wrap">
+    <section aria-label="Акт осмотра">
+      <article class="card act-card">
+        <div>
+          <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h6M9 14h7M9 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Основной документ</div>
+          <h3>Акт осмотра PDF</h3>
+          <p class="card-copy">Скачайте акт или скопируйте ссылку, чтобы отправить её застройщику.</p>
+        </div>
+        <div class="actions">
+          <a class="button button--primary" href="пример документа без фото.pdf" download="Акт осмотра.pdf">Скачать</a>
+          <button class="button" id="copy-act" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>Скопировать ссылку</button>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="Материалы осмотра">
+      <div class="service-grid" id="service-grid">
+      <a class="card service-card service-link" data-optional="album" href="albom_osmotra/albom_osmotra.html">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 17 5-4 3 2 3-3 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Фото и пояснения</div>
+        <h3>Альбом осмотра</h3><p class="card-copy">Фотофиксация, рекомендации и пояснения к замечаниям.</p>
+      </a>
+      <a class="card service-card service-link" data-optional="builderAct" href="akt_osmotra_po_forme_zastroishika/akt_osmotra_po_forme_zastroishika.html">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-6h6v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>ПИК / А101</div>
+        <h3>Акт по форме застройщика</h3><p class="card-copy">Поможет быстрее перенести замечания в приложение или личный кабинет.</p>
+      </a>
+      <a class="card service-card service-link thermal" data-optional="thermalReport" href="teplovizionny_otchet/teplovizionny_otchet.html" aria-label="Тепловизионное заключение">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.7"/><path d="M11 12v6m0 0a2 2 0 1 0 0 .01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Тепловизор</div>
+        <h3>Тепловизионное заключение</h3><p class="card-copy">Отчет с выводами и фото.</p>
+      </a>
+      </div>
+    </section>
+
+    <section aria-label="Инструкции после осмотра">
+      <div class="instructions">
+        <a class="card service-card service-link instruction-card" href="chto_delat_posle_priemki/chto_delat_posle_priemki.html">
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8v3a5 5 0 0 0 10 0V8M5 8l-2 6h5L5 8Zm14 0-2 6h5l-3-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>После приёмки</div>
+          <h3>Что делать сразу после приёмки</h3><p class="card-copy">Как передать замечания застройщику и сохранить подтверждение отправки.</p>
+        </a>
+        <a class="card service-card service-link instruction-card" data-optional="bankValuation" href="instrukciya_ocenka_dlya_banka_partner/instrukciya_ocenka_dlya_banka_partner.html">
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <div class="label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 9 9-6 9 6M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 10h20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Оценка для банка</div>
+          <h3>Как получить отчёт об оценке</h3><p class="card-copy">Что подготовить и какие шаги пройти для получения отчёта.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner">
+    <span class="footer-brand">Эксперт Новострой · ИП Атаманов Павел Вячеславович</span>
+    <div class="footer-links">
+      <a href="https://expert-novostroy.ru/">expert-novostroy.ru</a>
+      <a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a>
+      <a class="footer-phone" href="tel:+74951528580"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>+7 495 152-85-80</a>
+    </div>
+  </div></footer>
+  <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
+    <script>
+    const options = new URLSearchParams(window.location.search);
+    document.querySelectorAll("[data-optional]").forEach((item) => {
+      if (options.get(item.dataset.optional) === "0") item.hidden = true;
+    });
+    const grid = document.getElementById("service-grid");
+    if (![...grid.children].some((item) => !item.hidden)) grid.closest("section").hidden = true;
+
+    const copyButton = document.getElementById("copy-act");
+    const toast = document.getElementById("copy-toast");
+    let toastTimer;
+    copyButton.addEventListener("click", async () => {
+      const link = new URL("пример документа без фото.pdf", window.location.href).href;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(link);
+          copied = true;
+        } else {
+          const field = document.createElement("textarea");
+          field.value = link;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          copied = document.execCommand("copy");
+          field.remove();
+        }
+      } catch (_) { copied = false; }
+      toast.textContent = copied ? "Ссылка на акт скопирована" : "Не удалось скопировать ссылку";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+  </script>
+</body>
+</html>
+
