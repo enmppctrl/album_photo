@@ -22,6 +22,11 @@
     .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0 0 12px}
     .section-heading h2{margin:0;color:var(--brand);font-size:23px;line-height:1.2}
     .section-heading p{margin:0;color:var(--muted);font-size:14px}
+    .compact-list .section-heading{margin-bottom:9px}
+    .compact-list .section-heading h2{font-size:20px}
+    .compact-list .card{padding:14px 15px}
+    .compact-list .card h3{font-size:15px}
+    .compact-list .route{margin-top:9px;padding-top:7px;font-size:11px}
     .payment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     .material-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     .card{position:relative;display:flex;min-width:0;flex-direction:column;padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);color:inherit;text-decoration:none}
@@ -30,9 +35,6 @@
     .card:hover{border-color:#bfd2df}
     .card-arrow{position:absolute;top:15px;right:15px;display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--accent-dark);font-size:14px;line-height:1;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
     .route{display:block;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);color:#8290a1;font:12px/1.4 Consolas,"Courier New",monospace;overflow-wrap:anywhere}
-    .step{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;color:var(--accent-dark);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-    .step-number{display:grid;place-items:center;width:25px;height:25px;border:1px solid #d5e2ea;border-radius:8px;background:var(--blue);font-size:12px;letter-spacing:0}
-    .tag{display:inline-flex;align-self:flex-start;margin:0 0 10px;padding:4px 8px;border:1px solid #ead8ac;border-radius:999px;background:#fff8e9;color:#7a5a17;font-size:11px;font-weight:700}
     .card--demo{background:#fffdf8;border-color:#eee1c5}
     .card--guide{background:var(--soft);box-shadow:none}
     .crm-intro,.crm-note{padding:14px 16px;border:1px solid #d5e2ea;border-radius:14px;background:var(--blue);color:#4d6678}
@@ -112,69 +114,67 @@
   </header>
 
   <main class="wrap">
-    <section aria-labelledby="payment-title">
+    <section class="compact-list" aria-labelledby="payment-title">
       <div class="section-heading">
         <h2 id="payment-title">Сценарий оплаты</h2>
-        <p>Путь клиента от оформления до подтверждения</p>
       </div>
       <div class="payment-grid">
         <a class="card" href="1_do_oplaty.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">1</span>До оплаты</span>
-          <h3>Индекс до оплаты</h3><p>Стартовая страница клиента: показывает доступные материалы и предлагает перейти к оплате.</p><code class="route">1_do_oplaty.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>1. До оплаты</h3><code class="route">1_do_oplaty.html</code>
         </a>
         <a class="card" href="2_oformlenie_oplaty.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">2</span>Заказ</span>
-          <h3>Оформление оплаты</h3><p>Состав заказа, стоимость и переход к платежу после согласия с условиями.</p><code class="route">2_oformlenie_oplaty.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>2. Оформление оплаты</h3><code class="route">2_oformlenie_oplaty.html</code>
         </a>
         <a class="card" href="3_ozhidanie_oplaty.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">3</span>Ожидание</span>
-          <h3>Подтверждение платежа</h3><p>Промежуточный экран, пока CRM получает подтверждение от платёжного сервиса.</p><code class="route">3_ozhidanie_oplaty.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>3. Ожидание подтверждения</h3><code class="route">3_ozhidanie_oplaty.html</code>
         </a>
         <a class="card" href="4_ne_proshla_ili_otmena_oplaty.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">4</span>Ошибка или отмена</span>
-          <h3>Оплата не завершена</h3><p>Показывается, если платеж отменён или не прошёл; помогает вернуться к оформлению.</p><code class="route">4_ne_proshla_ili_otmena_oplaty.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>4. Оплата не завершена</h3><code class="route">4_ne_proshla_ili_otmena_oplaty.html</code>
         </a>
         <a class="card" href="5_proverka_oplaty_zatyanulas.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">5</span>Проверка</span>
-          <h3>Проверка затянулась</h3><p>Сообщает, что платёж ещё проверяется, и предлагает подождать или проверить снова.</p><code class="route">5_proverka_oplaty_zatyanulas.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>5. Проверка затянулась</h3><code class="route">5_proverka_oplaty_zatyanulas.html</code>
         </a>
         <a class="card" href="6_oplata_podtvershdena.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">6</span>Оплачено</span>
-          <h3>Оплата подтверждена</h3><p>Оплаченный индекс с доступом к заказанным материалам и готовым кассовым чеком.</p><code class="route">6_oplata_podtvershdena.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>6. Оплата подтверждена</h3><code class="route">6_oplata_podtvershdena.html</code>
         </a>
         <a class="card" href="7_oplata_podtvershdena_net_cheka.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="step"><span class="step-number">7</span>Чек формируется</span>
-          <h3>Оплата подтверждена, чека пока нет</h3><p>Материалы уже доступны, а клиенту сообщается, что ссылка на чек появится после формирования.</p><code class="route">7_oplata_podtvershdena_net_cheka.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3>7. Оплачено, чека пока нет</h3><code class="route">7_oplata_podtvershdena_net_cheka.html</code>
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="materials-title">
+    <section class="compact-list" aria-labelledby="materials-title">
       <div class="section-heading">
         <h2 id="materials-title">Материалы осмотра</h2>
-        <p>Отчёты, акт и инструкции для клиента</p>
       </div>
       <div class="material-grid">
         <a class="card" href="albom_osmotra/albom_osmotra.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><h3>Альбом осмотра</h3><p>Основная страница с замечаниями, фотофиксацией, рекомендациями и пояснениями специалиста.</p><code class="route">albom_osmotra/albom_osmotra.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Альбом осмотра</h3><code class="route">albom_osmotra/albom_osmotra.html</code>
         </a>
         <a class="card card--demo" href="albom_osmotra_status_before_demo.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="tag">Демо · фото ожидаются</span><h3>Альбом до выгрузки фотографий</h3><p>Показывает клиенту замечания и рекомендации, пока фотографии специалиста ещё загружаются.</p><code class="route">albom_osmotra_status_before_demo.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Альбом до выгрузки фотографий</h3><code class="route">albom_osmotra_status_before_demo.html</code>
         </a>
         <a class="card" href="teplovizionny_otchet/teplovizionny_otchet.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><h3>Тепловизионный отчёт</h3><p>Пример готового отчёта с термограммами, фотографиями, выводами и рекомендациями.</p><code class="route">teplovizionny_otchet/teplovizionny_otchet.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Тепловизионный отчёт</h3><code class="route">teplovizionny_otchet/teplovizionny_otchet.html</code>
         </a>
         <a class="card card--demo" href="teplovizionny_otchet_status_before_demo.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><span class="tag">Демо · фото ожидаются</span><h3>Тепловизионный отчёт до выгрузки фото</h3><p>Заготовка отчёта с предупреждением об ожидающей выгрузке и местами для будущих фотографий.</p><code class="route">teplovizionny_otchet_status_before_demo.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Тепловизионный отчёт до выгрузки фото</h3><code class="route">teplovizionny_otchet_status_before_demo.html</code>
         </a>
         <a class="card" href="akt_osmotra_po_forme_zastroishika/akt_osmotra_po_forme_zastroishika.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><h3>Акт по форме застройщика</h3><p>Версия акта, помогающая клиенту перенести замечания в форму ПИК или А101.</p><code class="route">akt_osmotra_po_forme_zastroishika/akt_osmotra_po_forme_zastroishika.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Акт по форме застройщика</h3><code class="route">akt_osmotra_po_forme_zastroishika/akt_osmotra_po_forme_zastroishika.html</code>
         </a>
         <a class="card card--guide" href="chto_delat_posle_priemki/chto_delat_posle_priemki.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><h3>Что делать после приёмки</h3><p>Памятка о передаче замечаний застройщику, сохранении подтверждений и контроле устранения.</p><code class="route">chto_delat_posle_priemki/chto_delat_posle_priemki.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Что делать после приёмки</h3><code class="route">chto_delat_posle_priemki/chto_delat_posle_priemki.html</code>
         </a>
         <a class="card card--guide" href="instrukciya_ocenka_dlya_banka_partner/instrukciya_ocenka_dlya_banka_partner.html" target="_blank" rel="noopener">
-          <span class="card-arrow" aria-hidden="true">↗</span><h3>Инструкция по оценке для банка</h3><p>Пошаговое объяснение, что подготовить и как получить отчёт об оценке для банка.</p><code class="route">instrukciya_ocenka_dlya_banka_partner/instrukciya_ocenka_dlya_banka_partner.html</code>
+          <span class="card-arrow" aria-hidden="true">↗</span><h3>Инструкция по оценке для банка</h3><code class="route">instrukciya_ocenka_dlya_banka_partner/instrukciya_ocenka_dlya_banka_partner.html</code>
         </a>
       </div>
     </section>
