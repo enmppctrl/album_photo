@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <mask id="claim-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <path fill="#000" d="M29 4v9h10L29 4ZM15 22h17v3H15zM15 28h17v3H15zM15 34h10v3H15z"/>
+      <path d="m31 36 2.7 2.7L39 33" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+    <mask id="claim-badge" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <circle cx="35" cy="36" r="9" fill="#fff"/>
+      <path d="m31 36 2.7 2.7L39 33" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path fill="#fff" mask="url(#claim-cutouts)" d="M10 4h20l9 9v31H10V4Z"/>
+  <circle cx="35" cy="36" r="9" fill="#fff" mask="url(#claim-badge)"/>
+</svg>

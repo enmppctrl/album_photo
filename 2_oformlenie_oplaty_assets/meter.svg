@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <mask id="meter-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <rect x="17" y="9" width="14" height="15" rx="2" fill="#000"/>
+      <path fill="#000" d="M18 29h12v3H18zM20 36a2 2 0 1 1 4 0 2 2 0 0 1-4 0ZM27 36a2 2 0 1 1 4 0 2 2 0 0 1-4 0Z"/>
+      <path fill="#fff" d="M24 11s-5 5.2-5 8a5 5 0 0 0 10 0c0-2.8-5-8-5-8Z"/>
+    </mask>
+  </defs>
+  <rect x="12" y="4" width="24" height="40" rx="6" fill="#fff" mask="url(#meter-cutouts)"/>
+</svg>

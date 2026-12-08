@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f6">
+  <title>Отчет по материалам тепловизионного осмотра</title>
+  <style>
+    :root{
+      --ink:#263241;
+      --muted:#667085;
+      --line:#E5EAF1;
+      --soft:#F7F9FC;
+      --paper:#FFFFFF;
+      --brand:#424C5C;
+      --brand2:#5D8AA3;
+      --accent:#FFA828;
+      --warm:#FFF7E6;
+      --warm-line:#F0D59A;
+      --shadow:0 12px 38px rgba(38,50,65,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#EEF2F6;color:var(--ink);font:16px/1.48 Inter,Arial,"Helvetica Neue",sans-serif}
+    a{color:inherit}
+    .page{max-width:1180px;margin:0 auto;padding:54px 20px 70px}
+    .pdf-download-button{position:fixed;top:5px;right:17px;z-index:50;min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#424C5C;color:#fff;font:700 14px/1.25 Arial,sans-serif;box-shadow:0 6px 18px rgba(38,50,65,.2);cursor:pointer}
+    .pdf-download-button:hover{background:#303A49}
+    .pdf-download-button:disabled{opacity:.55;cursor:wait}
+    @media(min-width:1180px){.pdf-download-button{right:calc((100vw - 1180px)/2 + 25px)}}
+    @media(min-width:901px) and (max-width:1179px){.pdf-download-button{right:25px}}
+    .back-to-top{position:fixed;right:50px;bottom:24px;z-index:30;display:flex;width:50px;height:50px;align-items:center;justify-content:center;border:1px solid #dfe4ea;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(38,50,65,.2);color:#424c5c;text-decoration:none;font-size:25px;font-weight:700;line-height:1;transition:background .15s ease,transform .15s ease}
+    .back-to-top:hover{background:#fff;transform:translateY(-2px)}
+    .back-to-top:focus-visible{outline:3px solid #8bb9cf;outline-offset:3px}
+    @media(min-width:1180px){.back-to-top{right:calc((100vw - 1180px)/2 + 50px)}}
+    .cover,.card,.room,.descriptive,.equipment-appendix{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .cover{position:relative;overflow:hidden;padding:34px;margin-bottom:20px}
+    .header{display:grid;grid-template-columns:340px minmax(0,1fr);gap:42px;align-items:start}
+    .logo img{display:block;width:300px;max-width:100%;height:auto}
+    .contacts{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:10px 40px;padding-top:8px;align-items:start;color:var(--ink);font-size:14px}
+    .contacts-group{display:grid;gap:10px;align-content:start;min-width:0}
+    .contact-row{display:flex;gap:8px;align-items:baseline;min-width:0}
+    .contact-row span{color:var(--muted);white-space:nowrap}
+    .contact-row a{color:var(--brand2);text-decoration:none;overflow-wrap:anywhere}
+    .title-row{display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px}
+    .title-block{text-align:center}
+    h1{max-width:940px;margin:0 auto;color:var(--brand);font-size:40px;line-height:1.08;letter-spacing:-.025em}
+    .meta{display:block;width:100%;margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);font-size:16px;line-height:1.45}
+    .meta-line{margin:0 0 6px}
+    .meta-line:last-child{margin-bottom:0}
+    .meta-label{font-weight:700}
+    .verdict-card{padding:22px 24px}
+    .verdict-heading{margin:0 0 12px;color:var(--brand);font-size:25px;line-height:1.2}
+    .verdict-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .verdict{padding:20px 21px;border:1px solid var(--warm-line);border-radius:17px;background:linear-gradient(135deg,#FFFCF5 0%,var(--warm) 100%)}
+    .verdict h3{margin:0 0 9px;color:var(--brand);font-size:17px}
+    .status{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 10px;border-radius:999px;background:#FCEBE5;color:#8E3425;font-size:13px;font-weight:800;letter-spacing:.025em}
+    .status:before{content:"";width:8px;height:8px;border-radius:50%;background:#C6543F}
+    .verdict p:last-child{margin:0;color:#465263;font-size:14px}
+    .logic-note{margin:12px 0 0;padding:10px 13px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--soft);color:var(--muted);font-size:13px}
+    .section-title{margin:32px 2px 14px}
+    .section-title h2{margin:0;color:var(--brand);font-size:27px;line-height:1.2}
+    .room{overflow:hidden;margin:20px 0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .room-head{padding:20px 24px 15px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#F7F9FC,#fff)}
+    .room-head h3{margin:0;color:var(--brand);font-size:23px}
+    .photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:20px;align-items:start}
+    .photo-image{display:block;width:100%;height:auto;cursor:zoom-in}
+    .photo-image:focus-visible{outline:3px solid #8BB9CF;outline-offset:3px}
+    .descriptive{margin-top:30px;padding:28px 30px}
+    .descriptive>h2,.equipment-appendix>h2{margin:0 0 18px;color:var(--brand);font-size:28px;line-height:1.2}
+    .subsection{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+    .subsection h3{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--brand);font-size:20px}
+    .subsection>.block-heading{margin:0 0 18px;padding:0;border:0;color:var(--brand);font-size:20px;line-height:1.25}
+    .subsection h4{margin:18px 0 8px;color:var(--brand);font-size:16px}
+    .subsection p{margin:8px 0}
+    .source-list{margin:8px 0;padding-left:23px}
+    .source-list li{margin:7px 0}
+    .dash-list{margin:8px 0;padding-left:0;list-style:none}
+    .dash-list li{position:relative;margin:10px 0;padding-left:18px}
+    .dash-list li:before{content:"-";position:absolute;left:0;top:0}
+    .source-table,.data-table,.criteria-table,.dew-table{width:100%;border-collapse:collapse}
+    .source-table th,.source-table td,.data-table th,.data-table td,.criteria-table th,.criteria-table td,.dew-table th,.dew-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+    .source-table th,.data-table th,.criteria-table th,.dew-table th{background:var(--soft);color:var(--brand);font-weight:700}
+    .source-table td p{margin:10px 0}
+    .source-table td p:first-child{margin-top:0}
+    .source-table td p:last-child{margin-bottom:0}
+    .data-table{font-size:14px}
+    .data-table th:first-child,.data-table td:first-child{text-align:center;white-space:nowrap}
+    .table-wrap{overflow:auto}
+    .criteria-table{min-width:860px;font-size:13px}
+    .criteria-table td:first-child{min-width:260px}
+    .dew-table{min-width:1000px;table-layout:auto;font-size:12px;line-height:1.25}
+    .dew-table th,.dew-table td{padding:6px 7px;text-align:center;white-space:nowrap}
+    .dew-table th:first-child,.dew-table td:first-child{text-align:left}
+    .equipment-appendix{margin-top:24px;padding:26px 30px}
+    .equipment-appendix>.equipment-heading{font-size:20px}
+    .equipment-appendix .table-wrap{margin-bottom:12px}
+    .calibration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .calibration-card{margin:0;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .calibration-card img{display:block;width:100%;height:auto;border-radius:10px}
+    .photo-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:transparent;color:#fff}
+    .photo-viewer::backdrop{background:rgba(13,20,30,.94);backdrop-filter:blur(8px)}
+    .viewer-panel{position:relative;display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:68px 18px calc(88px + env(safe-area-inset-bottom))}
+    .viewer-stage{position:relative;display:grid;flex:0 0 auto;width:0;height:0;place-items:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+    .viewer-stage.is-zoomed{cursor:grab}
+    .viewer-stage.is-dragging{cursor:grabbing}
+    .viewer-image{display:block;width:100%;height:100%;object-fit:fill;place-self:center;transform:translate3d(0,0,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+    .viewer-close{position:absolute;top:16px;right:18px;z-index:2;display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(30,40,52,.75);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+    .viewer-controls{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;z-index:2;display:flex;align-items:center;gap:8px;transform:translateX(-50%);padding:8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(30,40,52,.82);backdrop-filter:blur(10px)}
+    .viewer-controls button{min-width:42px;height:40px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 16px/1 Arial,sans-serif;cursor:pointer}
+    .viewer-controls button:hover{background:rgba(255,255,255,.22)}
+    .viewer-controls .viewer-reset{font-size:13px}
+    .zoom-level{min-width:50px;text-align:center;font-size:13px;font-weight:700}
+    @media(max-width:900px){
+      .page{padding:52px 12px 36px}
+      .pdf-download-button{top:5px;right:17px;min-height:42px;padding:9px 12px;font-size:13px}
+      .back-to-top{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px}
+      .cover,.descriptive,.equipment-appendix{padding:22px 18px}
+      .header{grid-template-columns:1fr;gap:20px}
+      .logo img{width:300px;max-width:100%}
+      .contacts{grid-template-columns:1fr;gap:8px;padding-top:0}
+      .title-row{margin-top:30px}
+      .title-block{text-align:left}
+      h1{margin:0;font-size:34px}
+      .meta-line{display:block}
+      .meta-label{display:block;margin-bottom:2px}
+      .verdict-grid,.calibration-grid{grid-template-columns:1fr}
+      .verdict-card{padding:19px}
+      .room-head{padding:17px}
+      .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}
+      .descriptive>h2,.equipment-appendix>h2{font-size:24px}
+      .subsection h3{font-size:19px}
+      .source-table th,.source-table td,.data-table th,.data-table td{padding:8px}
+      .viewer-panel{padding:64px 8px calc(92px + env(safe-area-inset-bottom))}
+      .viewer-close{top:10px;right:10px}
+      .viewer-controls{gap:6px;bottom:calc(12px + env(safe-area-inset-bottom))}
+      .viewer-controls button{min-width:40px;height:42px;padding:0 10px}
+    }
+    @page{size:A4 portrait;margin:12mm}
+    @media print{
+      body{background:#fff;font-size:9pt;line-height:1.34}
+      .pdf-download-button{display:none!important}
+      .page{max-width:none;padding:0}
+      .cover,.card,.room,.descriptive,.equipment-appendix{box-shadow:none;border:0!important;border-radius:0}
+      .cover{padding:15px;margin-bottom:6mm;break-inside:avoid}
+      .header{grid-template-columns:55mm minmax(0,1fr);gap:8mm;align-items:start}
+      .logo img{width:55mm;max-width:55mm;height:auto}
+      .contacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 6mm;padding-top:0;font-size:7.5pt}
+      .contacts-group{gap:2mm}
+      .contact-row{gap:1.5mm;align-items:baseline}
+      .contact-row span{flex:0 0 auto;white-space:nowrap}
+      .contact-row a{min-width:0;overflow-wrap:anywhere}
+      .title-row{margin-top:7mm;gap:4mm}
+      .title-block{text-align:center}
+      h1{font-size:21pt;line-height:1.08}
+      .meta{display:grid;grid-template-columns:1fr;gap:1.5mm;padding:0;font-size:8.5pt;border:0}
+      .meta-line{display:flex;align-items:baseline;gap:1.5mm;margin:0;min-width:0}
+      .meta-label{display:inline;white-space:nowrap}
+      .meta-line span{min-width:0;overflow-wrap:anywhere}
+      .verdict-card{margin:0;padding:0;border:0;break-before:avoid;page-break-before:avoid;break-inside:avoid;page-break-inside:avoid}
+      .verdict-heading{margin:0 0 2mm;font-size:14pt}
+      .verdict-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+      .verdict{padding:8px;border:0;background:transparent;break-inside:avoid}
+      .verdict h3{margin:0 0 1mm;font-size:9pt}
+      .status{margin:0 0 1mm;padding:2px 6px;font-size:7.5pt}
+      .verdict p:last-child{margin:0;font-size:11pt;line-height:1.3}
+      .logic-note{margin-top:2mm;padding:0;border-left:0;font-size:7.5pt}
+      .section-title{margin:0 0 3mm;break-before:page;page-break-before:always;break-after:avoid;page-break-after:avoid}
+      .section-title h2{font-size:16pt}
+      .section-title+.room{break-before:avoid;page-break-before:avoid}
+      .section-title+.room~.room{break-before:page;page-break-before:always}
+      .table-wrap{overflow:visible}
+      .table-wrap thead{display:table-header-group}
+      .table-wrap tfoot{display:table-footer-group}
+      .table-wrap tr{break-inside:avoid;page-break-inside:avoid}
+      .room{margin:4mm 0;overflow:visible;break-inside:auto}
+      .room-head{padding:8px 10px;border:0;background:transparent;break-after:avoid;page-break-after:avoid}
+      .room-head h3{font-size:13pt}
+      .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm;padding:5mm}
+      .photo-image{cursor:default;break-inside:avoid;page-break-inside:avoid}
+      .descriptive{margin-top:0;padding:12px;break-before:page;page-break-before:always}
+      .descriptive>h2,.equipment-appendix>h2{font-size:16pt}
+      .subsection{margin-top:0;border:0;border-radius:0;background:transparent;padding:0}
+      .subsection h3,.subsection h4{break-after:avoid;page-break-after:avoid}
+      .subsection h3{font-size:12pt;padding-bottom:0;border-bottom:0}
+      .subsection h4{font-size:9.5pt}
+      .subsection p,.source-list,.dash-list{font-size:8pt}
+      .source-list li,.dash-list li{margin:3px 0}
+      .source-table,.data-table{font-size:7.5pt}
+      .source-table th,.source-table td,.data-table th,.data-table td{padding:4px 5px}
+      .criteria-table{min-width:0;font-size:7pt}
+      .criteria-table th,.criteria-table td{padding:3px}
+      .dew-table{min-width:0;width:100%;table-layout:fixed;font-size:6.5pt}
+      .dew-table th,.dew-table td{padding:2px 1.5px}
+      .dew-table th:first-child,.dew-table td:first-child{width:24mm;white-space:normal}
+      .equipment-appendix{margin-top:0;padding:12px;break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}
+      .calibration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+      .calibration-card{padding:6px;border:0;break-inside:avoid}
+      .calibration-card img{width:100%;max-height:180mm;object-fit:contain}
+      .photo-viewer{display:none!important}
+      .back-to-top{display:none!important}
+    }
+  </style>
+  <style>
+    @media screen and (max-width:900px){
+      .contacts{display:flex;flex-direction:column;gap:10px}
+      .contacts-group{display:contents}
+    }
+  </style>
+</head>
+<body>
+<button class="pdf-download-button" type="button" onclick="prepareThermalReportPrint()">Скачать в PDF</button>
+<main class="page" id="top">
+  <header class="cover">
+    <div class="header">
+      <div class="logo"><img src="assets/expert-novostroy-logo.webp" alt="Эксперт Новострой"></div>
+      <div class="contacts">
+        <div class="contacts-group">
+          <div class="contact-row"><span>Сайт</span><a href="https://expert-novostroy.ru/">expert-novostroy.ru</a></div>
+          <div class="contact-row"><span>Телефон</span><a href="tel:+74951528580">+74951528580</a></div>
+          <div class="contact-row"><span>Почта</span><a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a></div>
+        </div>
+        <div class="contacts-group">
+          <div class="contact-row"><span>МАКС</span><a href="https://max.ru/id730291384501_biz">max.ru/id730291384501_biz</a></div>
+          <div class="contact-row"><span>ВК</span><a href="https://vk.com/expert.novostroy">vk.com/expert.novostroy</a></div>
+          <div class="contact-row"><span>TG</span><a href="https://t.me/expert_novostroy">t.me/expert_novostroy_ru</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-row">
+      <div class="title-block">
+        <h1>Отчет по материалам тепловизионного осмотра</h1>
+      </div>
+      <div class="meta act-meta">
+        <p class="meta-line"><strong class="meta-label">Дата осмотра:</strong> <span>11.04.2026</span></p>
+        <p class="meta-line"><strong class="meta-label">Специалист:</strong> <span>Никитин Александр Александрович</span></p>
+        <p class="meta-line"><strong class="meta-label">Адрес объекта:</strong> <span>улица Пушкина, дом Колотушкина, квартира №5</span></p>
+        <p class="meta-line"><strong class="meta-label">Заказчик осмотра:</strong> <span>—</span></p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card verdict-card">
+    <h2 class="verdict-heading">Выводы по результатам осмотра</h2>
+    <div class="verdict-grid">
+      <article class="verdict">
+        <h3>Стены / тепловая защита</h3>
+        <p class="status">НЕ СООТВЕТСТВУЕТ</p>
+        <p>Качество выполненных строительных работ НЕ соответствует требованиям действующих строительных норм СП 50.13330.2012 “Тепловая защита зданий”.</p>
+      </article>
+      <article class="verdict">
+        <h3>Оконные блоки</h3>
+        <p class="status">НЕ СООТВЕТСТВУЮТ</p>
+        <p>Качество установленных оконных блоков НЕ соответствует требованиям действующего ГОСТа 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков»</p>
+      </article>
+    </div>
+    <p class="logic-note">Итоги указаны по квартире в целом: при выявлении нарушения в одном из обследованных мест общая оценка по соответствующей категории — «не соответствует».</p>
+  </section>
+
+  <div class="section-title"><h2>Фотоматериалы обследования</h2></div>
+
+  <section class="room">
+    <div class="room-head"><h3>Комната 1</h3></div>
+    <div class="photo-grid">
+      <img class="photo-image" src="assets/room-1-air-temperature.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-01.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-02.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-03.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-04.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-05.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-06.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-07.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-thermogram-08.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-airflow-01.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+      <img class="photo-image" src="assets/room-1-airflow-02.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 1">
+    </div>
+  </section>
+
+  <section class="room">
+    <div class="room-head"><h3>Комната 2</h3></div>
+    <div class="photo-grid">
+      <img class="photo-image" src="assets/room-2-air-temperature.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-01.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-02.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-03.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-04.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-05.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-06.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-07.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-08.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-09.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-10.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-11.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-12.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-13.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+      <img class="photo-image" src="assets/room-2-thermogram-14.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Комната 2">
+    </div>
+  </section>
+
+  <section class="room">
+    <div class="room-head"><h3>Кухня</h3></div>
+    <div class="photo-grid">
+      <img class="photo-image" src="assets/kitchen-air-temperature.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-01.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-02.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-03.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-04.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-05.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-06.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-07.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-08.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+      <img class="photo-image" src="assets/kitchen-thermogram-09.jpg" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Открыть фото из помещения Кухня">
+    </div>
+  </section>
+
+  <section class="descriptive">
+    <div class="subsection">
+      <h3 class="block-heading">1. Вводная часть</h3>
+      <h4>Сведения о специалисте</h4>
+      <table class="source-table">
+        <tbody>
+          <tr><th>Ф.И.О.</th><td>Никитин Александр Александрович</td></tr>
+          <tr>
+            <td colspan="2">
+              <p>- Диплом о профессиональной переподготовке № 0121425, регистрационный номер 19/2021/09 по дополнительной профессиональной программе «Судебная строительно-техническая и стоимостная экспертиза объектов недвижимости», выдан 14 сентября 2021 года специализированным образовательным структурным подразделением «Инновационного центра повышения квалификации и переподготовки» ООО «Опотьюнитиз».</p>
+              <p>- Удостоверение с регистрационным номером 137/21 о повышение квалификации по программе «Проведение энергетических обследований с целью повышения энергетической эффективности и энергосбережения» выдан 17 сентября 2021 года специализированным образовательным структурным подразделением «Инновационного центра повышения квалификации и переподготовки» ООО «Опотьюнитиз»</p>
+              <p>- Удостоверение № 0002912, регистрационный номер №03164-20/ПК о повышение квалификации по теме «Проектирование зданий и сооружений», выдан 08 апреля 2022 года учебным центром дополнительного профессионального обучения «Спецстандарт»</p>
+              <p>- Состоит в Национальном реестре специалистов в области строительства (НОСТРОЙ). Идентификационный номер записи: С-77-279707</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Вопросы, поставленные перед специалистом</h4>
+      <ol class="source-list">
+        <li>Определить, соответствует ли действующим строительным нормативам СП 50.13330.2012 «Тепловая защита зданий», качество выполненных работ в квартире по адресу: улица Пушкина, дом Колотушкина, квартира №5</li>
+        <li>Определить, соответствует ли действующему ГОСТу 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков», качество установленных оконных блоков в квартире по адресу: улица Пушкина, дом Колотушкина, квартира №5</li>
+      </ol>
+
+      <h4>Осмотр</h4>
+      <p>Дата проведения обследования: 11.04.2026 при достаточном искусственном и естественном освещении.</p>
+
+      <h4>Методики и используемая литература</h4>
+      <ul class="source-list">
+        <li>ГОСТ 31937-2011 «Здания и сооружения. Правила обследования и мониторинга технического состояния»;</li>
+        <li>СП 13-102-2003 «Правила обследования несущих строительных конструкций зданий и сооружений»;</li>
+        <li>ГОСТ 26433.0-85 «Система обеспечения точности геометрических параметров в строительстве. Правила выполнения измерений. Общие положения»;</li>
+        <li>МДС 23-1.2007 «Методические рекомендации по комплексному теплотехническому обследованию наружных ограждающих конструкций с применением тепловизионной техники»;</li>
+        <li>СП 50.13330.2012 «Свод правил. Тепловая защита зданий»;</li>
+        <li>СП 23-101-2004 «Проектирование тепловой защиты зданий».</li>
+        <li>ГОСТ 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков».</li>
+        <li>ГОСТ 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков».</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="descriptive">
+    <div class="subsection">
+      <h3 class="block-heading">2. Исследовательская часть</h3>
+      <p>В процессе исследования использовались положения нормативных правовых актов и методических документов. При проведении исследования использованы методы визуального контроля, измерительного контроля, инструментального контроля.</p>
+      <p>Специалистом было произведено визуальное и визуально-инструментальное обследование объекта, в соответствии с требованиями ГОСТ 31937-2011«Здания и сооружения. Правила обследования и мониторинга технического состояния». Произведены замеры геометрических характеристик в соответствии с ГОСТ 26433.2 94 «Система обеспечения точности геометрических параметров в строительстве. Правила выполнения измерений параметров зданий и сооружений».</p>
+      <p>Обследование строительных конструкций зданий и сооружений проводится в три связанных между собой этапа:</p>
+      <ul class="dash-list">
+        <li>подготовка к проведению обследования;</li>
+        <li>предварительное (визуальное) обследование;</li>
+        <li>детальное (инструментальное) обследование.</li>
+      </ul>
+      <p>В соответствии с требованиями п. 5.1.8 ГОСТ 31937-2011 «Здания и сооружения. Правила обследования и мониторинга технического состояния» подготовительные работы проводят с целью: ознакомления с объектом обследования, его объемно-планировочным и конструктивным решением, сбора и анализа проектно-технической документации; составления программы работ с учетом согласованного с заказчиком технического задания.</p>
+      <p>Специалистом произведен внешний осмотр конструкций, с выборочным фиксированием в акте осмотра, в соответствии с требованиями ГОСТ 31937- 2011 «Здания и сооружения. Правила обследования и мониторинга технического состояния».</p>
+
+      <h4>Исследование по вопросу</h4>
+      <ol class="source-list">
+        <li>Определить, соответствует ли действующим строительным нормативам СП 50.13330.2012 “Тепловая защита зданий”, качество выполненных работ в квартире по адресу: улица Пушкина, дом Колотушкина, квартира №5</li>
+        <li>Определить, соответствует ли действующему ГОСТу 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков», качество установленных оконных блоков в квартире по адресу: улица Пушкина, дом Колотушкина, квартира №5</li>
+      </ol>
+      <p>Для ответа на поставленный вопрос было произведены работы по тепловизионному обследованию внутренних стен жилого помещения проведены с целью выявления возможных скрытых конструктивных, технологических, теплоизоляционных и строительно-монтажных дефектов и прочих тепловых аномалий. Обследование проводится поочередно, начиная с первого помещения с левой стороны от входной двери и далее по часовой стрелке.</p>
+
+      <h4>Термины и определения</h4>
+      <ul class="source-list">
+        <li><strong>Тепловизор</strong> - прибор, предназначенный для преобразования теплового изображения объекта в видимое.</li>
+        <li><strong>Температурой точки росы</strong> называется предельная температура, до которой можно охлаждать воздух без выпадения конденсата, и начиная с которой процесс дальнейшего охлаждения сопровождается выпадением конденсата.</li>
+        <li><strong>Температурный перепад</strong> - разность двух значений температуры.</li>
+        <li><strong>Температурная аномалия</strong> - локальное отклонение температуры поверхности от нормы.</li>
+        <li><strong>Дефект</strong> – каждое отдельное несоответствие продукции требованиям проектной и/или нормативной документации, ухудшающее его свойства.</li>
+        <li><strong>Тепловой неразрушающий контроль</strong> - неразрушающий контроль, основанный на регистрации температурных полей объекта контроля</li>
+        <li><strong>Критический дефект ограждающей конструкции</strong> - теплотехнический дефект, который приводит к понижению температуры на внутренней поверхности ниже точки росы при расчетных температурно–влажностных условиях.</li>
+      </ul>
+
+      <h3>Поэлементные требования по тепловой защите</h3>
+      <p>Согласно пункта 5.1 СП 50.13330.2012 “Тепловая защита зданий”, температура на внутренних поверхностях ограждающих конструкций должна быть не ниже минимально допустимых значений (санитарно-гигиеническое требование). Нормируемый температурный перепад между температурой внутреннего воздуха и температурой внутренней поверхности ограждающей конструкции указан в таблице 5. СП 50.13330.2012</p>
+      <div class="table-wrap">
+        <table class="criteria-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Здания и помещения</th>
+              <th colspan="4">Нормируемый температурный перепад Δtн, °С, для</th>
+            </tr>
+            <tr>
+              <th>наружных стен</th>
+              <th>покрытий и чердачных перекрытий</th>
+              <th>перекрытий над проездами, подвалами и подпольями подвалами и подпольями</th>
+              <th>зенитных фонарей</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Жилые, лечебно-профилактические и детские учреждения, школы, интернаты</td><td>4,0</td><td>3,0</td><td>2,0</td><td>tв - tр</td></tr>
+            <tr><td>2. Общественные, кроме указанных в поз.1, административные и бытовые, за исключением помещений с влажным или мокрым режимом</td><td>4,5</td><td>4,0</td><td>2,5</td><td>tв - tр</td></tr>
+            <tr><td>3. Производственные с сухим и нормальным режимами</td><td>tв - tр, но не более 7</td><td>0,8(tв - tр), но не более 6</td><td>2,5</td><td>tв - tр</td></tr>
+            <tr><td>4. Производственные и другие помещения с влажным или мокрым режимом</td><td>tв - tр</td><td>0,8(tв - tр)</td><td>2,5</td><td>Не нормируется</td></tr>
+            <tr><td>5. Производственные здания со значительными избытками явной теплоты (более 23 Вт/м3) и расчетной относительной влажностью внутреннего воздуха не более 50%</td><td>12</td><td>12</td><td>2,5</td><td>tв - tр</td></tr>
+            <tr><td colspan="5">Обозначения: tв - то же, что в формуле (5.2); tр - температура точки росы, °С, при расчетной температуре tв и относительной влажности внутреннего воздуха, принимаемым согласно СанПиН 2.1.2.2645, ГОСТ 12.1.005 и СанПиН 2.2.4.548, СП 60.13330-2012 и нормам проектирования соответствующих зданий. Примечание. Для зданий картофеле- и овощехранилищ нормируемый температурный перепад Δtн для наружных стен, покрытий и чердачных перекрытий следует принимать по СП 109.13330.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Согласно пункту 5.7 СП 50.13330.2012 “Тепловая защита зданий”, температура внутренней поверхности ограждающей конструкции (за исключением вертикальных светопрозрачных конструкций, т.е. с углом наклона к горизонту 45° и более) в зоне теплопроводных включений, в углах и оконных откосах, а также зенитных фонарей должна быть не ниже точки росы.</p>
+      <p>Точка росы — это температура воздуха, при которой содержащийся в нём пар достигает состояния насыщения и начинает конденсироваться в росу. Для определения точки росы используем таблицу</p>
+      <div class="table-wrap">
+        <table class="dew-table">
+          <thead>
+            <tr><th rowspan="2">Температура °C</th><th colspan="12">Влажность %</th></tr>
+            <tr><th>40%</th><th>45%</th><th>50%</th><th>55%</th><th>60%</th><th>65%</th><th>70%</th><th>75%</th><th>80%</th><th>85%</th><th>90%</th><th>95%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>17</td><td>3,31</td><td>4,99</td><td>6,52</td><td>7,9</td><td>9,18</td><td>10,37</td><td>11,5</td><td>12,54</td><td>13,53</td><td>14,46</td><td>15,36</td><td>16,19</td></tr>
+            <tr><td>18</td><td>4,2</td><td>5,9</td><td>7,44</td><td>8,83</td><td>10,12</td><td>11,32</td><td>12,46</td><td>13,51</td><td>14,5</td><td>15,44</td><td>16,34</td><td>17,19</td></tr>
+            <tr><td>19</td><td>5,09</td><td>6,81</td><td>8,36</td><td>9,76</td><td>11,06</td><td>12,27</td><td>13,42</td><td>14,48</td><td>15,47</td><td>16,42</td><td>17,32</td><td>18,19</td></tr>
+            <tr><td>20</td><td>6</td><td>7,72</td><td>9,28</td><td>10,69</td><td>12</td><td>13,22</td><td>14,38</td><td>15,44</td><td>16,44</td><td>17,4</td><td>18,32</td><td>19,18</td></tr>
+            <tr><td>21</td><td>6,9</td><td>8,62</td><td>10,2</td><td>11,62</td><td>12,94</td><td>14,17</td><td>15,33</td><td>16,4</td><td>17,41</td><td>18,38</td><td>19,3</td><td>20,18</td></tr>
+            <tr><td>22</td><td>7,69</td><td>9,52</td><td>11,12</td><td>12,56</td><td>13,88</td><td>15,12</td><td>16,28</td><td>17,37</td><td>18,38</td><td>19,36</td><td>20,3</td><td>21,6</td></tr>
+            <tr><td>23</td><td>8,68</td><td>10,43</td><td>12,03</td><td>13,48</td><td>14,82</td><td>16,07</td><td>17,23</td><td>18,34</td><td>19,38</td><td>20,34</td><td>21,28</td><td>22,15</td></tr>
+            <tr><td>24</td><td>9,57</td><td>11,34</td><td>12,94</td><td>14,41</td><td>15,76</td><td>17,02</td><td>18,19</td><td>19,3</td><td>20,35</td><td>21,32</td><td>22,26</td><td>23,15</td></tr>
+            <tr><td>25</td><td>10,46</td><td>12,75</td><td>13,86</td><td>15,34</td><td>16,7</td><td>17,97</td><td>19,15</td><td>20,26</td><td>21,32</td><td>22,3</td><td>23,24</td><td>24,14</td></tr>
+            <tr><td>26</td><td>11,35</td><td>13,15</td><td>14,78</td><td>16,27</td><td>17,64</td><td>18,95</td><td>20,11</td><td>21,22</td><td>22,29</td><td>23,28</td><td>24,22</td><td>25,14</td></tr>
+            <tr><td>27</td><td>12,24</td><td>14,05</td><td>15,7</td><td>17,19</td><td>18,57</td><td>19,87</td><td>21,06</td><td>22,18</td><td>23,26</td><td>24,26</td><td>25,22</td><td>26,13</td></tr>
+            <tr><td>28</td><td>13,13</td><td>14,95</td><td>16,61</td><td>18,11</td><td>19,5</td><td>20,81</td><td>22,01</td><td>23,14</td><td>24,23</td><td>25,24</td><td>26,2</td><td>27,12</td></tr>
+            <tr><td>29</td><td>14,02</td><td>15,86</td><td>17,52</td><td>19,04</td><td>20,44</td><td>21,75</td><td>22,96</td><td>24,11</td><td>25,2</td><td>26,22</td><td>27,2</td><td>28,12</td></tr>
+            <tr><td>30</td><td>14,92</td><td>16,77</td><td>18,44</td><td>19,97</td><td>21,38</td><td>22,69</td><td>23,92</td><td>25,08</td><td>26,17</td><td>27,2</td><td>28,18</td><td>29,11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Минимальная температура внутренней поверхности остекления вертикальных светопрозрачных конструкций, т.е. с углом наклона к горизонту 45° и более должна быть не ниже 3 °С, для производственных зданий - не ниже 0 °С. Минимальная температура внутренней поверхности непрозрачных элементов вертикальных светопрозрачных конструкций не должна быть ниже точки росы внутреннего воздуха помещения, при расчетной температуре наружного воздуха -tн, °C, принимаемой в соответствии с пояснениями к формуле (5.4).</p>
+      <p>Температура внутренней поверхности ограждающей конструкции должна определяться по результатам расчета температурных полей всех зон с теплотехнической неоднородностью или по результатам испытаний в климатической камере в аккредитованной лаборатории.</p>
+      <p>Относительную влажность внутреннего воздуха для определения точки росы следует принимать:</p>
+      <ul class="source-list">
+        <li>для помещений жилых зданий, больничных учреждений, диспансеров, амбулаторно-поликлинических учреждений, родильных домов, домов-интернатов для престарелых и инвалидов, общеобразовательных детских школ, детских садов, яслей, яслей-садов (комбинатов) и детских домов - 55%;</li>
+        <li>для кухонь - 60%;</li>
+        <li>для ванных комнат - 65%;</li>
+        <li>для теплых подвалов и подполий с коммуникациями - 75%;</li>
+        <li>для теплых чердаков жилых зданий - 55%;</li>
+        <li>для других помещений общественных зданий (за исключением вышеуказанных) - 50%.</li>
+      </ul>
+      <p>Согласно пункту 5.3.11. ГОСТу 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков». Для обеспечения воздухо- и водопроницаемости оконных и балконных дверных блоков в соответствии с ГОСТ 23166 конструкция поворотных, откидных и поворотно-откидных устройств должна обеспечивать плотность и равномерность прилегания створки (полотна) к раме в течение всего срока эксплуатации, исходя из рекомендаций производителей профильных систем, применения определенного вида уплотнителя и соблюдения значения зазора под уплотнениями.</p>
+    </div>
+  </section>
+
+  <section class="equipment-appendix">
+    <h2 class="equipment-heading">3. Сведения о приборах и инструментах</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>№</th><th>Наименование</th><th>Сертификат о поверке/калибровке</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Измеритель комбинированный Testo 405</td><td>№С-АКЗ/08-10-2023 ГРСИ 17273-11 СН 41551641/911</td></tr>
+          <tr><td>2</td><td>Тепловизор инфракрасный Guide PF 210</td><td>№ С-АК3/01-12-2026/578083977, СН: ZC13AF024200121</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="calibration-grid">
+      <figure class="calibration-card">
+        <img src="assets/guide-pf210-cert.webp" alt="Скан свидетельства о поверке Guide PF 210" loading="lazy">
+      </figure>
+      <figure class="calibration-card">
+        <img src="assets/testo-405-cert.webp" alt="Скан свидетельства о поверке Testo 405" loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<dialog class="photo-viewer" id="photo-viewer" aria-label="Просмотр фотографии">
+  <div class="viewer-panel" id="viewer-panel">
+    <button class="viewer-close" id="viewer-close" type="button" aria-label="Закрыть фото">×</button>
+    <div class="viewer-stage" id="viewer-stage">
+      <img class="viewer-image" id="viewer-image" alt="">
+    </div>
+    <div class="viewer-controls" aria-label="Масштаб фотографии">
+      <button id="zoom-out" type="button" aria-label="Уменьшить">−</button>
+      <span class="zoom-level" id="zoom-level">100%</span>
+      <button id="zoom-in" type="button" aria-label="Увеличить">+</button>
+      <button class="viewer-reset" id="zoom-reset" type="button">Сбросить</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function prepareThermalReportPrint() {
+    const printButton = document.querySelector('.pdf-download-button');
+    const printImages = Array.from(document.querySelectorAll('.page img'));
+    if (printButton) printButton.disabled = true;
+    printImages.forEach(function(image) { image.loading = 'eager'; });
+    Promise.all(printImages.map(function(image) {
+      if (image.complete) return Promise.resolve();
+      return new Promise(function(resolve) {
+        image.addEventListener('load', resolve, {once:true});
+        image.addEventListener('error', resolve, {once:true});
+      });
+    })).then(function() {
+      window.print();
+    }).finally(function() {
+      if (printButton) printButton.disabled = false;
+    });
+  }
+
+  const photoDialog = document.getElementById("photo-viewer");
+  const viewerPanel = document.getElementById("viewer-panel");
+  const viewerStage = document.getElementById("viewer-stage");
+  const viewerImage = document.getElementById("viewer-image");
+  const zoomLevel = document.getElementById("zoom-level");
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let pinchStart = null;
+  let dragStart = null;
+  let swipeStart = null;
+  let currentPhotoIndex = -1;
+  const activePointers = new Map();
+  const photoImages = Array.from(document.querySelectorAll(".photo-image"));
+
+  function clampZoom(value) {
+    return Math.max(1, Math.min(5, value));
+  }
+
+  function renderZoom() {
+    const stageWidth = viewerStage.clientWidth || window.innerWidth;
+    const stageHeight = viewerStage.clientHeight || window.innerHeight;
+    const imageWidth = viewerImage.offsetWidth || viewerStage.clientWidth;
+    const imageHeight = viewerImage.offsetHeight || viewerStage.clientHeight;
+    const maxX = Math.max(0, (imageWidth * zoom - stageWidth) / 2);
+    const maxY = Math.max(0, (imageHeight * zoom - stageHeight) / 2);
+    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+    if (zoom === 1) {
+      offsetX = 0;
+      offsetY = 0;
+    }
+    viewerImage.style.transform = "translate3d(" + offsetX + "px," + offsetY + "px,0) scale(" + zoom + ")";
+    viewerStage.classList.toggle("is-zoomed", zoom > 1);
+    zoomLevel.textContent = Math.round(zoom * 100) + "%";
+  }
+
+  function setZoom(value) {
+    zoom = clampZoom(value);
+    renderZoom();
+  }
+
+  function resetZoom() {
+    zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
+    renderZoom();
+  }
+
+  function fitViewerImage() {
+    if (!viewerImage.naturalWidth || !viewerImage.naturalHeight) return;
+    const panelStyle = window.getComputedStyle(viewerPanel);
+    const availableWidth = viewerPanel.clientWidth - parseFloat(panelStyle.paddingLeft) - parseFloat(panelStyle.paddingRight);
+    const availableHeight = viewerPanel.clientHeight - parseFloat(panelStyle.paddingTop) - parseFloat(panelStyle.paddingBottom);
+    if (!availableWidth || !availableHeight) {
+      requestAnimationFrame(fitViewerImage);
+      return;
+    }
+    const fitScale = Math.min(1, availableWidth / viewerImage.naturalWidth, availableHeight / viewerImage.naturalHeight);
+    viewerStage.style.width = (viewerImage.naturalWidth * fitScale) + "px";
+    viewerStage.style.height = (viewerImage.naturalHeight * fitScale) + "px";
+    resetZoom();
+  }
+
+  function showPhotoAt(index) {
+    if (!photoImages.length) return;
+    currentPhotoIndex = (index + photoImages.length) % photoImages.length;
+    const sourceImage = photoImages[currentPhotoIndex];
+    const roomName = sourceImage.closest(".room").querySelector(".room-head h3").textContent.trim();
+    viewerStage.style.width = "0px";
+    viewerStage.style.height = "0px";
+    viewerImage.src = sourceImage.currentSrc || sourceImage.src;
+    viewerImage.alt = "Фото из помещения " + roomName;
+    if (viewerImage.complete && viewerImage.naturalWidth) requestAnimationFrame(fitViewerImage);
+  }
+
+  function openPhoto(sourceImage) {
+    const index = photoImages.indexOf(sourceImage);
+    if (index < 0) return;
+    if (!photoDialog.open) photoDialog.showModal();
+    showPhotoAt(index);
+  }
+
+  function stepPhoto(direction) {
+    if (currentPhotoIndex >= 0) showPhotoAt(currentPhotoIndex + direction);
+  }
+
+  viewerImage.addEventListener("load", fitViewerImage);
+  window.addEventListener("resize", function() {
+    if (photoDialog.open) fitViewerImage();
+  });
+
+  document.querySelectorAll(".photo-image").forEach(function(sourceImage) {
+    sourceImage.addEventListener("click", function() {
+      openPhoto(sourceImage);
+    });
+    sourceImage.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPhoto(sourceImage);
+      }
+    });
+  });
+
+  document.getElementById("viewer-close").addEventListener("click", function() {
+    photoDialog.close();
+  });
+  document.getElementById("zoom-in").addEventListener("click", function() {
+    setZoom(zoom + 0.25);
+  });
+  document.getElementById("zoom-out").addEventListener("click", function() {
+    setZoom(zoom - 0.25);
+  });
+  document.getElementById("zoom-reset").addEventListener("click", resetZoom);
+
+  photoDialog.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepPhoto(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepPhoto(-1);
+    }
+  });
+
+  photoDialog.addEventListener("click", function(event) {
+    if (event.target === photoDialog) {
+      photoDialog.close();
+    }
+  });
+  photoDialog.addEventListener("close", function() {
+    activePointers.clear();
+    pinchStart = null;
+    dragStart = null;
+    swipeStart = null;
+    currentPhotoIndex = -1;
+    viewerImage.removeAttribute("src");
+    viewerStage.style.width = "0px";
+    viewerStage.style.height = "0px";
+    resetZoom();
+  });
+
+  viewerStage.addEventListener("wheel", function(event) {
+    event.preventDefault();
+    setZoom(zoom * Math.exp(-event.deltaY * 0.001));
+  }, {passive:false});
+
+  viewerStage.addEventListener("dblclick", function(event) {
+    event.preventDefault();
+    setZoom(zoom === 1 ? 2 : 1);
+  });
+
+  function pointerDistance(points) {
+    const first = points[0];
+    const second = points[1];
+    return Math.hypot(second.x - first.x, second.y - first.y);
+  }
+
+  viewerStage.addEventListener("pointerdown", function(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    viewerStage.setPointerCapture(event.pointerId);
+    activePointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+
+    if (activePointers.size === 2) {
+      const points = Array.from(activePointers.values());
+      pinchStart = {distance:pointerDistance(points), zoom:zoom};
+      dragStart = null;
+      swipeStart = null;
+      viewerStage.classList.remove("is-dragging");
+    } else if (activePointers.size === 1 && zoom > 1) {
+      dragStart = {x:event.clientX, y:event.clientY, offsetX:offsetX, offsetY:offsetY};
+      swipeStart = null;
+      viewerStage.classList.add("is-dragging");
+    } else if (activePointers.size === 1 && event.pointerType !== "mouse") {
+      dragStart = null;
+      swipeStart = {pointerId:event.pointerId, x:event.clientX, y:event.clientY};
+    }
+  });
+
+  viewerStage.addEventListener("pointermove", function(event) {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+
+    if (activePointers.size >= 2 && pinchStart) {
+      const points = Array.from(activePointers.values());
+      setZoom(pinchStart.zoom * pointerDistance(points) / Math.max(1, pinchStart.distance));
+    } else if (activePointers.size === 1 && zoom > 1 && dragStart) {
+      offsetX = dragStart.offsetX + event.clientX - dragStart.x;
+      offsetY = dragStart.offsetY + event.clientY - dragStart.y;
+      renderZoom();
+      viewerStage.classList.add("is-dragging");
+    }
+  });
+
+  function finishPointer(event) {
+    const swipe = swipeStart && swipeStart.pointerId === event.pointerId && activePointers.size === 1
+      ? {x:swipeStart.x, y:swipeStart.y, endX:event.clientX, endY:event.clientY}
+      : null;
+    activePointers.delete(event.pointerId);
+    if (viewerStage.hasPointerCapture(event.pointerId)) {
+      viewerStage.releasePointerCapture(event.pointerId);
+    }
+    if (activePointers.size === 2) {
+      const points = Array.from(activePointers.values());
+      pinchStart = {distance:pointerDistance(points), zoom:zoom};
+      dragStart = null;
+      viewerStage.classList.remove("is-dragging");
+    } else if (activePointers.size === 1 && zoom > 1) {
+      const point = Array.from(activePointers.values())[0];
+      dragStart = {x:point.x, y:point.y, offsetX:offsetX, offsetY:offsetY};
+      pinchStart = null;
+      viewerStage.classList.add("is-dragging");
+    } else {
+      pinchStart = null;
+      dragStart = null;
+      swipeStart = null;
+      viewerStage.classList.remove("is-dragging");
+    }
+    if (swipe && event.type === "pointerup" && zoom === 1) {
+      const deltaX = swipe.endX - swipe.x;
+      const deltaY = swipe.endY - swipe.y;
+      if (Math.abs(deltaX) >= 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        stepPhoto(deltaX < 0 ? 1 : -1);
+      }
+    }
+  }
+
+  viewerStage.addEventListener("pointerup", finishPointer);
+  viewerStage.addEventListener("pointercancel", finishPointer);
+</script>
+<script>
+(function(){
+  var button=document.querySelector('.pdf-download-button');
+  if(!button)return;
+  var observedBlock=null;
+  var resizeObserver=window.ResizeObserver?new ResizeObserver(align):null;
+  function getFirstBlock(){
+    var report=document.getElementById('act-print-document');
+    if(report){
+      var isMobile=window.matchMedia('(max-width:900px)').matches;
+      var actBlock=isMobile?report.querySelector('.act-print-header'):report.querySelector('.sheet');
+      if(actBlock)return actBlock;
+    }
+    return document.querySelector('.page > .cover')||document.querySelector('.cover');
+  }
+  function align(){
+    var block=getFirstBlock();
+    if(!block)return;
+    if(resizeObserver&&block!==observedBlock){
+      resizeObserver.disconnect();
+      resizeObserver.observe(block);
+      observedBlock=block;
+    }
+    var bounds=block.getBoundingClientRect();
+    if(!bounds.width)return;
+    button.style.right=Math.max(0,document.documentElement.clientWidth-bounds.right+5)+'px';
+  }
+  align();
+  window.addEventListener('resize',align,{passive:true});
+  window.addEventListener('orientationchange',align);
+  if(window.MutationObserver){
+    new MutationObserver(align).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+<a class="back-to-top" href="#top" aria-label="В начало страницы" title="В начало страницы">↑</a>
+</body>
+</html>

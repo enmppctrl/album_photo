@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Акт осмотра · Эксперт Новострой</title>
+<style>
+:root{
+  --ink:#263241;
+  --muted:#667085;
+  --line:#E5EAF1;
+  --soft:#F7F9FC;
+  --paper:#FFFFFF;
+  --brand:#424C5C;
+  --brand2:#5D8AA3;
+  --accent:#FFA828;
+  --priority:#FFF7E6;
+  --priority-line:#F0D59A;
+  --shadow:0 12px 38px rgba(38,50,65,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EEF2F6;color:var(--ink);font-family:Inter,Arial,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.48}
+a{color:inherit}
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(238,242,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(229,234,241,.8)}
+.toolbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.print-button{appearance:none;border:0;border-radius:999px;background:var(--brand);color:#fff;padding:10px 18px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px rgba(66,76,92,.18)}
+.print-button:hover{background:#303A49}
+.page{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.cover,.panel,.room,.appendix-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.cover{padding:34px;margin-bottom:20px;overflow:hidden;position:relative}
+.cover:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--accent))}
+.header{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:start}
+.logo img{width:300px;max-width:100%;height:auto;display:block}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;font-size:14px;color:var(--ink)}
+.contacts div{display:flex;gap:7px;min-width:0}.contacts span{color:var(--muted)}.contacts a{color:var(--brand2);text-decoration:none;word-break:break-word}
+.title-row{margin-top:42px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.02em}.subtitle{margin:14px 0 0;color:var(--muted);font-size:17px;max-width:790px}
+.meta{display:grid;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:270px;font-size:15px}.meta b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.stat{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}.stat strong{display:block;font-size:28px;color:var(--brand);line-height:1}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.panel{padding:26px;margin:20px 0}.panel h2,.appendices h2{font-size:28px;line-height:1.15;margin:0 0 12px;color:var(--brand)}.panel-text{color:var(--muted);max-width:930px;margin:0 0 20px}.photo-policy{margin-top:-8px}.note{background:#FFF8EA;border:1px solid #FFE0A3;border-radius:16px;padding:14px 16px;color:#5F4A20;margin:20px 0 0}.muted{color:var(--muted)}
+.priority-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}.priority-grid::-webkit-scrollbar{height:8px}.priority-grid::-webkit-scrollbar-thumb{background:#D9DEE8;border-radius:999px}.priority-group{border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px;min-width:340px;scroll-snap-align:start;flex:0 0 340px}.priority-group h3{margin:0 0 12px;font-size:17px;color:var(--brand)}.priority-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}.priority-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.priority-num{display:inline-flex;align-items:center;justify-content:center;min-width:48px;border-radius:999px;border:1px solid var(--line);padding:5px 8px;background:var(--soft);text-decoration:none;font-weight:700;color:var(--brand)}.priority-title{font-weight:650}.priority-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.nav a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:14px;color:var(--brand)}
+.room{margin:20px 0;overflow:hidden}.room summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;background:#fff;border-bottom:1px solid var(--line);font-size:24px;font-weight:750;color:var(--brand)}.room summary::-webkit-details-marker{display:none}.room summary b{font-size:14px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 10px}.construct{padding:22px 26px 4px}.construct + .construct{border-top:1px solid var(--line)}.construct h3{margin:0 0 18px;font-size:15px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.defect-card{margin:0 0 16px;padding:18px;border:1px solid var(--line);border-radius:20px;background:#fff;break-inside:avoid}.defect-card.has-photo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}.defect-card.no-photo{display:block}.defect-card.is-priority{border-color:#D9B56A;background:linear-gradient(0deg,#fff,#fff),#fff}.defect-media{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:0;align-self:start;justify-self:start;width:220px}.defect-media img{width:100%;height:293px;aspect-ratio:3/4;object-fit:contain;display:block;background:#fff}.media-download{display:flex;align-items:center;justify-content:center;padding:10px 12px;font-size:13px;font-weight:750;text-decoration:none;color:var(--brand);background:var(--soft);border-bottom:1px solid var(--line)}.media-download:hover{background:#EEF3F8}.defect-body{min-width:0}.defect-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.defect-num{font-weight:750;color:var(--brand);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px}.badge{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750}.badge.priority{background:#FFF6E2;border:1px solid #F2D08B;color:#6B4B00}.defect-card h4{font-size:18px;line-height:1.35;margin:0 0 14px;color:var(--ink);font-weight:650}.recommendation{border-top:1px solid var(--line);padding-top:13px}.recommendation span{display:block;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.recommendation p{margin:0;color:#384454}.defect-card.no-photo .recommendation{max-width:930px}.defect-card.no-photo h4{max-width:980px}
+.appendices{margin-top:34px}.appendices h2{margin:0 0 20px}.appendix-card{padding:24px;margin:16px 0}.appendix-card h3{margin:0 0 16px;color:var(--brand);font-size:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--brand)}.document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.document-grid img{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff}
+.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+@media(max-width:900px){.header,.title-row,.defect-card.has-photo{grid-template-columns:1fr}.contacts,.stats,.document-grid{grid-template-columns:1fr}.defect-media{width:100%}.defect-media img{height:auto;max-height:none;aspect-ratio:auto}.priority-grid{display:grid;grid-template-columns:1fr;overflow:visible}.priority-group{min-width:0;flex:1 1 auto}.cover{padding:24px}.page{padding:14px}.room summary{font-size:20px;padding:18px}.construct{padding:18px}.toolbar-inner{display:grid}.print-button{width:100%}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:10.5pt;line-height:1.35}
+  .toolbar,.nav{display:none!important}
+  .page{max-width:none;padding:0;margin:0}
+  .cover,.panel,.room,.appendix-card{box-shadow:none;border-color:#D9DEE8;border-radius:12px}
+  .cover{padding:18px;margin-bottom:8mm;break-inside:avoid}
+  .cover:before{height:4px}
+  .header{grid-template-columns:1fr;gap:10px}.contacts{grid-template-columns:repeat(2,1fr);font-size:8.5pt}.title-row{margin-top:12px;grid-template-columns:1fr auto}.subtitle{font-size:10pt}.meta{font-size:9pt;min-width:200px;padding:10px;border-radius:10px}
+  h1{font-size:27pt}.panel{padding:14px;margin:6mm 0;break-inside:avoid}.panel h2,.appendices h2{font-size:17pt}.panel-text{font-size:9.5pt}.note{font-size:9pt;padding:9px;border-radius:10px}
+  .stats{gap:7px;margin-top:12px}.stat{padding:10px;border-radius:10px}.stat strong{font-size:18pt}.stat span{font-size:8.5pt}
+  .priority-grid{display:block}.priority-group{padding:11px;border-radius:10px}.priority-list{gap:7px}.priority-title{font-size:9.5pt}.priority-meta{font-size:8pt}.priority-num{min-width:38px;padding:3px 6px}
+  .room{margin:6mm 0;page-break-inside:auto;overflow:visible}.room summary{padding:10px 12px;font-size:15pt;break-after:avoid}.room summary b{font-size:8pt}.construct{padding:12px 12px 1px}.construct h3{font-size:9pt;margin-bottom:9px;break-after:avoid}
+  .defect-card{padding:10px;margin-bottom:8px;border-radius:10px;break-inside:avoid;page-break-inside:avoid}.defect-card.has-photo{grid-template-columns:40mm minmax(0,1fr);gap:10px}.defect-card h4{font-size:10.2pt;margin-bottom:8px}.defect-top{margin-bottom:6px}.defect-num,.badge{font-size:8pt;padding:3px 7px}.recommendation{padding-top:8px}.recommendation span{font-size:7.5pt;margin-bottom:3px}.recommendation p{font-size:9.2pt}.defect-media{border-radius:9px}.media-download{font-size:7.5pt;padding:5px 6px}.defect-media{width:40mm}.defect-media img{height:53mm;max-height:none;object-fit:contain;aspect-ratio:3/4}
+  .appendices{margin-top:8mm}.appendix-card{padding:12px;border-radius:10px;break-inside:avoid}.appendix-card h3{font-size:13pt}td,th{padding:5px 6px;font-size:8.7pt}.document-grid{grid-template-columns:repeat(2,1fr);gap:8px}.footer{font-size:8pt}
+}
+</style>
+<style>
+/* v6: rebuilt from v2 with stable client layout */
+.logo img{width:300px;max-width:100%;height:auto;display:block}
+.title-row{margin-top:32px;display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+.title-block{text-align:center}
+.title-block h1,h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.02em}
+.meta{width:100%;min-width:0;display:grid;grid-template-columns:180px 260px minmax(0,1fr) 260px;gap:12px;align-items:stretch;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:15px;line-height:1.42}
+.meta div{min-width:0}.meta strong{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}.meta b{display:block;color:var(--ink);font-size:15px;font-weight:650}
+.priority-grid{display:none!important}
+.priority-simple-list{display:grid;gap:22px;margin-top:18px}
+.priority-simple-group{border:1px solid var(--line);border-radius:22px;background:#fff;padding:20px 24px 18px}
+.priority-simple-group h3{margin:0 0 14px;color:var(--brand);font-size:22px;line-height:1.2}
+.priority-simple-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.priority-simple-group h3 + .priority-simple-row{border-top:0}
+.priority-simple-row:hover .priority-title{color:var(--brand2)}
+.priority-simple-content{display:grid;gap:4px;min-width:0}.priority-title{font-weight:750;font-size:18px;line-height:1.35}.priority-meta{color:var(--muted);font-size:14px;line-height:1.35}
+.back-to-priority{position:fixed;left:max(18px,calc((100vw - 1180px)/2 - 54px));bottom:24px;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.94);box-shadow:0 10px 24px rgba(38,50,65,.14);display:flex;align-items:center;justify-content:center;color:var(--brand);text-decoration:none;font-size:20px;font-weight:700;z-index:9}
+.back-to-priority:hover{background:#fff}
+.defect-card{margin:0 0 16px;padding:18px;border-radius:20px}
+.defect-card.has-photo{grid-template-columns:220px minmax(0,1fr);gap:20px}
+.defect-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.defect-card h4{font-size:18px;line-height:1.35;margin:0 0 14px;color:var(--ink);font-weight:650}
+.recommendation{padding-top:13px}.recommendation p{font-size:16px;line-height:1.48}
+@media(max-width:900px){
+  .toolbar{position:static;background:transparent;border-bottom:0;backdrop-filter:none}
+  .toolbar-inner{display:grid;padding:14px;gap:10px}.print-button{width:100%}
+  .logo img{width:300px;max-width:100%}.title-block{text-align:left}.title-block h1,h1{font-size:38px}
+  .meta{grid-template-columns:1fr;padding:16px 18px}
+  .priority-simple-list{gap:16px}.priority-simple-group{padding:18px;border-radius:20px}.priority-simple-group h3{font-size:20px}.priority-simple-row{gap:12px;padding:12px 0}.priority-title{font-size:16px}
+  .back-to-priority{left:14px;bottom:14px;width:40px;height:40px;z-index:6}
+  .defect-card h4{font-size:17px}
+}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  .toolbar,.nav,.back-to-priority{display:none!important}
+  .logo img{max-width:58mm}.cover{padding:15px;margin-bottom:6mm;break-inside:avoid}.title-row{margin-top:8mm;gap:5mm}.title-block{text-align:center}.title-block h1,h1{font-size:24pt}
+  .meta{display:grid;grid-template-columns:31mm 42mm 1fr 42mm;gap:4mm;padding:7mm;font-size:8.6pt;line-height:1.28}.meta strong{font-size:6.8pt;margin-bottom:1mm}.meta b{font-size:8.6pt}
+  .priority-simple-list{gap:4mm}.priority-simple-group{padding:4mm;border-radius:4mm;break-inside:avoid;page-break-inside:avoid}.priority-simple-group h3{font-size:13pt;margin-bottom:2mm}.priority-simple-row{gap:3mm;padding:2.5mm 0}.priority-title{font-size:9pt;line-height:1.25}.priority-meta{font-size:7.8pt}
+  .defect-card{padding:9px;margin-bottom:7px;break-inside:avoid;page-break-inside:avoid}.defect-card.has-photo{grid-template-columns:38mm minmax(0,1fr);gap:8px}.defect-card h4{font-size:9.7pt;line-height:1.28;margin-bottom:7px}.recommendation p{font-size:8.9pt;line-height:1.32}.defect-media{width:38mm}.defect-media img{height:50mm;object-fit:contain}
+}
+</style>
+<style>
+/* v7 fixes: classic meta list and stable mobile cards */
+.meta{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:10px !important;
+  width:100%;
+}
+.meta div{
+  display:block;
+}
+.meta strong{
+  display:block;
+  margin-bottom:3px;
+}
+.meta b{
+  display:block;
+}
+
+/* Keep photo cards stable on desktop */
+.defect-card.has-photo{
+  grid-template-columns:220px minmax(0,1fr) !important;
+  gap:20px !important;
+}
+.defect-media{
+  width:220px !important;
+  max-width:220px !important;
+}
+.defect-media img{
+  width:100% !important;
+  height:293px !important;
+  object-fit:contain !important;
+}
+
+/* Mobile: photo above, text below, no narrow text column */
+@media(max-width:900px){
+  .defect-card.has-photo{
+    display:block !important;
+    grid-template-columns:1fr !important;
+  }
+  .defect-media{
+    width:100% !important;
+    max-width:100% !important;
+    margin-bottom:16px;
+  }
+  .defect-media img{
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+    aspect-ratio:auto !important;
+    object-fit:contain !important;
+  }
+  .defect-body{
+    width:100% !important;
+  }
+  .defect-card h4{
+    word-break:normal;
+    overflow-wrap:anywhere;
+  }
+  .recommendation p{
+    word-break:normal;
+    overflow-wrap:anywhere;
+  }
+  .meta{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* PDF: compact but readable */
+@media print{
+  .meta{
+    grid-template-columns:1fr !important;
+    gap:2mm !important;
+    padding:6mm !important;
+  }
+  .defect-card.has-photo{
+    grid-template-columns:38mm minmax(0,1fr) !important;
+    gap:8px !important;
+  }
+  .defect-media{
+    width:38mm !important;
+    max-width:38mm !important;
+  }
+  .defect-media img{
+    height:50mm !important;
+  }
+}
+</style>
+<style>
+.header{grid-template-columns:340px minmax(0,1fr)!important;gap:42px!important;align-items:start!important}
+.logo img{width:300px!important;max-width:100%!important;height:auto!important}
+.contacts{grid-template-columns:repeat(2,minmax(260px,1fr))!important;gap:10px 40px!important;align-items:start!important;padding-top:8px}
+.contacts div{min-width:0;display:flex;gap:8px;align-items:baseline}.contacts span{flex:0 0 auto}
+.title-row{margin-top:34px!important}.title-block{text-align:center!important}
+.meta{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;width:100%}
+.meta div{display:flex!important;align-items:baseline;gap:10px;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.meta strong{display:inline!important;flex:0 0 auto;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:0!important;white-space:nowrap}
+.meta b{display:inline!important;min-width:0;color:var(--ink);font-size:15px;font-weight:650;line-height:1.35}
+.stats{gap:12px!important;margin-top:22px!important}
+.stat{display:flex!important;align-items:baseline;gap:12px;padding:16px 18px!important}
+.stat strong{display:inline!important;flex:0 0 auto;font-size:30px!important}.stat span{display:inline!important;margin-top:0!important;color:var(--muted);font-size:15px!important}
+@media(max-width:900px){
+  .header{grid-template-columns:1fr!important;gap:20px!important}.logo img{width:300px!important;max-width:100%!important}.contacts{grid-template-columns:1fr!important;gap:8px!important;padding-top:0}.title-block{text-align:left!important}
+  .meta div{display:block!important}.meta strong{display:block!important;margin-bottom:3px!important}.meta b{display:block!important}.stats{grid-template-columns:1fr!important}
+}
+@media print{
+  .stats,#priority,.all-defects-intro{display:none!important}
+  .cover{margin-bottom:6mm!important}
+  .header{grid-template-columns:55mm 1fr!important;gap:8mm!important}.logo img{max-width:55mm!important}
+  .contacts{grid-template-columns:1fr 1fr!important;gap:2mm 6mm!important;padding-top:0!important;font-size:8pt!important}
+  .title-row{margin-top:7mm!important;gap:4mm!important}.title-block{text-align:center!important}.title-block h1,h1{font-size:23pt!important}
+  .meta{display:grid!important;grid-template-columns:1fr!important;gap:1.8mm!important;padding:0!important;border:0!important;background:transparent!important}
+  .meta div{display:flex!important;gap:2mm!important;align-items:baseline;padding:2.2mm 3mm!important;border-radius:2.5mm!important;break-inside:avoid;page-break-inside:avoid}
+  .meta strong{display:inline!important;white-space:nowrap;font-size:7pt!important;margin:0!important}.meta b{display:inline!important;font-size:8.5pt!important;line-height:1.25!important}
+  .room:first-of-type{margin-top:0!important}
+}
+</style>
+<style>
+/* v9: inspection data as one clean block */
+.act-meta{
+  display:block !important;
+  width:100%;
+  background:var(--soft) !important;
+  border:1px solid var(--line) !important;
+  border-radius:18px !important;
+  padding:16px 18px !important;
+  color:var(--ink) !important;
+  font-size:16px !important;
+  line-height:1.45 !important;
+}
+.act-meta .meta-line{
+  margin:0 0 6px;
+  color:inherit;
+  font:inherit;
+}
+.act-meta .meta-line:last-child{
+  margin-bottom:0;
+}
+.act-meta .meta-label,
+.act-meta .meta-value{
+  color:inherit !important;
+  font:inherit !important;
+  font-weight:inherit !important;
+  letter-spacing:normal !important;
+  text-transform:none !important;
+}
+
+/* Appendix document images */
+.appendix-images{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:18px;
+}
+.appendix-images img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+}
+
+/* PDF: keep photo on the left and text on the right for photo remarks */
+@media print{
+  .act-meta{
+    display:block !important;
+    padding:5mm !important;
+    border-radius:3mm !important;
+    font-size:9pt !important;
+    line-height:1.35 !important;
+  }
+  .act-meta .meta-line{
+    margin:0 0 1.8mm !important;
+  }
+  .act-meta .meta-line:last-child{
+    margin-bottom:0 !important;
+  }
+
+  .defect-card.has-photo{
+    display:grid !important;
+    grid-template-columns:40mm minmax(0,1fr) !important;
+    gap:8px !important;
+    align-items:start !important;
+  }
+  .defect-card.has-photo .defect-media{
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:40mm !important;
+    max-width:40mm !important;
+    margin:0 !important;
+  }
+  .defect-card.has-photo .defect-media img{
+    width:100% !important;
+    height:52mm !important;
+    object-fit:contain !important;
+  }
+  .defect-card.has-photo .defect-body{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:auto !important;
+    min-width:0 !important;
+  }
+
+  .appendix-images{
+    grid-template-columns:repeat(2,1fr);
+    gap:4mm;
+    margin-top:4mm;
+  }
+  .appendix-images img{
+    border-radius:3mm;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+}
+@media(max-width:900px){
+  .act-meta{
+    font-size:15px !important;
+    padding:16px 18px !important;
+  }
+  .appendix-images{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+<style>
+/* v10 polish */
+.act-meta .meta-label{
+  font-weight:700 !important;
+}
+</style>
+<style>
+/* v11 refinements */
+
+/* Priority summary: same warm outline as priority defects */
+.priority-simple-group{
+  border-color:#D9B56A !important;
+}
+
+/* Defect number is now plain text inside the remark title */
+.defect-num{
+  display:none !important;
+}
+.defect-top{
+  display:flex !important;
+  gap:8px !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  margin-bottom:10px !important;
+}
+
+/* New photo download chip: compact, blue, same scale as "В первую очередь" */
+.download-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.2;
+  text-decoration:none;
+  color:#5D8AA3;
+  background:#F3F8FC;
+  border:1px solid #C9DAE8;
+  white-space:nowrap;
+}
+.download-chip:hover{
+  background:#EAF3F9;
+  border-color:#AFC8DA;
+}
+
+/* The photo block contains only the photo now */
+.defect-media{
+  padding:0 !important;
+}
+.defect-media img{
+  border-radius:0 !important;
+}
+
+/* Text title now includes "№X." */
+.defect-card h4{
+  margin-top:0 !important;
+}
+
+/* Keep chips aligned above the remark */
+.defect-top + h4{
+  margin-top:0 !important;
+}
+
+@media print{
+  .download-chip{
+    display:none !important;
+  }
+  .defect-top{
+    margin-bottom:6px !important;
+  }
+}
+</style>
+<style>
+/* v12 header contacts */
+.header{grid-template-columns:330px minmax(0,1fr)!important;gap:36px!important;align-items:start!important}
+.contacts-v12{display:grid!important;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr)!important;gap:32px!important;padding-top:8px!important}
+.contacts-group{display:grid!important;gap:10px!important;min-width:0}
+.contacts-v12 .contact-row{display:flex!important;gap:8px!important;align-items:baseline!important;min-width:0}
+.contacts-v12 .contact-row span{flex:0 0 auto;color:var(--muted)}
+.contacts-v12 .contact-row a{min-width:0;word-break:break-word}
+@media(max-width:900px){
+  .header{grid-template-columns:1fr!important;gap:20px!important}
+  .contacts-v12{grid-template-columns:1fr!important;gap:8px!important;padding-top:0!important}
+  .contacts-group{gap:8px!important}
+}
+@media print{
+  .header{grid-template-columns:55mm 1fr!important;gap:8mm!important}
+  .contacts-v12{grid-template-columns:1fr 1fr!important;gap:2mm 6mm!important;padding-top:0!important}
+  .contacts-group{gap:2mm!important}
+}
+</style>
+
+<style>
+/* v13 polish */
+.contacts-v12 .contact-row span,
+.contacts .contact-row span,
+.contacts span{
+  color:#263241 !important;
+}
+</style>
+<style>
+/* Онлайн-версия акта: листы A4 на компьютере, свободная верстка на телефоне. */
+:root{color-scheme:light}
+body{background:#e8edf2;color:#111;font-family:Arial,"Helvetica Neue",sans-serif}
+body>.toolbar,body>.page,body>.back-to-priority{display:none!important}
+.act-viewer-toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(20px,calc((100vw - 210mm)/2));background:rgba(248,250,252,.94);border-bottom:1px solid #dfe4ea;backdrop-filter:blur(10px)}
+.act-viewer-title{margin:0;color:#424c5c;font-size:16px;font-weight:700}
+.act-viewer-button{appearance:none;border:0;border-radius:10px;padding:11px 16px;background:#424c5c;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.act-viewer-button:hover{background:#303a49}
+.act-viewer-button:disabled{opacity:.55;cursor:wait}
+.pdf-download-button{position:fixed;top:5px;right:17px;z-index:50;min-height:44px;padding:10px 16px;border-radius:10px;box-shadow:0 6px 18px rgba(38,50,65,.2)}
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;width:50px;height:50px;align-items:center;justify-content:center;border:1px solid #dfe4ea;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(38,50,65,.2);color:#424c5c;text-decoration:none;font-size:25px;font-weight:700;line-height:1;transition:background .15s ease,transform .15s ease}
+.back-to-top:hover{background:#fff;transform:translateY(-2px)}
+.back-to-top:focus-visible{outline:3px solid #8bb9cf;outline-offset:3px}
+@media(min-width:1140px){.pdf-download-button{right:calc((100vw - 1140px)/2 + 5px)}.back-to-top{right:calc((100vw - 1140px)/2 + 30px)}}
+@media(min-width:901px) and (max-width:1139px){.pdf-download-button{right:calc((100vw - 794px)/2 + 5px)}.back-to-top{right:calc((100vw - 794px)/2 + 30px)}}
+#act-print-document{display:block!important;max-width:none;margin:0;padding:1px 0 32px;color:#111;font-family:Arial,"Helvetica Neue",sans-serif;font-size:10.5pt;line-height:1.38}
+#act-print-document.is-loading > :not(.act-loading){display:none!important}
+.act-loading{width:min(560px,calc(100% - 32px));margin:18vh auto;padding:24px;border:1px solid #dfe4ea;border-radius:16px;background:#fff;color:#667085;text-align:center;font-size:16px;box-shadow:0 8px 26px rgba(38,50,65,.08)}
+.sheet{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:210mm;height:297mm;margin:16px auto;padding:16mm 17mm 18mm;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(38,50,65,.14)}
+.sheet-content{box-sizing:border-box;width:100%;height:263mm;overflow:hidden;display:flow-root}
+body.act-print-layout #act-print-document{width:210mm!important;max-width:none!important;margin:0 auto!important;padding:0!important}
+body.act-print-layout .sheet{display:flex!important;flex-direction:column!important;width:210mm!important;height:297mm!important;margin:0 auto!important;padding:16mm 17mm 18mm!important;overflow:hidden!important}
+body.act-print-layout .sheet-content{display:flow-root!important;width:100%!important;height:263mm!important;overflow:hidden!important}
+.sheet-page-number{position:absolute;right:17mm;bottom:7mm;color:#667085;font-size:8pt}
+.act-print-header{display:grid;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr);align-items:start;gap:5mm;margin:0 0 12mm}
+.act-print-logo{display:block;width:68mm;max-height:28mm;object-fit:contain;object-position:left top}
+.act-print-contact-group{display:grid;align-content:start;gap:2mm;font-size:8pt;line-height:1.25}
+.act-print-contact-row{display:flex;align-items:baseline;gap:1.5mm;min-width:0}
+.act-print-contact-row span{flex:0 0 auto;color:#555;font-size:7.5pt}
+.act-print-contact-row a{min-width:0;color:#1454a0;text-decoration:underline;overflow-wrap:anywhere}
+.act-print-meta{display:grid;gap:2mm;margin:0 0 8mm;font-size:9.5pt}
+.act-print-meta p{margin:0}.act-print-meta strong{font-weight:700}.act-print-meta .meta-value{font-weight:400}
+@media(min-width:901px){
+  .act-print-header{align-items:center}
+  .act-print-contact-group{align-content:center;justify-items:center;text-align:center}
+  .act-print-contact-row{justify-content:center}
+}
+.act-print-title{margin:0 0 5mm;text-align:center;font-size:18pt;line-height:1.2}
+.act-room{margin:0 0 5mm}.act-room-title{margin:5mm 0 1mm;text-align:center;font-size:12pt;line-height:1.25}
+.act-construct{margin:0 0 3mm}.act-construct-title{margin:0 0 2mm;text-align:center;font-size:9.5pt;font-weight:400;line-height:1.25;text-transform:uppercase}
+.act-defect{margin:0 0 2.5mm;text-align:left;orphans:2;widows:2}.act-defect-text{margin:0 0 2mm}
+.act-defect-photo{margin:0 0 2mm}.act-defect-photo img{display:block;width:auto;height:104mm;max-width:100%;object-fit:contain;object-position:left center}
+.act-appendices{margin-top:8mm}.act-appendix-summary{margin:0 0 7mm;padding:0;border:0;border-radius:0;box-shadow:none}
+.act-appendix-summary h3{margin:0 0 3mm;font-size:11pt}.act-appendix-summary .table-wrap{overflow:visible}
+.act-appendix-summary table{width:100%;border-collapse:collapse;font-size:8.5pt}
+.act-appendix-summary td,.act-appendix-summary th{padding:1.5mm 2mm;border:0;border-bottom:1px solid #cdd3db;text-align:left;vertical-align:top}
+.act-appendix-summary th{background:#f2f4f7}.act-appendix-summary .note{margin:3mm 0 0;padding:2mm 0;border:0;border-radius:0;background:#fff;font-size:8.5pt}
+.act-appendix-image-page{min-height:250mm;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;break-inside:avoid}
+.act-appendix-image-page h3{align-self:stretch;margin:0 0 6mm!important;font-size:11pt!important}
+.act-appendix-image-page img{display:block;max-width:176mm;max-height:235mm;width:auto;height:auto;object-fit:contain}
+@media(max-width:900px){
+  body{background:#f2f4f7;font-size:16px;line-height:1.55}
+  .act-viewer-toolbar{display:none}
+  .pdf-download-button{top:5px;right:max(17px,calc((100vw - 760px)/2 + 17px));min-height:42px;padding:9px 12px;font-size:13px}
+  .back-to-top{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px}
+  #act-print-document{width:min(760px,100%);margin:0 auto;padding:52px 12px 28px;font-size:17px;line-height:1.58}
+  .sheet,.sheet-content{display:contents}.sheet-page-number{display:none}
+  .act-print-header{grid-template-columns:1fr;gap:14px;margin:0 0 16px;padding:18px;background:#fff;border:1px solid #e1e6ed;border-radius:16px}
+  .act-print-logo{width:min(280px,100%);max-height:none}.act-print-contact-group{gap:7px;font-size:14px;line-height:1.4}
+  .act-print-contact-row{flex-wrap:wrap;gap:5px}.act-print-contact-row span{font-size:13px}
+  .act-print-meta{gap:0;margin:0 0 18px;padding:15px 16px;background:#fff;border:1px solid #e1e6ed;border-radius:16px;font-size:15px;line-height:1.5}
+  .act-print-meta p{padding:7px 0;border-bottom:1px solid #edf0f4}.act-print-meta p:last-child{border-bottom:0}
+  .act-print-title{margin:18px 0 10px;text-align:left;font-size:25px;line-height:1.2}
+  .act-room{margin:0 0 18px;padding:16px 14px 4px;background:#fff;border:1px solid #e1e6ed;border-radius:18px}
+  .act-room-title{margin:0 0 15px;text-align:left;font-size:22px;line-height:1.25;color:#424c5c}
+  .act-construct{margin:0}.act-construct-title{margin:18px 0 8px;text-align:left;font-size:14px;font-weight:700;letter-spacing:.05em;color:#667085}
+  .act-defect{margin:0 0 12px;padding:15px;border:1px solid #e5eaf1;border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(38,50,65,.04)}
+  .act-defect-text{margin:0;font-size:18px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+  .act-defect-photo{margin:13px 0 0}.act-defect-photo img{width:100%;height:auto;max-height:420px;object-fit:contain;object-position:center;background:#f8fafc}
+  .act-appendices{margin-top:24px}.act-appendix-summary{margin:12px 0;padding:16px;border:1px solid #e1e6ed;border-radius:16px;background:#fff}
+  .act-appendix-summary h3{font-size:18px}.act-appendix-summary table{font-size:14px}
+  .act-appendix-summary td,.act-appendix-summary th{padding:9px 8px}.act-appendix-summary .note{padding:12px 0;font-size:14px}
+  .act-appendix-image-page{min-height:0;margin:14px 0;padding:16px;border:1px solid #e1e6ed;border-radius:16px;background:#fff}
+  .act-appendix-image-page h3{margin:0 0 12px!important;font-size:16px!important}
+  .act-appendix-image-page img{max-width:100%;max-height:70vh}
+}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm;margin:0;background:#fff!important}
+  .act-viewer-toolbar,.pdf-download-button{display:none!important}
+  body>.toolbar,body>.page,body>.back-to-priority{display:none!important}
+  #act-print-document{display:block!important;width:210mm;margin:0;padding:0;font-size:10.5pt;line-height:1.38}
+  .sheet{width:210mm;height:297mm;margin:0;border:0;box-shadow:none;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .sheet-content{height:263mm;overflow:hidden}
+}
+</style>
+<style>
+.toolbar-inner{flex-wrap:wrap}
+.print-actions{display:flex;justify-content:flex-end;gap:10px;flex:0 1 auto}
+.cover-print-actions{justify-content:center;margin:16px auto 0}
+.print-button{font-size:13px;line-height:1.25;text-align:center}
+.print-button.photos{background:#5D8AA3}
+.print-button.photos:hover{background:#4B768D}
+.cover:before{display:none!important}
+#act-print-document{display:none}
+@media(max-width:900px){
+  .toolbar-inner{display:block;padding:14px}
+  .print-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .cover-print-actions{justify-content:flex-start;margin-top:12px}
+  .print-button{width:100%;min-width:0;min-height:46px;padding:9px 6px;font-size:11px;border-radius:12px;overflow-wrap:anywhere}
+}
+@media print{
+  @page{size:A4 portrait;margin:16mm 17mm 18mm}
+  body[data-act-print-mode]{background:#fff!important;color:#111!important;font-family:Arial,"Helvetica Neue",sans-serif!important;font-size:10.5pt!important;line-height:1.38!important}
+  body[data-act-print-mode]>.toolbar,
+  body[data-act-print-mode]>.page,
+  body[data-act-print-mode]>.back-to-priority{display:none!important}
+  .print-actions{display:none!important}
+  body[data-act-print-mode]>#act-print-document{display:block!important;max-width:none!important;margin:0!important;padding:0!important;color:#111!important}
+  #act-print-document *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .act-print-header{display:grid;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr);align-items:start;gap:5mm;margin:0 0 12mm}
+  .act-print-logo{display:block;width:68mm;max-height:28mm;object-fit:contain;object-position:left top}
+  .act-print-contact-group{display:grid;align-content:start;gap:2mm;font-size:8pt;line-height:1.25}
+  .act-print-contact-row{display:flex;align-items:baseline;gap:1.5mm;min-width:0}
+  .act-print-contact-row span{flex:0 0 auto;color:#555;font-size:7.5pt}
+  .act-print-contact-row a{min-width:0;color:#1454a0;text-decoration:underline;overflow-wrap:anywhere}
+  .act-print-meta{display:grid;gap:2mm;margin:0 0 8mm;font-size:9.5pt}
+  .act-print-meta p{margin:0}
+  .act-print-meta strong{font-weight:400}
+  .act-print-title{margin:0 0 5mm;text-align:center;font-size:18pt;line-height:1.2}
+  .act-room{margin:0 0 5mm;break-inside:auto;page-break-inside:auto}
+  .act-room-title{margin:5mm 0 1mm;text-align:center;font-size:12pt;line-height:1.25;break-after:avoid;page-break-after:avoid}
+  .act-construct{margin:0 0 3mm;break-inside:auto;page-break-inside:auto}
+  .act-construct-title{margin:0 0 2mm;text-align:center;font-size:9.5pt;font-weight:400;line-height:1.25;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
+  .act-defect{margin:0 0 2.5mm;text-align:left;orphans:2;widows:2;break-inside:avoid;page-break-inside:avoid}
+  .act-defect-text{margin:0 0 2mm}
+  .act-defect-photo{margin:0 0 2mm;break-inside:avoid;page-break-inside:avoid}
+  .act-defect-photo img{display:block;width:auto;height:104mm;max-width:100%;object-fit:contain;object-position:left center}
+  .act-appendices{margin-top:8mm;break-before:page;page-break-before:always}
+  .act-appendices .appendix-card{margin:0 0 7mm;padding:0;border:0;border-radius:0;box-shadow:none;break-inside:auto;page-break-inside:auto}
+  .act-appendices .appendix-card h3{margin:0 0 3mm;font-size:11pt}
+  .act-appendices .act-appendix-card-specialist,
+  .act-appendices .act-appendix-card-organization,
+  .act-appendices .act-appendix-card-equipment{break-before:page;page-break-before:always}
+  .act-appendices .table-wrap{overflow:visible}
+  .act-appendices table{width:100%;border-collapse:collapse;font-size:8.5pt}
+  .act-appendices td,.act-appendices th{padding:1.5mm 2mm;border:0;border-bottom:1px solid #cdd3db;text-align:left;vertical-align:top}
+  .act-appendices th{background:#f2f4f7}
+  .act-appendices .note{margin:3mm 0 0;padding:2mm 0;border:0;border-radius:0;background:#fff;font-size:8.5pt}
+  .act-appendix-image-page{min-height:250mm;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}
+  .act-appendix-image-page h3{align-self:stretch;margin:0 0 6mm!important;font-size:11pt!important}
+  .act-appendix-image-page img{display:block;max-width:178mm;max-height:235mm;width:auto;height:auto;object-fit:contain}
+}
+</style>
+<style>
+/* A print always uses the same fixed A4 layout, regardless of the viewport. */
+body.act-print-layout #act-print-document{display:block!important;width:210mm!important;max-width:none!important;margin:0 auto!important;padding:0!important;font-size:10.5pt!important;line-height:1.38!important}
+body.act-print-layout .sheet{position:relative!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:210mm!important;height:297mm!important;margin:0 auto!important;padding:16mm 17mm 18mm!important;overflow:hidden!important;background:#fff!important;box-shadow:none!important}
+body.act-print-layout .sheet-content{display:flow-root!important;box-sizing:border-box!important;width:100%!important;height:263mm!important;overflow:hidden!important}
+body.act-print-layout .sheet-page-number{display:block!important;position:absolute!important;right:17mm!important;bottom:7mm!important;font-size:8pt!important}
+body.act-print-layout .back-to-top{display:none!important}
+body.act-print-layout .act-print-header{display:grid!important;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:5mm!important;margin:0 0 12mm!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+body.act-print-layout .act-print-logo{display:block!important;width:68mm!important;max-height:28mm!important;object-fit:contain!important;object-position:left top!important;transform:none!important}
+body.act-print-layout .act-print-contact-group{display:grid!important;align-content:center!important;justify-items:center!important;text-align:center!important;gap:2mm!important;font-size:8pt!important;line-height:1.25!important}
+body.act-print-layout .act-print-contact-row{display:flex!important;align-items:baseline!important;justify-content:center!important;gap:1.5mm!important;min-width:0!important;flex-wrap:nowrap!important}
+body.act-print-layout .act-print-contact-row span{flex:0 0 auto!important;font-size:7.5pt!important}
+body.act-print-layout .act-print-meta{display:grid!important;gap:2mm!important;margin:0 0 8mm!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;font-size:9.5pt!important;line-height:1.38!important;font-weight:400!important}
+body.act-print-layout .act-print-meta strong{font-weight:700!important}
+body.act-print-layout .act-print-meta .meta-value{font-weight:400!important}
+body.act-print-layout .act-print-meta p{margin:0!important;padding:0!important;border:0!important}
+body.act-print-layout .act-print-title{margin:0 0 5mm!important;text-align:center!important;font-size:18pt!important;line-height:1.2!important}
+body.act-print-layout .act-room{margin:0 0 5mm!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.act-print-layout .act-room-title{margin:5mm 0 1mm!important;text-align:center!important;font-size:12pt!important;line-height:1.25!important;color:#111!important}
+body.act-print-layout .act-construct{margin:0 0 3mm!important;padding:0!important}
+body.act-print-layout .act-construct-title{margin:0 0 2mm!important;text-align:center!important;font-size:9.5pt!important;font-weight:400!important;line-height:1.25!important;letter-spacing:normal!important;color:#111!important}
+body.act-print-layout .act-defect{margin:0 0 2.5mm!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;orphans:2!important;widows:2!important}
+body.act-print-layout .act-defect-text{margin:0 0 2mm!important;font-size:10.5pt!important;font-weight:400!important;line-height:1.38!important;overflow-wrap:normal!important}
+body.act-print-layout .act-appendices{margin-top:8mm!important}
+body.act-print-layout .act-appendix-summary{margin:0 0 7mm!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.act-print-layout .act-appendix-summary h3{margin:0 0 3mm!important;font-size:11pt!important}
+body.act-print-layout .act-appendix-summary .table-wrap{overflow:visible!important}
+body.act-print-layout .act-appendix-summary table{width:100%!important;border-collapse:collapse!important;font-size:8.5pt!important}
+body.act-print-layout .act-appendix-summary td,body.act-print-layout .act-appendix-summary th{padding:1.5mm 2mm!important;border:0!important;border-bottom:1px solid #cdd3db!important;text-align:left!important;vertical-align:top!important}
+body.act-print-layout .act-appendix-summary th{background:#f2f4f7!important}
+body.act-print-layout .act-appendix-summary .note{margin:3mm 0 0!important;padding:2mm 0!important;border:0!important;border-radius:0!important;background:#fff!important;font-size:8.5pt!important}
+body.act-print-layout .act-appendix-image-page{min-height:250mm!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;break-inside:avoid!important}
+body.act-print-layout .act-appendix-image-page h3{align-self:stretch!important;margin:0 0 6mm!important;font-size:11pt!important}
+body.act-print-layout .act-appendix-image-page img{display:block!important;max-width:176mm!important;max-height:235mm!important;width:auto!important;height:auto!important;object-fit:contain!important}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm!important;margin:0!important;background:#fff!important}
+  .act-viewer-toolbar,.back-to-top{display:none!important}
+  body>.toolbar,body>.page,body>.back-to-priority{display:none!important}
+  body.act-print-layout .sheet{margin:0!important;page-break-after:always!important;break-after:page!important}
+  body.act-print-layout .sheet:last-child{page-break-after:auto!important;break-after:auto!important}
+  body.act-print-layout #act-print-document *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style>
+@media(min-width:1140px){
+  body .sheet{zoom:1.437}
+  .pdf-download-button{top:5px}
+  #act-print-document > .sheet:first-child{margin-top:36.9px}
+}
+@media(min-width:901px) and (max-width:1139px){
+  .pdf-download-button{top:5px}
+  #act-print-document > .sheet:first-child{margin-top:53px}
+}
+@media print{body.act-print-layout .sheet{zoom:1!important}}
+</style>
+<style>
+@media screen and (max-width:900px){
+  .contacts-v12{display:flex!important;flex-direction:column!important;gap:8px!important}
+  .contacts-v12 .contacts-group{display:contents!important}
+}
+</style>
+</head>
+<body id="top">
+<button class="act-viewer-button pdf-download-button" disabled onclick="prepareActPrint()" type="button">Скачать в PDF</button>
+<a aria-label="В начало страницы" class="back-to-top" href="#top" title="В начало страницы">↑</a>
+<main class="page">
+<section class="cover">
+<div class="header">
+<div class="logo"><img alt="Эксперт Новострой" src="assets/logo.webp"/></div>
+<div class="contacts contacts-v12"><div class="contacts-group contacts-primary"><div class="contact-row"><span>Сайт</span><a href="https://expert-novostroy.ru/">expert-novostroy.ru</a></div><div class="contact-row"><span>Телефон</span><a href="tel:+74951528580">+74951528580</a></div><div class="contact-row"><span>Почта</span><a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a></div></div><div class="contacts-group contacts-social"><div class="contact-row"><span>МАКС</span><a href="https://max.ru/id730291384501_biz">max.ru/id730291384501_biz</a></div><div class="contact-row"><span>ВК</span><a href="https://vk.com/expert.novostroy">vk.com/expert.novostroy</a></div><div class="contact-row"><span>TG</span><a href="https://t.me/expert_novostroy">t.me/expert_novostroy_ru</a></div></div></div>
+</div>
+<div class="title-row"><div class="title-block">
+<h1>Акт осмотра</h1>
+</div><div class="meta act-meta" data-component="inspection-meta"><p class="meta-line" data-field="inspection_date"><strong class="meta-label">Дата осмотра:</strong> <span class="meta-value" data-bind="inspection.date">19.05.2026</span></p><p class="meta-line" data-field="specialist_name"><strong class="meta-label">Специалист:</strong> <span class="meta-value" data-bind="specialist.full_name">Даушев Вадим Аслямович</span></p><p class="meta-line" data-field="object_address"><strong class="meta-label">Адрес объекта:</strong> <span class="meta-value" data-bind="object.address">Российская Федерация, город Москва, внутригородская территория муниципальный округ Коммунарка, улица Эдварда Грига, дом 7, квартира 666</span></p><p class="meta-line" data-field="customer_name"><strong class="meta-label">Заказчик осмотра:</strong> <span class="meta-value" data-bind="customer.full_name">Иванов Иван Иванович</span></p></div></div>
+<div class="stats"><div class="stat"><strong>109</strong><span>замечаний в акте</span></div><div class="stat"><strong>41</strong><span>замечание с фото</span></div><div class="stat"><strong>8</strong><span>в первую очередь</span></div></div>
+</section>
+<section class="panel" id="priority">
+<h2>На что обратить внимание в первую очередь</h2>
+<p class="panel-text">Это не юридическая категория и не прогноз действий застройщика, а навигация по замечаниям, на которые стоит обратить внимание в первую очередь, потому что они касаются безопасности и рисков эксплуатации.</p><div class="priority-simple-list"><section class="priority-simple-group"><h3>Сантехника и водоснабжение</h3><a class="priority-simple-row" href="#defect-80"><span class="priority-num">№80</span><span class="priority-simple-content"><span class="priority-title">Не закреплен смеситель (ГОСТ 19681—2016)</span><span class="priority-meta">Санузел 1 (3.9 м²) · САНТЕХНИКА</span></span></a><a class="priority-simple-row" href="#defect-81"><span class="priority-num">№81</span><span class="priority-simple-content"><span class="priority-title">Перекручен шланг подачи воды унитаза</span><span class="priority-meta">Санузел 1 (3.9 м²) · САНТЕХНИКА</span></span></a><a class="priority-simple-row" href="#defect-100"><span class="priority-num">№100</span><span class="priority-simple-content"><span class="priority-title">Не герметизирован или некорректно загерметизирован стык унитаза, ванны или раковины с покрытием финишной отделки</span><span class="priority-meta">Санузел 2 (2.5 м²) · САНТЕХНИКА</span></span></a></section><section class="priority-simple-group"><h3>Электрика</h3><a class="priority-simple-row" href="#defect-109"><span class="priority-num">№109</span><span class="priority-simple-content"><span class="priority-title">Некорректный монтаж распаечной коробки</span><span class="priority-meta">Коридор 2 (0 м²) · ЭЛЕКТРИКА</span></span></a></section><section class="priority-simple-group"><h3>Входная дверь</h3><a class="priority-simple-row" href="#defect-53"><span class="priority-num">№53</span><span class="priority-simple-content"><span class="priority-title">Люфт дверного полотна входной двери в закрытом состоянии (ГОСТ 31173-2016 п.5.3.3, п.5.5.4, п.5.5.5)</span><span class="priority-meta">Коридор (10.1 м²) · ДВЕРИ</span></span></a><a class="priority-simple-row" href="#defect-54"><span class="priority-num">№54</span><span class="priority-simple-content"><span class="priority-title">Люфт дверной ручки входной двери (ГОСТ 538-2014, п.5.3.2-п.5.3.3)</span><span class="priority-meta">Коридор (10.1 м²) · ДВЕРИ</span></span></a><a class="priority-simple-row" href="#defect-55"><span class="priority-num">№55</span><span class="priority-simple-content"><span class="priority-title">Некорректная работа фурнитуры входной двери, требуется регулировка (ГОСТ 31173-2016, п.5.5.4-п.5.5.5)</span><span class="priority-meta">Коридор (10.1 м²) · ДВЕРИ</span></span></a><a class="priority-simple-row" href="#defect-56"><span class="priority-num">№56</span><span class="priority-simple-content"><span class="priority-title">Отклонение дверного блока входной двери от вертикали более 1,5 мм на 1м длины, более 3 мм на высоту изделия (ГОСТ 31173—2016 п.Г.6)</span><span class="priority-meta">Коридор (10.1 м²) · ДВЕРИ</span></span></a></section></div>
+</section>
+<section class="panel all-defects-intro">
+<h2>Все замечания</h2>
+<div class="nav"><a href="#room-1">Комната 1 (11 м²)</a><a href="#room-2">Комната 2 (9.8 м²)</a><a href="#room-3">Кухня (18.8 м²)</a><a href="#room-4">Коридор (10.1 м²)</a><a href="#room-5">Санузел 1 (3.9 м²)</a><a href="#room-6">Санузел 2 (2.5 м²)</a><a href="#room-7">Коридор 2 (0 м²)</a></div>
+</section>
+<details class="room" id="room-1" open=""><summary><span>Комната 1 (11 м²)</span><b>16 замеч.</b></summary>
+<section class="construct"><h3>ДВЕРИ</h3>
+<article class="defect-card no-photo" id="defect-1">
+<div class="defect-body">
+<h4>№1. Люфт дверной ручки межкомнатной двери (ГОСТ 538-2014 п.5.3.2-п.5.3.3)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Дверную ручку нужно закрепить или заменить. Люфт ухудшает работу механизма и со временем может привести к заклиниванию или поломке.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-2">
+<div class="defect-body">
+<h4>№2. Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить перекос дверного блока. Перекос может ухудшать притвор, вызывать заедание полотна и ускорять износ фурнитуры.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-3">
+<div class="defect-body">
+<h4>№3. В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Декоративные элементы нужно подогнать и закрепить без выраженных зазоров и уступов. Поврежденные наличники или доборы заменить либо восстановить.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1</h3>
+<article class="defect-card has-photo" id="defect-4">
+
+<div class="defect-body">
+
+<h4>№4. Торцы профиля оконного блока имеют механические дефекты (ГОСТ 30673-2013 п. 4.2.8)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Повреждения торцов профиля следует восстановить или заменить поврежденный элемент. После устранения проверить плотность примыканий.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-5">
+
+<div class="defect-body">
+
+<h4>№5. Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Стеклопакет нужно очистить и оценить повреждение. Поверхностные дефекты допускают реставрацию, при трещинах, сколах или нарушении герметичности требуется замена.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-6">
+<div class="defect-body">
+<h4>№6. Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Раму следует очистить от строительных составов и проверить поверхность. Наплывы могут скрывать повреждения профиля или стеклопакета.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-7">
+<div class="defect-body">
+<h4>№7. Требуется регулировка фурнитуры оконного/балконного блока (ГОСТ 30674— 2023 п.5.9.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Фурнитуру нужно отрегулировать и смазать. Это восстановит нормальное открывание и закрывание створки, снизит риск продувания.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-8">
+<div class="defect-body">
+<h4>№8. Выход подоконника за пределы стены менее 50 мм (ГОСТ 34378-2018 п.7.3.2.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно привести выпуск подоконной доски к нормативному размеру или согласованной комплектации. При невозможности — заменить элемент.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card has-photo" id="defect-9">
+
+<div class="defect-body">
+
+<h4>№9. На лицевой поверхности плинтуса имеются механические повреждения, наплывы, бугорки, раковины, царапины и пятна (СП 71.13330.2017 п.8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденный плинтус следует восстановить или заменить. После ремонта поверхность должна быть ровной, без сколов, пятен и наплывов.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-10">
+<div class="defect-body">
+<h4>№10. Наличие зазора между напольным плинтусом и напольным покрытием (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плинтус нужно переустановить или подогнать, устранив зазоры у стены и пола. Примыкание должно быть ровным и плотным.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-11">
+
+<div class="defect-body">
+
+<h4>№11. Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно проверить основание и переложить покрытие на неровном участке. Перепады могут вызывать просадки, скрип и повреждение замков.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-12">
+
+<div class="defect-body">
+
+<h4>№12. Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Участок покрытия с просадкой нужно разобрать, проверить основание и переложить. Просадка может привести к скрипу, щелям и повреждению замков.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-13">
+<div class="defect-body">
+<h4>№13. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card has-photo" id="defect-14">
+
+<div class="defect-body">
+
+<h4>№14. Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Обойное покрытие нужно переклеить или восстановить на дефектных участках. Пузыри, отслоения и загрязнения не должны оставаться после приемки.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-15">
+
+<div class="defect-body">
+
+<h4>№15. Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность стены нужно выровнять до нормативных значений. Отклонения могут быть заметны после финишной отделки и установки мебели.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>КОНДИЦИОНЕР</h3>
+<article class="defect-card no-photo" id="defect-16">
+<div class="defect-body">
+<h4>№16. Отсутствует вывод трассы кондиционера (ГОСТ 26963-86 п.3.3; п.3.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно выполнить предусмотренный проектом вывод трассы кондиционера или подтвердить, что он не входит в договорную комплектацию.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-2" open=""><summary><span>Комната 2 (9.8 м²)</span><b>18 замеч.</b></summary>
+<section class="construct"><h3>ДВЕРИ</h3>
+<article class="defect-card has-photo" id="defect-17">
+
+<div class="defect-body">
+
+<h4>№17. Механические повреждения межкомнатной двери: царапины, сколы, вмятины, трещины (ГОСТ 475-2016 п.5.6.4)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные элементы дверного блока нужно восстановить. При глубоких вмятинах, трещинах или нарушении покрытия — заменить; при локальных дефектах допустима реставрация.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-18">
+<div class="defect-body">
+<h4>№18. Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить перекос дверного блока. Перекос может ухудшать притвор, вызывать заедание полотна и ускорять износ фурнитуры.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-19">
+<div class="defect-body">
+<h4>№19. Некорректное примыкание дверных доборов или наличников межкомнатной двери к стене и полу (ГОСТ 475-2016 п.5.4.8)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Следует корректно подогнать доборы и наличники к стене и полу, устранить щели и зазоры. При повреждении элементов — заменить.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1</h3>
+<article class="defect-card has-photo" id="defect-20">
+
+<div class="defect-body">
+
+<h4>№20. Дефекты на ПВХ-профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 30673-2013 п.4.2.8; ГОСТ 30674—2023 п.5.4.7)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденный профиль следует восстановить специализированной реставрацией. При трещинах, вздутиях или нарушении геометрии — заменить поврежденный элемент.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-21">
+<div class="defect-body">
+<h4>№21. Некорректный монтаж штапика оконного блока: щели или уступы между смежными изделиями (ГОСТ 30674—2023 п.5.3.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Штапик необходимо установить корректно, устранить щели и уступы. При повреждении или деформации штапик лучше заменить.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-22">
+
+<div class="defect-body">
+
+<h4>№22. Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Стеклопакет нужно очистить и оценить повреждение. Поверхностные дефекты допускают реставрацию, при трещинах, сколах или нарушении герметичности требуется замена.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-23">
+<div class="defect-body">
+<h4>№23. Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Раму следует очистить от строительных составов и проверить поверхность. Наплывы могут скрывать повреждения профиля или стеклопакета.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-24">
+<div class="defect-body">
+<h4>№24. Требуется регулировка фурнитуры оконного/балконного блока (ГОСТ 30674— 2023 п.5.9.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Фурнитуру нужно отрегулировать и смазать. Это восстановит нормальное открывание и закрывание створки, снизит риск продувания.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-25">
+
+<div class="defect-body">
+
+<h4>№25. Механические повреждения подоконной доски ПВХ: трещины, царапины, сколы (ГОСТ 30674—2023 п. 5.4.7)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Подоконную доску нужно восстановить или заменить в зависимости от степени повреждения. Трещины и сколы не должны ухудшать эксплуатацию и внешний вид.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-26">
+<div class="defect-body">
+<h4>№26. Выход подоконника за пределы стены менее 50 мм (ГОСТ 34378-2018 п.7.3.2.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно привести выпуск подоконной доски к нормативному размеру или согласованной комплектации. При невозможности — заменить элемент.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1</h3>
+<article class="defect-card has-photo" id="defect-27">
+
+<div class="defect-body">
+
+<h4>№27. Некорректный монтаж порожной планки: зазоры, щели, искривление(СП 29.13330.2011 п.5.29)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Порожную планку нужно переустановить: устранить зазоры, щели и искривление. Крепление должно быть плотным и безопасным.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-28">
+<div class="defect-body">
+<h4>№28. Наличие зазора между напольным плинтусом и напольным покрытием (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плинтус нужно переустановить или подогнать, устранив зазоры у стены и пола. Примыкание должно быть ровным и плотным.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-29">
+<div class="defect-body">
+<h4>№29. Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Участок покрытия с просадкой нужно разобрать, проверить основание и переложить. Просадка может привести к скрипу, щелям и повреждению замков.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-30">
+
+<div class="defect-body">
+
+<h4>№30. Отклонения плоскости кварц-винилового покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 71.13330.2017 п.8.14)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно проверить основание и переложить покрытие на неровном участке. Перепады могут вызывать просадки, скрип и повреждение замков.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-31">
+<div class="defect-body">
+<h4>№31. Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолочный декоративный уголок нужно переустановить или заменить, устранив щели и зазоры в стыках.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card has-photo" id="defect-32">
+
+<div class="defect-body">
+
+<h4>№32. Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Обойное покрытие нужно переклеить или восстановить на дефектных участках. Пузыри, отслоения и загрязнения не должны оставаться после приемки.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-33">
+<div class="defect-body">
+<h4>№33. Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность стены нужно выровнять до нормативных значений. Отклонения могут быть заметны после финишной отделки и установки мебели.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>КОНДИЦИОНЕР</h3>
+<article class="defect-card no-photo" id="defect-34">
+<div class="defect-body">
+<h4>№34. Отсутствует вывод трассы кондиционера (ГОСТ 26963-86 п.3.3; п.3.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно выполнить предусмотренный проектом вывод трассы кондиционера или подтвердить, что он не входит в договорную комплектацию.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-3" open=""><summary><span>Кухня (18.8 м²)</span><b>18 замеч.</b></summary>
+<section class="construct"><h3>ОКОННЫЙ/БАЛКОННЫЙ БЛОК 1</h3>
+<article class="defect-card has-photo" id="defect-35">
+
+<div class="defect-body">
+
+<h4>№35. Дефекты на ПВХ-профиле оконного блока: риски, раковины, вздутия, царапины, пузырьки, трещины (ГОСТ 30673-2013 п.4.2.8; ГОСТ 30674—2023 п.5.4.7)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденный профиль следует восстановить специализированной реставрацией. При трещинах, вздутиях или нарушении геометрии — заменить поврежденный элемент.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-36">
+
+<div class="defect-body">
+
+<h4>№36. Пороки стекла: механические повреждения и загрязнения стеклопакетов (ГОСТ 24866—2014 п.5.1.3; ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Стеклопакет нужно очистить и оценить повреждение. Поверхностные дефекты допускают реставрацию, при трещинах, сколах или нарушении герметичности требуется замена.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-37">
+<div class="defect-body">
+<h4>№37. Наличие наплывов шпатлевки, краски и других строительных составов на раме оконного блока: возможны скрытые повреждения. (ГОСТ 30698-2014 п.11.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Раму следует очистить от строительных составов и проверить поверхность. Наплывы могут скрывать повреждения профиля или стеклопакета.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-38">
+
+<div class="defect-body">
+
+<h4>№38. Механические повреждения подоконной доски ПВХ: трещины, царапины, сколы (ГОСТ 30674—2023 п. 5.4.7)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Подоконную доску нужно восстановить или заменить в зависимости от степени повреждения. Трещины и сколы не должны ухудшать эксплуатацию и внешний вид.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-39">
+<div class="defect-body">
+<h4>№39. Отклонение от вертикали оконного блока более 1,5 мм на 1 м длины, более 3 мм на всю высоту (ГОСТ 30971-2012 п.5.2.4)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Следует проверить геометрию установки окна и работу створок. Перекос может вызывать продувание, износ фурнитуры и затрудненное открывание.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-40">
+<div class="defect-body">
+<h4>№40. Выход подоконника за пределы стены менее 50 мм (ГОСТ 34378-2018 п.7.3.2.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно привести выпуск подоконной доски к нормативному размеру или согласованной комплектации. При невозможности — заменить элемент.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card no-photo" id="defect-41">
+<div class="defect-body">
+<h4>№41. Загрязнение поверхности пола: возможны скрытые дефекты (СП 48.13330.2019 п.6.2.6 )</h4>
+<div class="recommendation"><span>Что сделать</span><p>Пол нужно очистить и повторно осмотреть. Загрязнение может скрывать царапины, сколы, вздутия или другие повреждения покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-42">
+
+<div class="defect-body">
+
+<h4>№42. Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно проверить основание и переложить покрытие на неровном участке. Перепады могут вызывать просадки, скрип и повреждение замков.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-43">
+<div class="defect-body">
+<h4>№43. Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Участок покрытия с просадкой нужно разобрать, проверить основание и переложить. Просадка может привести к скрипу, щелям и повреждению замков.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-44">
+<div class="defect-body">
+<h4>№44. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-45">
+<div class="defect-body">
+<h4>№45. Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолочный декоративный уголок нужно переустановить или заменить, устранив щели и зазоры в стыках.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-46">
+
+<div class="defect-body">
+
+<h4>№46. Механические повреждения полотна натяжного потолока (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Полотно натяжного потолка нужно восстановить специализированным ремонтом или заменить при значительных повреждениях. Дефект не должен увеличиваться.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card no-photo" id="defect-47">
+<div class="defect-body">
+<h4>№47. Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Обойное покрытие нужно переклеить или восстановить на дефектных участках. Пузыри, отслоения и загрязнения не должны оставаться после приемки.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-48">
+
+<div class="defect-body">
+
+<h4>№48. Меление окрашенной поверхности стены, полосы, подтеки, пятна, брызги, исправления, выделяющиеся на общем фоне (СП 71.13330.2017 п.7.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Окрашенную поверхность нужно подготовить и перекрасить. Полосы, подтеки, пятна и следы инструмента должны быть устранены.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-49">
+<div class="defect-body">
+<h4>№49. Отклонение по вертикали более 0,5 мм на 1м или более 5мм на всю высоту помещения (СП 71.13330.2017 п.7.2.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность стены нужно выровнять до нормативных значений. Отклонения могут быть заметны после финишной отделки и установки мебели.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-50">
+<div class="defect-body">
+<h4>№50. Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность стены нужно выровнять до нормативных значений. Отклонения могут быть заметны после финишной отделки и установки мебели.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-51">
+
+<div class="defect-body">
+
+<h4>№51. Обойное покрытие сильно повреждено, вмятины, порезы, разрывы (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные участки обоев нужно переклеить. Разрывы, порезы и выраженные вмятины обычно не устраняются локальной подкраской.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>КОНДИЦИОНЕР</h3>
+<article class="defect-card no-photo" id="defect-52">
+<div class="defect-body">
+<h4>№52. Отсутствует вывод трассы кондиционера (ГОСТ 26963-86 п.3.3; п.3.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно выполнить предусмотренный проектом вывод трассы кондиционера или подтвердить, что он не входит в договорную комплектацию.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-4" open=""><summary><span>Коридор (10.1 м²)</span><b>15 замеч.</b></summary>
+<section class="construct"><h3>ДВЕРИ</h3>
+<article class="defect-card is-priority no-photo" id="defect-53">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№53. Люфт дверного полотна входной двери в закрытом состоянии (ГОСТ 31173-2016 п.5.3.3, п.5.5.4, п.5.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Следует отрегулировать притвор и крепления входной двери. Люфт может вызывать стук полотна, неплотное закрывание, продувание и ускоренный износ фурнитуры.</p></div>
+</div>
+</article>
+<article class="defect-card is-priority no-photo" id="defect-54">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№54. Люфт дверной ручки входной двери (ГОСТ 538-2014, п.5.3.2-п.5.3.3)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Дверную ручку нужно закрепить или заменить. Люфт ухудшает работу механизма и может привести к заклиниванию, особенно на входной двери.</p></div>
+</div>
+</article>
+<article class="defect-card is-priority no-photo" id="defect-55">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№55. Некорректная работа фурнитуры входной двери, требуется регулировка (ГОСТ 31173-2016, п.5.5.4-п.5.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Фурнитуру нужно отрегулировать, смазать и проверить работу двери. При повреждении механизмов — заменить неисправные элементы.</p></div>
+</div>
+</article>
+<article class="defect-card is-priority no-photo" id="defect-56">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№56. Отклонение дверного блока входной двери от вертикали более 1,5 мм на 1м длины, более 3 мм на высоту изделия (ГОСТ 31173—2016 п.Г.6)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить перекос входной двери. Перекос может ухудшать притвор, вызывать заедание полотна, продувание и ускоренный износ фурнитуры.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-57">
+
+<div class="defect-body">
+
+<h4>№57. Механические повреждения входной двери: царапины, сколы, вмятины, трещины(ГОСТ 31173-2016 п.5.6.6-п.5.6.7)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные элементы дверного блока нужно восстановить. При глубоких вмятинах, трещинах или нарушении покрытия — заменить; при локальных дефектах допустима реставрация.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-58">
+
+<div class="defect-body">
+
+<h4>№58. В местах стыковки наличников, доборов и других декоративных элементов входной двери, зазоры и уступы более 2,0 мм (ГОСТ 31173-2016)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Декоративные элементы нужно подогнать и закрепить без выраженных зазоров и уступов. Поврежденные наличники или доборы заменить либо восстановить.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-59">
+<div class="defect-body">
+<h4>№59. Не закреплены доборы, наличники и дверные коробки входной двери (ГОСТ 475-2016 п.5.4.8)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Доборы, наличники и коробку нужно надежно закрепить. Неподвижные элементы не должны люфтить, отходить от основания или повреждать лицевую поверхность.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card has-photo" id="defect-60">
+
+<div class="defect-body">
+
+<h4>№60. Отклонения плоскости напольного покрытия при проверке двухметровой контрольной рейкой более 2мм (СП 29.13330.2011 п.4.11; ТР 114-01 п.7.3)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно проверить основание и переложить покрытие на неровном участке. Перепады могут вызывать просадки, скрип и повреждение замков.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-61">
+<div class="defect-body">
+<h4>№61. Поверхность покрытия пола из ламината имеет просадку более 1 мм (ТК 58-04 п.3.20)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Участок покрытия с просадкой нужно разобрать, проверить основание и переложить. Просадка может привести к скрипу, щелям и повреждению замков.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-62">
+<div class="defect-body">
+<h4>№62. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-63">
+<div class="defect-body">
+<h4>№63. Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолочный декоративный уголок нужно переустановить или заменить, устранив щели и зазоры в стыках.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-64">
+<div class="defect-body">
+<h4>№64. Очертания выступающих элементов из под полотна натяжного потолка (СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить выступающие элементы под полотном или переустановить полотно. На поверхности не должны проявляться скрытые конструкции.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card no-photo" id="defect-65">
+<div class="defect-body">
+<h4>№65. Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Обойное покрытие нужно переклеить или восстановить на дефектных участках. Пузыри, отслоения и загрязнения не должны оставаться после приемки.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-66">
+<div class="defect-body">
+<h4>№66. Просвет под рейкой по вертикали более 0,5 мм на 1 метр (СП 71.13330.2017 п.7.2.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность стены нужно выровнять до нормативных значений. Отклонения могут быть заметны после финишной отделки и установки мебели.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-67">
+
+<div class="defect-body">
+
+<h4>№67. Обойное покрытие сильно повреждено, вмятины, порезы, разрывы (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные участки обоев нужно переклеить. Разрывы, порезы и выраженные вмятины обычно не устраняются локальной подкраской.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-5" open=""><summary><span>Санузел 1 (3.9 м²)</span><b>14 замеч.</b></summary>
+<section class="construct"><h3>ДВЕРИ</h3>
+<article class="defect-card no-photo" id="defect-68">
+<div class="defect-body">
+<h4>№68. Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить перекос дверного блока. Перекос может ухудшать притвор, вызывать заедание полотна и ускорять износ фурнитуры.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card no-photo" id="defect-69">
+<div class="defect-body">
+<h4>№69. Некорректный монтаж порожной планки: зазоры, щели, искривление(СП 29.13330.2011 п.5.29)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Порожную планку нужно переустановить: устранить зазоры, щели и искривление. Крепление должно быть плотным и безопасным.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-70">
+<div class="defect-body">
+<h4>№70. Изменение характерного звучания при простукивании плитки напольной: пустоты в кладке плитки (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку с пустотами нужно переложить или закрепить по технологии. Пустоты увеличивают риск трещин и отслоения при эксплуатации.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-71">
+
+<div class="defect-body">
+
+<h4>№71. Уступы между смежными изделиями напольной плитки более 1мм (СП 71.13330.2017 п.8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку с превышением уступов нужно переложить или заменить. Поверхность должна быть ровной, без травмоопасных перепадов и заметных дефектов.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-72">
+
+<div class="defect-body">
+
+<h4>№72. Отклонение ширины межплиточного шва напольной плитки более 0,5мм (СП 71.13330.2017 п.7.4.13; п.7.14.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Швы нужно привести к равномерной ширине в пределах норматива. При необходимости выполнить локальную перекладку плитки.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-73">
+
+<div class="defect-body">
+
+<h4>№73. Трещины в межплиточных швах (СП 71.13330.2017 п.7.4.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Трещины в межплиточных швах нужно расчистить и заполнить заново. В мокрых зонах это снижает риск проникновения влаги под плитку.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-74">
+<div class="defect-body">
+<h4>№74. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-75">
+
+<div class="defect-body">
+
+<h4>№75. Панель потолка. Механические повреждения (ГОСТ Р 58324-2018 п.10.6.2.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные или провисающие панели потолка нужно закрепить, выровнять или заменить. Конструкция не должна иметь люфт и деформации.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card has-photo" id="defect-76">
+
+<div class="defect-body">
+
+<h4>№76. Неровность плоскости облицовки настенной плитки более 2мм при контроле двухметровой рейкой (СП 71.13330.2017 п.7.4.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность плитки нужно выровнять. При превышении допуска требуется локальная перекладка участков, чтобы устранить неровности.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-77">
+<div class="defect-body">
+<h4>№77. Отклонение ширины межплиточного шва настенной плитки более 0.5мм (СП 71.13330.2017 п.7.4.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Швы нужно привести к равномерной ширине в пределах норматива. При необходимости выполнить локальную перекладку плитки.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-78">
+<div class="defect-body">
+<h4>№78. Не облицована стена плиткой за ванной</h4>
+<div class="recommendation"><span>Что сделать</span><p>Участок стены за ванной нужно облицевать плиткой или выполнить предусмотренную проектом отделку. Это защитит поверхность от влаги.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-79">
+
+<div class="defect-body">
+
+<h4>№79. Трещины в межплиточном шве настенной плитки (СП 71.13330.2017 п.7.4.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Трещины в межплиточных швах нужно расчистить и заполнить заново. В мокрых зонах это снижает риск проникновения влаги под плитку.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>САНТЕХНИКА</h3>
+<article class="defect-card is-priority no-photo" id="defect-80">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№80. Не закреплен смеситель (ГОСТ 19681—2016)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Смеситель нужно надежно закрепить и проверить герметичность соединений. Люфт может привести к протечке и повреждению отделки.</p></div>
+</div>
+</article>
+<article class="defect-card is-priority no-photo" id="defect-81">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№81. Перекручен шланг подачи воды унитаза</h4>
+<div class="recommendation"><span>Что сделать</span><p>Шланг подачи воды нужно установить без перекрута. Перегиб снижает пропускную способность и может привести к повреждению шланга или протечке.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-6" open=""><summary><span>Санузел 2 (2.5 м²)</span><b>20 замеч.</b></summary>
+<section class="construct"><h3>ДВЕРИ</h3>
+<article class="defect-card has-photo" id="defect-82">
+
+<div class="defect-body">
+
+<h4>№82. Механические повреждения межкомнатной двери: царапины, сколы, вмятины, трещины (ГОСТ 475-2016 п.5.6.4)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные элементы дверного блока нужно восстановить. При глубоких вмятинах, трещинах или нарушении покрытия — заменить; при локальных дефектах допустима реставрация.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-83">
+<div class="defect-body">
+<h4>№83. Отклонение блока межкомнатной двери от вертикали более 1,5 мм на 1м длины, более 3,0 мм на всю длину изделия (СТО НОСТРОЙ 2.11.161-2014 п.11.4.)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить перекос дверного блока. Перекос может ухудшать притвор, вызывать заедание полотна и ускорять износ фурнитуры.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-84">
+<div class="defect-body">
+<h4>№84. В местах стыковки наличников, доборов и других декоративных элементов межкомнатной двери, зазоры и уступы более 0,7 мм (ГОСТ 475-2016 п.5.3.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Декоративные элементы нужно подогнать и закрепить без выраженных зазоров и уступов. Поврежденные наличники или доборы заменить либо восстановить.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card has-photo" id="defect-85">
+
+<div class="defect-body">
+
+<h4>№85. Дефекты на лицевой поверхности напольной плитки: царапины, сколы, трещины, окалины (СП 71.13330.2017 п.8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные плитки следует заменить или восстановить, если дефект допускает локальную реставрацию. После работ швы нужно заполнить заново.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-86">
+<div class="defect-body">
+<h4>№86. Изменение характерного звучания при простукивании плитки напольной: пустоты в кладке плитки (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку с пустотами нужно переложить или закрепить по технологии. Пустоты увеличивают риск трещин и отслоения при эксплуатации.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-87">
+
+<div class="defect-body">
+
+<h4>№87. Уступы между смежными изделиями напольной плитки более 1мм (СП 71.13330.2017 п.8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку с превышением уступов нужно переложить или заменить. Поверхность должна быть ровной, без травмоопасных перепадов и заметных дефектов.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-88">
+
+<div class="defect-body">
+
+<h4>№88. Порог в санузле менее 15мм или более 20мм (СП 29.1330.2011 п.4.8)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Порог в санузле нужно привести к нормативной высоте. Он помогает ограничить распространение воды при аварийной ситуации.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-89">
+<div class="defect-body">
+<h4>№89. Отклонение ширины межплиточного шва напольной плитки более 0,5мм (СП 71.13330.2017 п.7.4.13; п.7.14.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Швы нужно привести к равномерной ширине в пределах норматива. При необходимости выполнить локальную перекладку плитки.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-90">
+<div class="defect-body">
+<h4>№90. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-91">
+
+<div class="defect-body">
+
+<h4>№91. Механические повреждения полотна натяжного потолока (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Полотно натяжного потолка нужно восстановить специализированным ремонтом или заменить при значительных повреждениях. Дефект не должен увеличиваться.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card has-photo" id="defect-92">
+
+<div class="defect-body">
+
+<h4>№92. Дефекты на лицевой поверхности настенной плитки: царапины, сколы, трещины, окалины (ГОСТ 13996—2019 п.6.1.3-п.6.1.4)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные плитки следует заменить или восстановить, если дефект допускает локальную реставрацию. После работ швы нужно заполнить заново.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-93">
+<div class="defect-body">
+<h4>№93. Загрязнение облицовки финишного покрытия поверхности настенной плитки (СП 71.13330.2017 п.7.4.12)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку нужно очистить от загрязнений и проверить поверхность. Загрязнение может скрывать сколы, царапины и дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-94">
+
+<div class="defect-body">
+
+<h4>№94. Уступы между смежными изделиями настенной плитки свыше 1мм (ГОСТ 27180-2019 п.5.7.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плитку с превышением уступов нужно переложить или заменить. Поверхность должна быть ровной, без травмоопасных перепадов и заметных дефектов.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-95">
+<div class="defect-body">
+<h4>№95. Неровность плоскости облицовки настенной плитки более 2мм при контроле двухметровой рейкой (СП 71.13330.2017 п.7.4.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поверхность плитки нужно выровнять. При превышении допуска требуется локальная перекладка участков, чтобы устранить неровности.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-96">
+<div class="defect-body">
+<h4>№96. Отклонение ширины межплиточного шва настенной плитки более 0.5мм (СП 71.13330.2017 п.7.4.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Швы нужно привести к равномерной ширине в пределах норматива. При необходимости выполнить локальную перекладку плитки.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-97">
+<div class="defect-body">
+<h4>№97. Отклонения расположения швов настенной плитки от вертикали и горизонтали более 1,5мм на 1 м длины (СП 71.13330.2017 п. 7.4.17)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Расположение швов нужно привести к вертикали и горизонтали. При значительном отклонении требуется локальная перекладка плитки.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-98">
+
+<div class="defect-body">
+
+<h4>№98. Трещины в межплиточном шве настенной плитки (СП 71.13330.2017 п.7.4.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Трещины в межплиточных швах нужно расчистить и заполнить заново. В мокрых зонах это снижает риск проникновения влаги под плитку.</p></div>
+</div>
+</article>
+<article class="defect-card has-photo" id="defect-99">
+
+<div class="defect-body">
+
+<h4>№99. Некорректное заполнение межплиточных швов настенной плитки (СП 71.13330.2017 п.7.4.13)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Швы нужно расчистить и заполнить шовным материалом без пропусков, раковин и наплывов. В мокрых зонах важно исключить попадание влаги под плитку.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>САНТЕХНИКА</h3>
+<article class="defect-card is-priority has-photo" id="defect-100">
+
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№100. Не герметизирован или некорректно загерметизирован стык унитаза, ванны или раковины с покрытием финишной отделки</h4>
+<div class="recommendation"><span>Что сделать</span><p>Стык сантехнического изделия с отделкой нужно загерметизировать санитарным герметиком. Иначе вода может попадать под отделку и вызывать плесень.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-101">
+<div class="defect-body">
+<h4>№101. Отсутствует отражатель на водорозетке</h4>
+<div class="recommendation"><span>Что сделать</span><p>Отражатель нужно установить на водорозетку. Он закрывает монтажный узел и защищает место подключения от загрязнений и влаги.</p></div>
+</div>
+</article>
+</section>
+</details>
+<details class="room" id="room-7" open=""><summary><span>Коридор 2 (0 м²)</span><b>8 замеч.</b></summary>
+<section class="construct"><h3>ПОЛ</h3>
+<article class="defect-card no-photo" id="defect-102">
+<div class="defect-body">
+<h4>№102. Наличие зазора между напольным плинтусом и стеной (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плинтус нужно переустановить или подогнать, устранив зазоры у стены и пола. Примыкание должно быть ровным и плотным.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-103">
+<div class="defect-body">
+<h4>№103. Наличие зазора между напольным плинтусом и напольным покрытием (СП 71.13330.2017 п. 8.14.1)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Плинтус нужно переустановить или подогнать, устранив зазоры у стены и пола. Примыкание должно быть ровным и плотным.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ПОТОЛОК</h3>
+<article class="defect-card no-photo" id="defect-104">
+<div class="defect-body">
+<h4>№104. Загрязнение поверхности потолка, возможны скрытые механические повреждения (СП 71.13330.2017 п.7.8.2; ГОСТ 59690-2021 п.5.5)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолок нужно очистить и осмотреть. Загрязнение может скрывать механические повреждения, пятна или дефекты покрытия.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-105">
+<div class="defect-body">
+<h4>№105. Некорректный монтаж потолочного декоративного уголка, зазоры (щели) в стыках материала (ГОСТ Р 59690-2021 п.3.15; СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Потолочный декоративный уголок нужно переустановить или заменить, устранив щели и зазоры в стыках.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-106">
+<div class="defect-body">
+<h4>№106. Очертания выступающих элементов из под полотна натяжного потолка (СП 71.13330.2017 п.7.8.2)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Нужно устранить выступающие элементы под полотном или переустановить полотно. На поверхности не должны проявляться скрытые конструкции.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>СТЕНА</h3>
+<article class="defect-card no-photo" id="defect-107">
+<div class="defect-body">
+<h4>№107. Обойное покрытие имеет воздушные пузыри, замятины, загрязнения, доклейки и отслоения (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Обойное покрытие нужно переклеить или восстановить на дефектных участках. Пузыри, отслоения и загрязнения не должны оставаться после приемки.</p></div>
+</div>
+</article>
+<article class="defect-card no-photo" id="defect-108">
+<div class="defect-body">
+<h4>№108. Обойное покрытие сильно повреждено, вмятины, порезы, разрывы (СП 71.13330.2017 п.7.6.15)</h4>
+<div class="recommendation"><span>Что сделать</span><p>Поврежденные участки обоев нужно переклеить. Разрывы, порезы и выраженные вмятины обычно не устраняются локальной подкраской.</p></div>
+</div>
+</article>
+</section>
+<section class="construct"><h3>ЭЛЕКТРИКА</h3>
+<article class="defect-card is-priority no-photo" id="defect-109">
+<div class="defect-body">
+<div class="defect-top"><span class="badge priority">В первую очередь</span></div>
+<h4>№109. Некорректный монтаж распаечной коробки</h4>
+<div class="recommendation"><span>Что сделать</span><p>Распределительную коробку нужно смонтировать корректно и обеспечить доступ к соединениям. Неправильный монтаж усложняет обслуживание электросети.</p></div>
+</div>
+</article>
+</section>
+</details>
+<section class="appendices" id="appendices">
+<h2>Приложения</h2>
+<div class="appendix-card">
+<h3>Приложение №1 · Информационный обмер площади</h3>
+<div class="table-wrap"><table class="example_document__info_table">
+<thead>
+<tr>
+<th>Помещение</th>
+<th>Площадь (кв.м)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Комната 1</td><td>11</td></tr>
+<tr><td>Комната 2</td><td>9.8</td></tr>
+<tr><td>Кухня</td><td>18.8</td></tr>
+<tr><td>Коридор</td><td>10.1</td></tr>
+<tr><td>Санузел 1</td><td>3.9</td></tr>
+<tr><td>Санузел 2</td><td>2.5</td></tr>
+<tr><td>Коридор 2</td><td>0</td></tr>
+</tbody>
+<tfoot>
+<tr><td><b>Общая площадь</b></td><td><b>56.1</b></td></tr>
+</tfoot>
+</table></div>
+<p class="note"><b>Обратите внимание:</b> данные обмера носят ознакомительный характер и не могут использоваться для официальных претензий к застройщику. Юридическую силу имеют только замеры кадастрового инженера (БТИ). Информационный обмер выполняется исключительно для помещений прямоугольной формы. Мы не проводим его в объектах с закруглениями стен, диагоналями, круглыми колоннами или эркерами. Если в вашей таблице нет данных, значит, планировка вашего объекта не позволила выполнить этот замер.</p>
+</div>
+<div class="appendix-card">
+<h3>Приложение №2 · Сведения о специалисте</h3>
+<div class="table-wrap"><table class="example_document__simple_table">
+<tbody><tr>
+<td>Ф.И.О.</td>
+<td><span>Даушев В.A.</span></td>
+</tr>
+<tr>
+<td>Образование эксперта </td>
+<td>1. Диплом о профессиональной переподготовке № 0125409, регистрационный
+                                номер 21/2021/09 по дополнительной профессиональной программе «Судебная
+                                строительно-техническая и стоимостная экспертиза объектов недвижимости»,
+                                выдан 14 сентября 2021 года специализированным образовательным
+                                структурным подразделением «Инновационного центра повышения
+                                квалификации и переподготовки» ООО «Опотьюнитиз».
+                                <br/>
+<br/>
+                                2. Удостоверение с регистрационным номером 123/21 о повышение
+                                квалификации по программе «Проведение энергетических обследований с целью
+                                повышения энергетической эффективности и энергосбережения» выдан 17
+                                сентября 2021 года специализированным образовательным структурным
+                                подразделением «Инновационного центра повышения квалификации и
+                                переподготовки» ООО «Опотьюнитиз»
+                                <br/>
+<br/>
+                                3. Удостоверение № 0002798, регистрационный номер №03257-20/ПК о
+                                повышение квалификации по теме «Проектирование зданий и сооружений»,
+                                выдан 08 апреля 2022 года учебным центром дополнительного
+                                профессионального обучения «Спецстандарт»
+                                <br/>
+<br/>
+                                4. Состоит в Национальном реестре специалистов в области строительства
+                                (НОСТРОЙ). Идентификационный номер записи: С-02-280218</td>
+</tr>
+</tbody></table></div>
+<div class="appendix-images"></div></div>
+<div class="appendix-card">
+<h3>Приложение №3 · Сведения об организации</h3>
+<div class="table-wrap"><table class="example_document__unframed_table">
+<tbody><tr>
+<td><b>Организация</b></td>
+<td>
+<b>
+                                    ИП Атаманов Павел Вячеславович
+                                    <br/>
+                                    ИНН: 730291384501
+                                    <br/>
+                                    ОГРНИП: 321732500047110
+                                </b>
+</td>
+</tr>
+<tr>
+<td><b>Сведения об организации</b></td>
+<td><b>Членство в Саморегулируемой Организации Ассоциации
+                                    Проектировщиков «Развитие проектной отрасли» (АСП СРО РПО)
+                                    Регистрационный номер члена СРО: П-219-730291384501-0269</b></td>
+</tr>
+</tbody></table></div>
+<div class="appendix-images"><img alt="Приложение №3 · Сведения об организации — img80.jpg" src="assets/img80.jpg"/><img alt="Приложение №3 · Сведения об организации — img81.jpg" src="assets/img81.jpg"/><img alt="Приложение №3 · Сведения об организации — img82.jpg" src="assets/img82.jpg"/><img alt="Приложение №3 · Сведения об организации — img83.jpg" src="assets/img83.jpg"/></div></div>
+<div class="appendix-card">
+<h3>Приложение №4 · Сведения о приборах и оборудовании</h3>
+<div class="table-wrap"><table class="example_document__simple_table" style="word-break: break-word;">
+<tbody><tr>
+<td>№</td>
+<td>Наименование</td>
+<td>Сертификат о поверке/калибровке</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Нивелир лазерный ADA Cube 2-360</td>
+<td>№ 0292/C, СН 2503202</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Измеритель комбинированный Testo 405</td>
+<td>№ 508253454, СН: 1003252</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Дальномер лазерный Condtrol XP2</td>
+<td>№ 509213649, СН: XP 2503102</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Набор щупов Калиброн №4</td>
+<td>№ 416337031, СН 2105105461</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Линейка измерительная металлическая 300 ММ</td>
+<td>№ 508253456, СН: 230501053</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Шаблон сварщика универсальный УШС-3</td>
+<td>№ 0291/С, СН: 2292</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Рулетка измерительная металлическая Р5УЗП</td>
+<td>№ 508253455, СН: Л14756</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Тепловизор инфракрасный Guide pf 210</td>
+<td>№ С-АК3/08-10-2025/471995369, СН: ZC13AF023370078</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Рейка контрольная двухметровая</td>
+<td>---</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Фонарик</td>
+<td>---</td>
+</tr>
+</tbody></table></div>
+<div class="appendix-images"><img alt="Приложение №4 · Сведения о приборах и оборудовании — img84.jpg" src="assets/img84.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img85.jpg" src="assets/img85.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img86.jpg" src="assets/img86.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img87.jpg" src="assets/img87.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img88.jpg" src="assets/img88.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img89.jpg" src="assets/img89.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img90.jpg" src="assets/img90.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img91.jpg" src="assets/img91.jpg"/></div></div>
+</section>
+</main><a aria-label="В начало страницы" class="back-to-priority" href="#top" title="В начало страницы">↑</a>
+<div id="act-print-document"><p aria-live="polite" class="act-loading" role="status">Подготавливаем акт осмотра…</p></div>
+<script>
+var actDocumentBlocks = null;
+
+function collectActDocumentBlocks(report) {
+  var blocks = [];
+  Array.from(report.children).forEach(function (node) {
+    if (node.classList.contains('act-room')) {
+      var roomTitle = node.querySelector(':scope > .act-room-title');
+      if (roomTitle) blocks.push(roomTitle);
+      node.querySelectorAll(':scope > .act-construct').forEach(function (construct) {
+        var constructTitle = construct.querySelector(':scope > .act-construct-title');
+        if (constructTitle) blocks.push(constructTitle);
+        construct.querySelectorAll(':scope > .act-defect').forEach(function (defect) {
+          blocks.push(defect);
+        });
+      });
+      return;
+    }
+
+    if (node.classList.contains('act-appendices')) {
+      Array.from(node.children).forEach(function (card) {
+        if (!card.classList.contains('appendix-card')) {
+          blocks.push(card);
+          return;
+        }
+        var summary = document.createElement('section');
+        summary.className = 'appendix-card act-appendix-summary';
+        card.classList.forEach(function (className) {
+          if (className !== 'appendix-card') summary.classList.add(className);
+        });
+        var imagePages = [];
+        Array.from(card.children).forEach(function (child) {
+          if (child.classList.contains('act-appendix-image-page')) imagePages.push(child);
+          else summary.appendChild(child);
+        });
+        if (summary.children.length) blocks.push(summary);
+        imagePages.forEach(function (imagePage) { blocks.push(imagePage); });
+      });
+      return;
+    }
+
+    blocks.push(node);
+  });
+  return blocks;
+}
+
+function paginateActDocument(forcePages) {
+  var report = document.getElementById('act-print-document');
+  if (!report || !actDocumentBlocks) return;
+  report.replaceChildren();
+  report.classList.remove('is-loading');
+
+  if (!forcePages && window.matchMedia('(max-width: 900px)').matches) {
+    actDocumentBlocks.forEach(function (block) { report.appendChild(block); });
+    return;
+  }
+
+  var page = null;
+  var pageBlocks = [];
+  var pages = [];
+  function startPage() {
+    var sheet = document.createElement('section');
+    sheet.className = 'sheet';
+    var content = document.createElement('div');
+    content.className = 'sheet-content';
+    var number = document.createElement('div');
+    number.className = 'sheet-page-number';
+    sheet.append(content, number);
+    report.appendChild(sheet);
+    page = { sheet: sheet, content: content, number: number };
+    pageBlocks = [];
+    pages.push(page);
+    return page;
+  }
+  function appendToPage(block) {
+    page.content.appendChild(block);
+    pageBlocks.push(block);
+  }
+  function isSectionHeading(block) {
+    return block.matches('.act-room-title,.act-construct-title');
+  }
+
+  startPage();
+  if (page.content.clientHeight === 0) {
+    report.replaceChildren();
+    actDocumentBlocks.forEach(function (block) { report.appendChild(block); });
+    return;
+  }
+
+  actDocumentBlocks.forEach(function (block) {
+    if (block.classList.contains('act-appendix-card-specialist') && pageBlocks.length) startPage();
+    page.content.appendChild(block);
+    if (page.content.clientHeight > 0 && page.content.scrollHeight <= page.content.clientHeight + 1) {
+      pageBlocks.push(block);
+      return;
+    }
+    page.content.removeChild(block);
+    if (!pageBlocks.length) {
+      appendToPage(block);
+      return;
+    }
+
+    var carry = [];
+    while (pageBlocks.length && isSectionHeading(pageBlocks[pageBlocks.length - 1])) {
+      var heading = pageBlocks.pop();
+      page.content.removeChild(heading);
+      carry.unshift(heading);
+    }
+    startPage();
+    carry.concat([block]).forEach(appendToPage);
+  });
+
+  pages.forEach(function (item, index) {
+    item.number.textContent = (index + 1) + ' из ' + pages.length;
+  });
+}
+
+function renderInspectionAct(mode) {
+  var report = document.getElementById('act-print-document');
+  var printButton = document.querySelector('.act-viewer-button');
+  report.replaceChildren();
+  if (printButton) printButton.disabled = true;
+  report.classList.add('is-loading');
+  var loading = document.createElement('p');
+  loading.className = 'act-loading';
+  loading.setAttribute('role', 'status');
+  loading.setAttribute('aria-live', 'polite');
+  loading.textContent = 'Подготавливаем акт осмотра…';
+  report.appendChild(loading);
+
+  var header = document.createElement('header');
+  header.className = 'act-print-header';
+  var logoSource = document.querySelector('.logo img');
+  if (logoSource) {
+    var logo = logoSource.cloneNode(true);
+    logo.className = 'act-print-logo';
+    header.appendChild(logo);
+  }
+
+  document.querySelectorAll('.contacts-v12 .contacts-group').forEach(function (sourceGroup) {
+    var group = document.createElement('div');
+    group.className = 'act-print-contact-group';
+    sourceGroup.querySelectorAll('.contact-row').forEach(function (row) {
+      var line = document.createElement('div');
+      line.className = 'act-print-contact-row';
+      var label = row.querySelector('span');
+      var link = row.querySelector('a');
+      if (label) {
+        var labelText = label.textContent.trim();
+        if (labelText === 'TG') labelText = 'ТГ';
+        var labelNode = document.createElement('span');
+        labelNode.textContent = labelText;
+        line.appendChild(labelNode);
+      }
+      if (link) line.appendChild(link.cloneNode(true));
+      else if (!label) line.textContent = row.textContent.trim();
+      group.appendChild(line);
+    });
+    header.appendChild(group);
+  });
+  report.appendChild(header);
+
+  var meta = document.createElement('div');
+  meta.className = 'act-print-meta';
+  document.querySelectorAll('[data-component="inspection-meta"] [data-field]').forEach(function (sourceRow) {
+    var value = sourceRow.querySelector('.meta-value');
+    if (!value || !value.textContent.trim()) return;
+    var line = document.createElement('p');
+    var label = sourceRow.querySelector('.meta-label');
+    if (label) line.appendChild(label.cloneNode(true));
+    line.appendChild(document.createTextNode(' '));
+    line.appendChild(value.cloneNode(true));
+    meta.appendChild(line);
+  });
+  report.appendChild(meta);
+
+  var title = document.createElement('h1');
+  title.className = 'act-print-title';
+  title.textContent = 'Акт осмотра';
+  report.appendChild(title);
+
+  document.querySelectorAll('details.room').forEach(function (room) {
+    var roomName = room.querySelector('summary span');
+    var roomSection = document.createElement('section');
+    roomSection.className = 'act-room';
+    var roomTitle = document.createElement('h2');
+    roomTitle.className = 'act-room-title';
+    roomTitle.textContent = roomName ? roomName.textContent.trim() : 'Помещение';
+    roomSection.appendChild(roomTitle);
+
+    room.querySelectorAll('.construct').forEach(function (construct) {
+      var constructSection = document.createElement('section');
+      constructSection.className = 'act-construct';
+      var constructName = construct.querySelector('h3');
+      if (constructName) {
+        var constructTitle = document.createElement('h3');
+        constructTitle.className = 'act-construct-title';
+        constructTitle.textContent = constructName.textContent.trim();
+        constructSection.appendChild(constructTitle);
+      }
+      construct.querySelectorAll('.defect-card').forEach(function (card) {
+        var defectTitle = card.querySelector('h4');
+        var defectBlock = document.createElement('div');
+        defectBlock.className = 'act-defect';
+        if (defectTitle) {
+          var defectLine = document.createElement('p');
+          defectLine.className = 'act-defect-text';
+          defectLine.textContent = defectTitle.textContent.trim();
+          defectBlock.appendChild(defectLine);
+        }
+        var image = card.querySelector('.defect-media img');
+        if (image && mode === 'photos') {
+          var figure = document.createElement('div');
+          figure.className = 'act-defect-photo';
+          var photo = image.cloneNode(true);
+          photo.removeAttribute('width');
+          photo.removeAttribute('height');
+          figure.appendChild(photo);
+          defectBlock.appendChild(figure);
+        }
+        if (defectTitle) constructSection.appendChild(defectBlock);
+      });
+      if (constructSection.querySelector('.act-defect')) roomSection.appendChild(constructSection);
+    });
+    if (roomSection.querySelector('.act-construct')) report.appendChild(roomSection);
+  });
+
+  var sourceAppendices = document.querySelector('.appendices');
+  if (sourceAppendices) {
+    var appendices = sourceAppendices.cloneNode(true);
+    appendices.className = 'act-appendices';
+    appendices.querySelectorAll('[id]').forEach(function (element) { element.removeAttribute('id'); });
+    var appendixHeading = appendices.querySelector(':scope > h2');
+    if (appendixHeading) appendixHeading.remove();
+    var appendixCards = appendices.querySelectorAll('.appendix-card');
+    var appendixClasses = ['act-appendix-card-area', 'act-appendix-card-specialist', 'act-appendix-card-organization', 'act-appendix-card-equipment'];
+    appendixCards.forEach(function (card, index) {
+      if (appendixClasses[index]) card.classList.add(appendixClasses[index]);
+    });
+    appendices.querySelectorAll('.appendix-images').forEach(function (gallery) {
+      var card = gallery.closest('.appendix-card');
+      var heading = card ? card.querySelector('h3') : null;
+      var fragment = document.createDocumentFragment();
+      function addAppendixImagePage(source, alt) {
+        var sheet = document.createElement('section');
+        sheet.className = 'act-appendix-image-page';
+        if (heading) {
+          var caption = document.createElement('h3');
+          caption.textContent = heading.textContent.trim();
+          sheet.appendChild(caption);
+        }
+        var image = document.createElement('img');
+        image.src = source;
+        image.alt = alt;
+        sheet.appendChild(image);
+        fragment.appendChild(sheet);
+      }
+      if (card && card.classList.contains('act-appendix-card-specialist')) {
+        [1, 2, 3, 4].forEach(function (number) {
+          addAppendixImagePage(
+            'assets/specialist_credential_' + number + '.png',
+            'Документ об образовании или квалификации специалиста, страница ' + number
+          );
+        });
+      } else {
+        gallery.querySelectorAll('img').forEach(function (sourceImage) {
+          addAppendixImagePage(sourceImage.getAttribute('src'), sourceImage.alt);
+        });
+      }
+      gallery.replaceWith(fragment);
+    });
+    report.appendChild(appendices);
+  }
+
+  var printImages = Array.from(report.querySelectorAll('img'));
+  Promise.all(printImages.map(function (image) {
+    if (image.complete) return Promise.resolve();
+    return new Promise(function (resolve) {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    });
+  })).then(function () {
+    var status = report.querySelector('.act-loading');
+    if (status) status.remove();
+    report.classList.remove('is-loading');
+    actDocumentBlocks = collectActDocumentBlocks(report);
+    paginateActDocument();
+    if (printButton) printButton.disabled = false;
+  });
+}
+
+renderInspectionAct('text');
+var actResizeTimer;
+function prepareActPrint() {
+  document.body.classList.add('act-print-layout');
+  paginateActDocument(true);
+  window.requestAnimationFrame(function () { window.print(); });
+}
+
+window.addEventListener('beforeprint', function () {
+  if (!document.body.classList.contains('act-print-layout')) {
+    document.body.classList.add('act-print-layout');
+    paginateActDocument(true);
+  }
+});
+window.addEventListener('afterprint', function () {
+  document.body.classList.remove('act-print-layout');
+  paginateActDocument();
+});
+window.addEventListener('resize', function () {
+  window.clearTimeout(actResizeTimer);
+  actResizeTimer = window.setTimeout(paginateActDocument, 180);
+});
+</script><script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-component="inspection-meta"] [data-field]').forEach(function (row) {
+    var value = row.querySelector('.meta-value');
+    if (!value || !value.textContent.trim()) {
+      row.hidden = true;
+    }
+  });
+});
+</script><script>
+(function(){
+  var button=document.querySelector('.pdf-download-button');
+  if(!button)return;
+  var observedBlock=null;
+  var resizeObserver=window.ResizeObserver?new ResizeObserver(align):null;
+  function getFirstBlock(){
+    var report=document.getElementById('act-print-document');
+    if(report){
+      var isMobile=window.matchMedia('(max-width:900px)').matches;
+      var actBlock=isMobile?report.querySelector('.act-print-header'):report.querySelector('.sheet');
+      if(actBlock)return actBlock;
+    }
+    return document.querySelector('.page > .cover')||document.querySelector('.cover');
+  }
+  function align(){
+    var block=getFirstBlock();
+    if(!block)return;
+    if(resizeObserver&&block!==observedBlock){
+      resizeObserver.disconnect();
+      resizeObserver.observe(block);
+      observedBlock=block;
+    }
+    var bounds=block.getBoundingClientRect();
+    if(!bounds.width)return;
+    button.style.right=Math.max(0,document.documentElement.clientWidth-bounds.right+5)+'px';
+  }
+  align();
+  window.addEventListener('resize',align,{passive:true});
+  window.addEventListener('orientationchange',align);
+  if(window.MutationObserver){
+    new MutationObserver(align).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script></body>
+</html>

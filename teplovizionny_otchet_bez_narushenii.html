@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f6">
+  <title>Отчет по материалам тепловизионного осмотра — без нарушений</title>
+  <style>
+    :root{
+      --ink:#263241;
+      --muted:#667085;
+      --line:#E5EAF1;
+      --soft:#F7F9FC;
+      --paper:#FFFFFF;
+      --brand:#424C5C;
+      --brand2:#5D8AA3;
+      --success:#236B3B;
+      --success-bg:#F1FAF3;
+      --success-line:#B8DCC1;
+      --shadow:0 12px 38px rgba(38,50,65,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#EEF2F6;color:var(--ink);font:16px/1.48 Inter,Arial,"Helvetica Neue",sans-serif}
+    a{color:inherit}
+    .page{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+    .cover,.conclusions{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .cover{padding:34px;margin-bottom:20px}
+    .header{display:grid;grid-template-columns:340px minmax(0,1fr);gap:42px;align-items:start}
+    .logo-text{width:300px;max-width:100%;color:var(--brand);font-weight:850;letter-spacing:.045em;line-height:1}
+    .logo-text span{display:block;font-size:27px}
+    .logo-text span+span{margin-top:5px;color:var(--brand2);font-size:24px;letter-spacing:.075em}
+    .contacts{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:10px 40px;padding-top:8px;align-items:start;font-size:14px}
+    .contacts-group{display:grid;gap:10px;align-content:start;min-width:0}
+    .contact-row{display:flex;gap:8px;align-items:baseline;min-width:0}
+    .contact-row span{color:var(--muted);white-space:nowrap}
+    .contact-row a{color:var(--brand2);text-decoration:none;overflow-wrap:anywhere}
+    .title-row{margin-top:34px}
+    h1{max-width:940px;margin:0 auto;color:var(--brand);font-size:40px;line-height:1.08;letter-spacing:-.025em;text-align:center}
+    .conclusions{padding:24px}
+    .conclusions h2{margin:0 0 16px;color:var(--brand);font-size:25px;line-height:1.2}
+    .verdict-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .verdict{padding:20px 21px;border:1px solid var(--success-line);border-radius:17px;background:linear-gradient(135deg,#F7FCF8 0%,var(--success-bg) 100%)}
+    .verdict h3{margin:0 0 9px;color:var(--brand);font-size:17px}
+    .status{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 10px;border-radius:999px;background:#E5F4E9;color:var(--success);font-size:13px;font-weight:800;letter-spacing:.025em}
+    .status:before{content:"";width:8px;height:8px;border-radius:50%;background:#359653}
+    .verdict p:last-child{margin:0;color:#3F5145;font-size:15px;line-height:1.5}
+    @media(max-width:900px){
+      .page{padding:14px 12px 36px}
+      .cover{padding:22px 18px}
+      .header{grid-template-columns:1fr;gap:20px}
+      .logo-text{width:300px;max-width:100%}
+      .contacts{grid-template-columns:1fr;gap:8px;padding-top:0}
+      .contacts-group{gap:8px}
+      .title-row{margin-top:30px}
+      h1{margin:0;text-align:left;font-size:34px}
+      .conclusions{padding:19px}
+      .conclusions h2{font-size:23px}
+      .verdict-grid{grid-template-columns:1fr}
+    }
+    @page{size:A4 portrait;margin:12mm}
+    @media print{
+      body{background:#fff;font-size:9pt;line-height:1.34}
+      .page{max-width:none;padding:0}
+      .cover,.conclusions{box-shadow:none;border:0;border-radius:0}
+      .cover{padding:15px;margin-bottom:6mm;break-inside:avoid}
+      .header{grid-template-columns:55mm minmax(0,1fr);gap:8mm}
+      .logo-text{width:55mm}
+      .logo-text span{font-size:17pt}
+      .logo-text span+span{font-size:15pt}
+      .contacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 6mm;padding-top:0;font-size:7.5pt}
+      .contacts-group{gap:2mm}
+      .contact-row{gap:1.5mm}
+      .contact-row span{flex:0 0 auto}
+      .contact-row a{min-width:0;overflow-wrap:anywhere}
+      .title-row{margin-top:7mm}
+      h1{font-size:21pt}
+      .conclusions{padding:12px;break-inside:avoid}
+      .conclusions h2{font-size:14pt;margin-bottom:2mm}
+      .verdict-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+      .verdict{padding:8px;border:0;background:transparent;break-inside:avoid}
+      .verdict h3{font-size:9pt;margin-bottom:1mm}
+      .status{font-size:7.5pt;margin-bottom:1mm;padding:2px 6px}
+      .verdict p:last-child{font-size:11pt;line-height:1.3}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="cover">
+      <div class="header">
+        <div class="logo-text" aria-label="Эксперт Новострой"><span>ЭКСПЕРТ</span><span>НОВОСТРОЙ</span></div>
+        <div class="contacts">
+          <div class="contacts-group">
+            <div class="contact-row"><span>Сайт</span><a href="https://expert-novostroy.ru/">expert-novostroy.ru</a></div>
+            <div class="contact-row"><span>Телефон</span><a href="tel:+74951528580">+74951528580</a></div>
+            <div class="contact-row"><span>Почта</span><a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a></div>
+          </div>
+          <div class="contacts-group">
+            <div class="contact-row"><span>МАКС</span><a href="https://max.ru/id730291384501_biz">max.ru/id730291384501_biz</a></div>
+            <div class="contact-row"><span>ВК</span><a href="https://vk.com/expert.novostroy">vk.com/expert.novostroy</a></div>
+            <div class="contact-row"><span>TG</span><a href="https://t.me/expert_novostroy">t.me/expert_novostroy_ru</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="title-row">
+        <h1>Отчет по материалам тепловизионного осмотра</h1>
+      </div>
+    </header>
+
+    <section class="conclusions" aria-labelledby="conclusions-heading">
+      <h2 id="conclusions-heading">Выводы по результатам осмотра</h2>
+      <div class="verdict-grid">
+        <article class="verdict">
+          <h3>Стены / тепловая защита</h3>
+          <p class="status">Соответствует</p>
+          <p>Качество выполненных строительных работ соответствует требованиям действующих строительных норм СП 50.13330.2012 “Тепловая защита зданий”.</p>
+        </article>
+        <article class="verdict">
+          <h3>Оконные блоки</h3>
+          <p class="status">Соответствует</p>
+          <p>Качество установленных оконных блоков соответствует требованиям действующего ГОСТа 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков»</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

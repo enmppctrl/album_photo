@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f6">
+  <title>Демонстрационная заглушка · Тепловизионный отчет</title>
+  <style>
+    :root{
+      --ink:#263241;
+      --muted:#667085;
+      --line:#E5EAF1;
+      --soft:#F7F9FC;
+      --paper:#FFFFFF;
+      --brand:#424C5C;
+      --brand2:#5D8AA3;
+      --accent:#FFA828;
+      --warm:#FFF7E6;
+      --warm-line:#F0D59A;
+      --bad:#8E3425;
+      --bad-bg:#FCEBE5;
+      --shadow:0 12px 38px rgba(38,50,65,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#EEF2F6;color:var(--ink);font:16px/1.48 Inter,Arial,"Helvetica Neue",sans-serif}
+    a{color:inherit}
+    .page{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+    .cover,.verdict-card,.room,.descriptive,.equipment-appendix{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .cover{position:relative;overflow:hidden;padding:34px;margin-bottom:20px}
+    .header{display:grid;grid-template-columns:340px minmax(0,1fr);gap:42px;align-items:start}
+    .logo-text{width:300px;max-width:100%;color:var(--brand);font-weight:850;letter-spacing:.045em;line-height:1}
+    .logo-text span{display:block;font-size:27px}
+    .logo-text span+span{margin-top:5px;color:var(--brand2);font-size:24px;letter-spacing:.075em}
+    .contacts{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:10px 40px;padding-top:8px;align-items:start;font-size:14px}
+    .contacts-group{display:grid;gap:10px;align-content:start;min-width:0}
+    .contact-row{display:flex;gap:8px;align-items:baseline;min-width:0}
+    .contact-row span{color:var(--muted);white-space:nowrap}
+    .contact-row a{color:var(--brand2);text-decoration:none;overflow-wrap:anywhere}
+    .title-row{display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px}
+    .title-block{text-align:center}
+    h1{max-width:940px;margin:0 auto;color:var(--brand);font-size:40px;line-height:1.08;letter-spacing:-.025em}
+    .meta{display:block;width:100%;margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);font-size:16px;line-height:1.45}
+    .meta-line{margin:0 0 6px}
+    .meta-line:last-child{margin-bottom:0}
+    .meta-label{font-weight:700}
+    .verdict-card{padding:22px 24px}
+    .verdict-heading{margin:0 0 12px;color:var(--brand);font-size:25px;line-height:1.2}
+    .verdict-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .verdict{padding:20px 21px;border:1px solid var(--warm-line);border-radius:17px;background:linear-gradient(135deg,#FFFCF5 0%,var(--warm) 100%)}
+    .verdict h3{margin:0 0 9px;color:var(--brand);font-size:17px}
+    .status{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 10px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:13px;font-weight:800;letter-spacing:.025em}
+    .status:before{content:"";width:8px;height:8px;border-radius:50%;background:#C6543F}
+    .verdict p:last-child{margin:0;color:#465263;font-size:14px}
+    .logic-note{margin:12px 0 0;padding:10px 13px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--soft);color:var(--muted);font-size:13px}
+    .section-title{margin:32px 2px 14px}
+    .section-title h2{margin:0;color:var(--brand);font-size:27px;line-height:1.2}
+    .photo-notice{margin:0 0 16px;padding:16px;border:1px solid var(--warm-line);border-radius:18px;background:var(--warm);color:#6B4B00;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+    .photo-notice .icon{width:32px;height:32px;border:1px solid var(--warm-line);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .photo-notice h2{margin:0 0 4px;color:#6B4B00;font-size:18px}
+    .photo-notice p{margin:0;color:#6B4B00}
+    .room{overflow:hidden;margin:20px 0;padding:0}
+    .room-head{padding:20px 24px 15px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#F7F9FC,#fff)}
+    .room-head h3{margin:0;color:var(--brand);font-size:23px}
+    .photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:20px;align-items:start}
+    .photo-placeholder{display:flex;width:100%;aspect-ratio:591/1050;align-items:center;justify-content:center;padding:16px;border:2px dashed #B8C2CE;border-radius:12px;background:#F7F9FC;color:var(--muted);text-align:center;font-size:14px;line-height:1.45}
+    .descriptive,.equipment-appendix{margin-top:30px;padding:28px 30px}
+    .block-heading{margin:0 0 18px;color:var(--brand);font-size:20px;line-height:1.25}
+    .demo-placeholder{margin:0;color:var(--muted)}
+    .equipment-heading{margin:0 0 18px;color:var(--brand);font-size:20px;line-height:1.2}
+    .data-table{width:100%;border-collapse:collapse;font-size:14px}
+    .data-table th,.data-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+    .data-table th{background:var(--soft);color:var(--brand);font-weight:700}
+    .data-table th:first-child,.data-table td:first-child{text-align:center;white-space:nowrap}
+    @media(max-width:900px){
+      .page{padding:14px 12px 36px}
+      .cover,.descriptive,.equipment-appendix{padding:22px 18px}
+      .header{grid-template-columns:1fr;gap:20px}
+      .logo-text{width:300px;max-width:100%}
+      .contacts{grid-template-columns:1fr;gap:8px;padding-top:0}
+      .contacts-group{gap:8px}
+      .title-row{margin-top:30px}
+      .title-block{text-align:left}
+      h1{margin:0;font-size:34px}
+      .meta-line{display:block}
+      .meta-label{display:block;margin-bottom:2px}
+      .verdict-grid{grid-template-columns:1fr}
+      .verdict-card{padding:19px}
+      .section-title h2{font-size:24px}
+      .photo-notice{grid-template-columns:1fr}
+      .room-head{padding:17px}
+      .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}
+      .data-table th,.data-table td{padding:8px}
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="cover">
+    <div class="header">
+      <div class="logo-text" aria-label="Эксперт Новострой"><span>ЭКСПЕРТ</span><span>НОВОСТРОЙ</span></div>
+      <div class="contacts">
+        <div class="contacts-group">
+          <div class="contact-row"><span>Сайт</span><a href="https://expert-novostroy.ru/">expert-novostroy.ru</a></div>
+          <div class="contact-row"><span>Телефон</span><a href="tel:+74951528580">+74951528580</a></div>
+          <div class="contact-row"><span>Почта</span><a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a></div>
+        </div>
+        <div class="contacts-group">
+          <div class="contact-row"><span>МАКС</span><a href="https://max.ru/id730291384501_biz">max.ru/id730291384501_biz</a></div>
+          <div class="contact-row"><span>ВК</span><a href="https://vk.com/expert.novostroy">vk.com/expert.novostroy</a></div>
+          <div class="contact-row"><span>TG</span><a href="https://t.me/expert_novostroy">t.me/expert_novostroy_ru</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="title-row">
+      <div class="title-block"><h1>Отчет по материалам тепловизионного осмотра</h1></div>
+      <div class="meta act-meta">
+        <p class="meta-line"><strong class="meta-label">Дата осмотра:</strong> <span>11.04.2026</span></p>
+        <p class="meta-line"><strong class="meta-label">Специалист:</strong> <span>Никитин Александр Александрович</span></p>
+        <p class="meta-line"><strong class="meta-label">Адрес объекта:</strong> <span>улица Пушкина, дом Колотушкина, квартира №5</span></p>
+        <p class="meta-line"><strong class="meta-label">Заказчик осмотра:</strong> <span>—</span></p>
+      </div>
+    </div>
+  </header>
+
+  <section class="verdict-card">
+    <h2 class="verdict-heading">Выводы по результатам осмотра</h2>
+    <div class="verdict-grid">
+      <article class="verdict">
+        <h3>Стены / тепловая защита</h3>
+        <p class="status">НЕ СООТВЕТСТВУЕТ</p>
+        <p>Качество выполненных строительных работ не соответствует требованиям СП 50.13330.2012 «Тепловая защита зданий».</p>
+      </article>
+      <article class="verdict">
+        <h3>Оконные блоки</h3>
+        <p class="status">НЕ СООТВЕТСТВУЮТ</p>
+        <p>Качество установленных оконных блоков НЕ соответствует требованиям действующего ГОСТа 30777-2012 «Устройства поворотные, откидные, поворотно-откидные, раздвижные для оконных и балконных дверных блоков»</p>
+      </article>
+    </div>
+    <p class="logic-note">Итоги указаны по квартире в целом: при выявлении нарушения в одном из обследованных мест общая оценка по соответствующей категории — «не соответствует».</p>
+  </section>
+
+  <div class="section-title"><h2>Фотоматериалы обследования</h2></div>
+  <aside class="photo-notice" role="status">
+    <div class="icon" aria-hidden="true">⏳</div>
+    <div>
+      <h2>Фотофиксация обрабатывается</h2>
+      <p>Выводы уже доступны. Фотофиксация будет добавлена автоматически после выгрузки фотографий специалистом, обычно вечером или на следующий рабочий день.</p>
+    </div>
+  </aside>
+
+  <section class="room">
+    <div class="room-head"><h3>Комната 1</h3></div>
+    <div class="photo-grid">
+      <div class="photo-placeholder" data-photo-slot="room-1-01"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-02"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-03"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-04"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-05"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-06"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-07"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-08"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-09"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-10"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-1-11"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+    </div>
+  </section>
+
+  <section class="room">
+    <div class="room-head"><h3>Комната 2</h3></div>
+    <div class="photo-grid">
+      <div class="photo-placeholder" data-photo-slot="room-2-01"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-02"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-03"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-04"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-05"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-06"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-07"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-08"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-09"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-10"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-11"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-12"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-13"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-14"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="room-2-15"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+    </div>
+  </section>
+
+  <section class="room">
+    <div class="room-head"><h3>Кухня</h3></div>
+    <div class="photo-grid">
+      <div class="photo-placeholder" data-photo-slot="kitchen-01"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-02"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-03"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-04"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-05"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-06"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-07"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-08"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-09"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+      <div class="photo-placeholder" data-photo-slot="kitchen-10"><strong>Фото будет добавлено после выгрузки специалистом.</strong></div>
+    </div>
+  </section>
+
+  <section class="descriptive">
+    <h2 class="block-heading">1. Вводная часть</h2>
+    <p class="demo-placeholder">Текстовый блок рабочей версии отчета.</p>
+  </section>
+  <section class="descriptive">
+    <h2 class="block-heading">2. Исследовательская часть</h2>
+    <p class="demo-placeholder">Текстовый блок рабочей версии отчета.</p>
+  </section>
+  <section class="equipment-appendix">
+    <h2 class="equipment-heading">3. Сведения о приборах и инструментах</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>№</th><th>Наименование</th><th>Сертификат о поверке/калибровке</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Измеритель комбинированный Testo 405</td><td>№С-АКЗ/08-10-2023 ГРСИ 17273-11 СН 41551641/911</td></tr>
+          <tr><td>2</td><td>Тепловизор инфракрасный Guide PF 210</td><td>№ С-АК3/01-12-2026/578083977, СН: ZC13AF024200121</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

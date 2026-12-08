@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <mask id="garage-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <path fill="#000" d="M10 20 24 10l14 10H10ZM12 25h24v17H12zM12 29h24v2H12zM12 34h24v2H12zM12 39h24v2H12z"/>
+    </mask>
+  </defs>
+  <path fill="#fff" mask="url(#garage-cutouts)" d="M4 20 24 6l20 14v22H4V20Z"/>
+</svg>

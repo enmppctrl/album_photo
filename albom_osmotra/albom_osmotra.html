@@ -28,12 +28,12 @@ a{color:inherit}
 .toolbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .print-button{appearance:none;border:0;border-radius:999px;background:var(--brand);color:#fff;padding:10px 18px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px rgba(66,76,92,.18)}
 .print-button:hover{background:#303A49}
-.page{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.page{max-width:1180px;margin:0 auto;padding:54px 20px 80px}
 .cover,.panel,.room,.appendix-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .cover{padding:34px;margin-bottom:20px;overflow:hidden;position:relative}
 .cover:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--accent))}
 .header{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:start}
-.logo img{max-width:220px;height:auto;display:block}
+.logo img{width:300px;max-width:100%;height:auto;display:block}
 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;font-size:14px;color:var(--ink)}
 .contacts div{display:flex;gap:7px;min-width:0}.contacts span{color:var(--muted)}.contacts a{color:var(--brand2);text-decoration:none;word-break:break-word}
 .title-row{margin-top:42px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
@@ -47,7 +47,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 .defect-card{margin:0 0 16px;padding:18px;border:1px solid var(--line);border-radius:20px;background:#fff;break-inside:avoid}.defect-card.has-photo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}.defect-card.no-photo{display:block}.defect-card.is-priority{border-color:#D9B56A;background:linear-gradient(0deg,#fff,#fff),#fff}.defect-media{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:0;align-self:start;justify-self:start;width:220px}.defect-media img{width:100%;height:293px;aspect-ratio:3/4;object-fit:contain;display:block;background:#fff}.media-download{display:flex;align-items:center;justify-content:center;padding:10px 12px;font-size:13px;font-weight:750;text-decoration:none;color:var(--brand);background:var(--soft);border-bottom:1px solid var(--line)}.media-download:hover{background:#EEF3F8}.defect-body{min-width:0}.defect-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.defect-num{font-weight:750;color:var(--brand);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px}.badge{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750}.badge.priority{background:#FFF6E2;border:1px solid #F2D08B;color:#6B4B00}.defect-card h4{font-size:18px;line-height:1.35;margin:0 0 14px;color:var(--ink);font-weight:650}.recommendation{border-top:1px solid var(--line);padding-top:13px}.recommendation span{display:block;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.recommendation p{margin:0;color:#384454}.defect-card.no-photo .recommendation{max-width:930px}.defect-card.no-photo h4{max-width:980px}
 .appendices{margin-top:34px}.appendices h2{margin:0 0 20px}.appendix-card{padding:24px;margin:16px 0}.appendix-card h3{margin:0 0 16px;color:var(--brand);font-size:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--brand)}.document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.document-grid img{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff}
 .footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
-@media(max-width:900px){.header,.title-row,.defect-card.has-photo{grid-template-columns:1fr}.contacts,.stats,.document-grid{grid-template-columns:1fr}.defect-media{width:100%}.defect-media img{height:auto;max-height:none;aspect-ratio:auto}.priority-grid{display:grid;grid-template-columns:1fr;overflow:visible}.priority-group{min-width:0;flex:1 1 auto}.cover{padding:24px}.page{padding:14px}.room summary{font-size:20px;padding:18px}.construct{padding:18px}.toolbar-inner{display:grid}.print-button{width:100%}}
+@media(max-width:900px){.header,.title-row,.defect-card.has-photo{grid-template-columns:1fr}.contacts,.stats,.document-grid{grid-template-columns:1fr}.defect-media{width:100%}.defect-media img{height:auto;max-height:none;aspect-ratio:auto}.priority-grid{display:grid;grid-template-columns:1fr;overflow:visible}.priority-group{min-width:0;flex:1 1 auto}.cover{padding:24px}.page{padding:62px 14px 80px}.room summary{font-size:20px;padding:18px}.construct{padding:18px}.toolbar-inner{display:grid}.print-button{width:100%}}
 @page{size:A4 portrait;margin:12mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -68,7 +68,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 </style>
 <style>
 /* v6: rebuilt from v2 with stable client layout */
-.logo img{max-width:300px;height:auto;display:block}
+.logo img{width:300px;max-width:100%;height:auto;display:block}
 .title-row{margin-top:32px;display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .title-block{text-align:center}
 .title-block h1,h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.02em}
@@ -82,8 +82,11 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 .priority-simple-group h3 + .priority-simple-row{border-top:0}
 .priority-simple-row:hover .priority-title{color:var(--brand2)}
 .priority-simple-content{display:grid;gap:4px;min-width:0}.priority-title{font-weight:750;font-size:18px;line-height:1.35}.priority-meta{color:var(--muted);font-size:14px;line-height:1.35}
-.back-to-priority{position:fixed;left:max(18px,calc((100vw - 1180px)/2 - 54px));bottom:24px;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.94);box-shadow:0 10px 24px rgba(38,50,65,.14);display:flex;align-items:center;justify-content:center;color:var(--brand);text-decoration:none;font-size:20px;font-weight:700;z-index:9}
-.back-to-priority:hover{background:#fff}
+.back-to-priority{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;width:50px;height:50px;align-items:center;justify-content:center;border:1px solid #dfe4ea;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(38,50,65,.2);color:#424c5c;text-decoration:none;font-size:25px;font-weight:700;line-height:1;transition:background .15s ease,transform .15s ease}
+.back-to-priority:hover{background:#fff;transform:translateY(-2px)}
+.back-to-priority:focus-visible{outline:3px solid #8bb9cf;outline-offset:3px}
+@media(min-width:1140px){.back-to-priority{right:calc((100vw - 1140px)/2 + 30px)}}
+@media(min-width:901px) and (max-width:1139px){.back-to-priority{right:calc((100vw - 794px)/2 + 30px)}}
 .defect-card{margin:0 0 16px;padding:18px;border-radius:20px}
 .defect-card.has-photo{grid-template-columns:220px minmax(0,1fr);gap:20px}
 .defect-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
@@ -92,10 +95,10 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 @media(max-width:900px){
   .toolbar{position:static;background:transparent;border-bottom:0;backdrop-filter:none}
   .toolbar-inner{display:grid;padding:14px;gap:10px}.print-button{width:100%}
-  .logo img{max-width:260px}.title-block{text-align:left}.title-block h1,h1{font-size:38px}
+  .logo img{width:300px;max-width:100%}.title-block{text-align:left}.title-block h1,h1{font-size:38px}
   .meta{grid-template-columns:1fr;padding:16px 18px}
   .priority-simple-list{gap:16px}.priority-simple-group{padding:18px;border-radius:20px}.priority-simple-group h3{font-size:20px}.priority-simple-row{gap:12px;padding:12px 0}.priority-title{font-size:16px}
-  .back-to-priority{left:14px;bottom:14px;width:40px;height:40px;z-index:6}
+  .back-to-priority{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px}
   .defect-card h4{font-size:17px}
 }
 @media print{
@@ -197,7 +200,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 </style>
 <style>
 .header{grid-template-columns:340px minmax(0,1fr)!important;gap:42px!important;align-items:start!important}
-.logo img{max-width:320px!important;height:auto!important}
+.logo img{width:300px!important;max-width:100%!important;height:auto!important}
 .contacts{grid-template-columns:repeat(2,minmax(260px,1fr))!important;gap:10px 40px!important;align-items:start!important;padding-top:8px}
 .contacts div{min-width:0;display:flex;gap:8px;align-items:baseline}.contacts span{flex:0 0 auto}
 .title-row{margin-top:34px!important}.title-block{text-align:center!important}
@@ -209,7 +212,7 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 .stat{display:flex!important;align-items:baseline;gap:12px;padding:16px 18px!important}
 .stat strong{display:inline!important;flex:0 0 auto;font-size:30px!important}.stat span{display:inline!important;margin-top:0!important;color:var(--muted);font-size:15px!important}
 @media(max-width:900px){
-  .header{grid-template-columns:1fr!important;gap:20px!important}.logo img{max-width:280px!important}.contacts{grid-template-columns:1fr!important;gap:8px!important;padding-top:0}.title-block{text-align:left!important}
+  .header{grid-template-columns:1fr!important;gap:20px!important}.logo img{width:300px!important;max-width:100%!important}.contacts{grid-template-columns:1fr!important;gap:8px!important;padding-top:0}.title-block{text-align:left!important}
   .meta div{display:block!important}.meta strong{display:block!important;margin-bottom:3px!important}.meta b{display:block!important}.stats{grid-template-columns:1fr!important}
 }
 @media print{
@@ -441,17 +444,26 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 .print-button{font-size:13px;line-height:1.25;text-align:center}
 .print-button.photos{background:#5D8AA3}
 .print-button.photos:hover{background:#4B768D}
+.act-viewer-button{appearance:none;border:0;border-radius:10px;padding:11px 16px;background:#424c5c;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.act-viewer-button:hover{background:#303a49}
+.act-viewer-button:disabled{opacity:.55;cursor:wait}
+.pdf-download-button{position:fixed;top:5px;right:17px;z-index:50;min-height:44px;padding:10px 16px;border-radius:10px;box-shadow:0 6px 18px rgba(38,50,65,.2)}
+@media(min-width:1180px){.pdf-download-button{right:calc((100vw - 1180px)/2 + 25px)}}
+@media(min-width:901px) and (max-width:1179px){.pdf-download-button{right:25px}}
 .cover:before{display:none!important}
 #act-print-document{display:none}
 @media(max-width:900px){
+  .page{padding-top:52px}
   .toolbar-inner{display:block;padding:14px}
-  .print-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .print-actions{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
   .cover-print-actions{justify-content:flex-start;margin-top:12px}
   .print-button{width:100%;min-width:0;min-height:46px;padding:9px 6px;font-size:11px;border-radius:12px;overflow-wrap:anywhere}
+  .pdf-download-button{top:5px;right:17px;min-height:42px;padding:9px 12px;font-size:13px}
 }
 @media print{
   @page{size:A4 portrait;margin:16mm 17mm 18mm}
   body[data-act-print-mode]{background:#fff!important;color:#111!important;font-family:Arial,"Helvetica Neue",sans-serif!important;font-size:10.5pt!important;line-height:1.38!important}
+  .pdf-download-button{display:none!important}
   body[data-act-print-mode]>.toolbar,
   body[data-act-print-mode]>.page,
   body[data-act-print-mode]>.back-to-priority{display:none!important}
@@ -472,10 +484,15 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
   .act-room-title{margin:5mm 0 1mm;text-align:center;font-size:12pt;line-height:1.25;break-after:avoid;page-break-after:avoid}
   .act-construct{margin:0 0 3mm;break-inside:auto;page-break-inside:auto}
   .act-construct-title{margin:0 0 2mm;text-align:center;font-size:9.5pt;font-weight:400;line-height:1.25;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
-  .act-defect{margin:0 0 2.5mm;text-align:left;orphans:2;widows:2;break-inside:avoid;page-break-inside:avoid}
-  .act-defect-text{margin:0 0 2mm}
-  .act-defect-photo{margin:0 0 2mm;break-inside:avoid;page-break-inside:avoid}
-  .act-defect-photo img{display:block;width:auto;height:104mm;max-width:100%;object-fit:contain;object-position:left center}
+  .act-defect{margin:0 0 5mm;text-align:left;orphans:2;widows:2;break-inside:avoid;page-break-inside:avoid}
+  .act-defect.has-photo{display:grid;grid-template-columns:74mm minmax(0,1fr);gap:5mm;align-items:start}
+  .act-defect-copy{min-width:0}
+  .act-defect-text{margin:0 0 2.5mm;font-weight:600}
+  .act-defect-recommendation{border-top:1px solid #d9dee6;padding-top:2mm}
+  .act-defect-recommendation-label{display:block;margin:0 0 1mm;color:#596575;font-size:8pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .act-defect-recommendation-text{margin:0;font-size:9.5pt;line-height:1.35}
+  .act-defect-photo{margin:0;break-inside:avoid;page-break-inside:avoid}
+  .act-defect-photo img{display:block;width:100%;height:104mm;max-width:74mm;object-fit:contain;object-position:top left}
   .act-appendices{margin-top:8mm;break-before:page;page-break-before:always}
   .act-appendices .appendix-card{margin:0 0 7mm;padding:0;border:0;border-radius:0;box-shadow:none;break-inside:auto;page-break-inside:auto}
   .act-appendices .appendix-card h3{margin:0 0 3mm;font-size:11pt}
@@ -492,17 +509,23 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
   .act-appendix-image-page img{display:block;max-width:178mm;max-height:235mm;width:auto;height:auto;object-fit:contain}
 }
 </style>
+<style>
+@media screen and (max-width:900px){
+  .contacts-v12{display:flex!important;flex-direction:column!important;gap:8px!important}
+  .contacts-v12 .contacts-group{display:contents!important}
+}
+</style>
 </head>
 <body id="top">
+<button class="act-viewer-button pdf-download-button" onclick="printInspectionAct('photos')" type="button">Скачать в PDF</button>
 <main class="page">
 <section class="cover">
 <div class="header">
-<div class="logo"><img alt="Эксперт Новострой" src="assets/logo.png"/></div>
+<div class="logo"><img alt="Эксперт Новострой" src="../assets/Эксперт Новострой прозрачный фон.webp"/></div>
 <div class="contacts contacts-v12"><div class="contacts-group contacts-primary"><div class="contact-row"><span>Сайт</span><a href="https://expert-novostroy.ru/">expert-novostroy.ru</a></div><div class="contact-row"><span>Телефон</span><a href="tel:+74951528580">+74951528580</a></div><div class="contact-row"><span>Почта</span><a href="mailto:info@expert-novostroy.ru">info@expert-novostroy.ru</a></div></div><div class="contacts-group contacts-social"><div class="contact-row"><span>МАКС</span><a href="https://max.ru/id730291384501_biz">max.ru/id730291384501_biz</a></div><div class="contact-row"><span>ВК</span><a href="https://vk.com/expert.novostroy">vk.com/expert.novostroy</a></div><div class="contact-row"><span>TG</span><a href="https://t.me/expert_novostroy">t.me/expert_novostroy_ru</a></div></div></div>
 </div>
 <div class="title-row"><div class="title-block">
 <h1>Альбом осмотра</h1>
-<div class="print-actions cover-print-actions"><button class="print-button" onclick="printInspectionAct('text')" type="button">Акт осмотра PDF только текст</button><button class="print-button photos" onclick="printInspectionAct('photos')" type="button">Акт осмотра PDF текст+фото</button></div>
 </div><div class="meta act-meta" data-component="inspection-meta"><p class="meta-line" data-field="inspection_date"><strong class="meta-label">Дата осмотра:</strong> <span class="meta-value" data-bind="inspection.date">19.05.2026</span></p><p class="meta-line" data-field="specialist_name"><strong class="meta-label">Специалист:</strong> <span class="meta-value" data-bind="specialist.full_name">Даушев Вадим Аслямович</span></p><p class="meta-line" data-field="object_address"><strong class="meta-label">Адрес объекта:</strong> <span class="meta-value" data-bind="object.address">Российская Федерация, город Москва, внутригородская территория муниципальный округ Коммунарка, улица Эдварда Грига, дом 7, квартира 666</span></p><p class="meta-line" data-field="customer_name"><strong class="meta-label">Заказчик осмотра:</strong> <span class="meta-value" data-bind="customer.full_name">Иванов Иван Иванович</span></p></div></div>
 <div class="stats"><div class="stat"><strong>109</strong><span>замечаний в акте</span></div><div class="stat"><strong>41</strong><span>замечание с фото</span></div><div class="stat"><strong>8</strong><span>в первую очередь</span></div></div>
 </section>
@@ -1568,14 +1591,37 @@ function printInspectionAct(mode) {
         var defectTitle = card.querySelector('h4');
         var defectBlock = document.createElement('div');
         defectBlock.className = 'act-defect';
+        var defectCopy = document.createElement('div');
+        defectCopy.className = 'act-defect-copy';
         if (defectTitle) {
           var defectLine = document.createElement('p');
           defectLine.className = 'act-defect-text';
           defectLine.textContent = defectTitle.textContent.trim();
-          defectBlock.appendChild(defectLine);
+          defectCopy.appendChild(defectLine);
+        }
+        var sourceRecommendation = card.querySelector('.recommendation');
+        if (sourceRecommendation) {
+          var recommendation = document.createElement('div');
+          recommendation.className = 'act-defect-recommendation';
+          var sourceLabel = sourceRecommendation.querySelector('span');
+          var sourceText = sourceRecommendation.querySelector('p');
+          if (sourceLabel) {
+            var recommendationLabel = document.createElement('span');
+            recommendationLabel.className = 'act-defect-recommendation-label';
+            recommendationLabel.textContent = sourceLabel.textContent.trim();
+            recommendation.appendChild(recommendationLabel);
+          }
+          if (sourceText) {
+            var recommendationText = document.createElement('p');
+            recommendationText.className = 'act-defect-recommendation-text';
+            recommendationText.textContent = sourceText.textContent.trim();
+            recommendation.appendChild(recommendationText);
+          }
+          if (recommendation.childElementCount) defectCopy.appendChild(recommendation);
         }
         var image = card.querySelector('.defect-media img');
         if (image && mode === 'photos') {
+          defectBlock.classList.add('has-photo');
           var figure = document.createElement('div');
           figure.className = 'act-defect-photo';
           var photo = image.cloneNode(true);
@@ -1584,6 +1630,7 @@ function printInspectionAct(mode) {
           figure.appendChild(photo);
           defectBlock.appendChild(figure);
         }
+        defectBlock.appendChild(defectCopy);
         if (defectTitle) constructSection.appendChild(defectBlock);
       });
       if (constructSection.querySelector('.act-defect')) roomSection.appendChild(constructSection);
@@ -1668,5 +1715,39 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+</script><script>
+(function(){
+  var button=document.querySelector('.pdf-download-button');
+  if(!button)return;
+  var observedBlock=null;
+  var resizeObserver=window.ResizeObserver?new ResizeObserver(align):null;
+  function getFirstBlock(){
+    var report=document.getElementById('act-print-document');
+    if(report){
+      var isMobile=window.matchMedia('(max-width:900px)').matches;
+      var actBlock=isMobile?report.querySelector('.act-print-header'):report.querySelector('.sheet');
+      if(actBlock)return actBlock;
+    }
+    return document.querySelector('.page > .cover')||document.querySelector('.cover');
+  }
+  function align(){
+    var block=getFirstBlock();
+    if(!block)return;
+    if(resizeObserver&&block!==observedBlock){
+      resizeObserver.disconnect();
+      resizeObserver.observe(block);
+      observedBlock=block;
+    }
+    var bounds=block.getBoundingClientRect();
+    if(!bounds.width)return;
+    button.style.right=Math.max(0,document.documentElement.clientWidth-bounds.right+5)+'px';
+  }
+  align();
+  window.addEventListener('resize',align,{passive:true});
+  window.addEventListener('orientationchange',align);
+  if(window.MutationObserver){
+    new MutationObserver(align).observe(document.body,{childList:true,subtree:true});
+  }
+})();
 </script></body>
 </html>

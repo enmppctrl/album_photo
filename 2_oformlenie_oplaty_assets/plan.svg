@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <mask id="plan-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <path fill="#000" d="M28 4v10h11L28 4ZM14 21h9v9h-9zM26 21h8v3h-8zM26 27h8v3h-8zM14 33h20v3H14zM14 39h13v3H14z"/>
+    </mask>
+  </defs>
+  <path fill="#fff" mask="url(#plan-cutouts)" d="M9 4h20l10 10v30H9V4Z"/>
+</svg>
