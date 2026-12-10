@@ -202,15 +202,16 @@
     };
 
     const rawActPdfUrl = new URLSearchParams(window.location.search).get("act_pdf");
-    // Demo fallback: a local sample PDF keeps the buttons usable before CRM supplies its URL.
-    let actPdfUrl = "";
+    // Demo fallback: keep the buttons usable before CRM supplies its URL.
+    const demoPdfPath = window.location.pathname.includes("/pages/")
+      ? "akt_osmotra_demo.pdf"
+      : "pages/akt_osmotra_demo.pdf";
+    let actPdfUrl = new URL(demoPdfPath, window.location.href).href;
     if (rawActPdfUrl) {
       try {
         const parsedUrl = new URL(rawActPdfUrl, window.location.href);
         if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") actPdfUrl = parsedUrl.href;
       } catch (_) {}
-    } else if (window.location.protocol === "file:") {
-      actPdfUrl = new URL("пример документа без фото.pdf", window.location.href).href;
     }
 
     if (actPdfUrl) {

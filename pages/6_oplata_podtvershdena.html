@@ -119,7 +119,7 @@
           
         </div>
         <div class="actions">
-          <a class="button button--accent" href="akt_osmotra_pdf/akt_osmotra_pdf.html">Смотреть</a>
+          <a class="button button--accent" href="../akt_osmotra_pdf/akt_osmotra_pdf.html">Смотреть</a>
           <button class="button button--primary" id="download-act" type="button" disabled>Скачать</button>
           <button class="button" id="share-act" type="button" disabled>Отправить</button>
         </div>
@@ -202,15 +202,16 @@
     };
 
     const rawActPdfUrl = new URLSearchParams(window.location.search).get("act_pdf");
-    // Demo fallback: a blank local PDF keeps the buttons usable before CRM supplies its URL.
-    let actPdfUrl = "";
+    // Demo fallback: keep the buttons usable before CRM supplies its URL.
+    const demoPdfPath = window.location.pathname.includes("/pages/")
+      ? "akt_osmotra_demo.pdf"
+      : "pages/akt_osmotra_demo.pdf";
+    let actPdfUrl = new URL(demoPdfPath, window.location.href).href;
     if (rawActPdfUrl) {
       try {
         const parsedUrl = new URL(rawActPdfUrl, window.location.href);
         if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") actPdfUrl = parsedUrl.href;
       } catch (_) {}
-    } else if (window.location.protocol === "file:") {
-      actPdfUrl = new URL("akt_osmotra_demo.pdf", window.location.href).href;
     }
 
     if (actPdfUrl) {
