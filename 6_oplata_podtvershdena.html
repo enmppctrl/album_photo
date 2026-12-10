@@ -19,7 +19,7 @@
     .hero-copy{max-width:660px;margin:8px 0 0;color:var(--muted);font-size:16px}
     main{display:grid;gap:12px;padding-bottom:29px}
     .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .act-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:19px 21px;border-top:3px solid var(--gold)}
+    .act-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:19px 21px;border-top:3px solid var(--gold)}.act-card .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
     .payment-state{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 20px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
     .payment-copy{display:flex;align-items:flex-start;flex-direction:column;gap:8px;min-width:0}
     .payment-state p{margin:0;color:#667386;font-size:14px;font-weight:400}
@@ -79,14 +79,14 @@
       .payment-state{grid-template-columns:1fr;gap:12px;padding:17px}
       .payment-copy{align-items:flex-start;flex-direction:column;gap:8px}
       .actions{display:grid;grid-template-columns:1fr 1fr}
-      .act-card .actions{display:flex;justify-content:flex-start}
+      .act-card .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.act-card .actions .button{width:100%;min-width:0;padding:8px 4px;font-size:13px;white-space:normal;text-align:center}
       .service-grid,.instructions{grid-template-columns:1fr;gap:12px}
       .service-card{padding:17px}
       .footer-inner{display:grid;gap:9px}
       .footer-links{gap:7px 13px}
     }
     @media(max-width:700px){.wrap{width:min(100% - 28px,560px)}.hero{grid-template-columns:1fr;gap:11px;padding:19px;margin:12px 0 14px;border-radius:21px}}
-    @media(max-width:390px){.actions{grid-template-columns:1fr}}
+    @media(max-width:390px){.actions{grid-template-columns:1fr}.act-card .actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -120,7 +120,8 @@
         </div>
         <div class="actions">
           <a class="button button--accent" href="akt_osmotra_pdf/akt_osmotra_pdf.html">Смотреть</a>
-          <button class="button button--icon" id="copy-act" type="button" aria-label="Скопировать ссылку на акт" title="Скопировать ссылку на акт"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg></button>
+          <button class="button button--primary" id="download-act" type="button" disabled>Скачать</button>
+          <button class="button" id="share-act" type="button" disabled>Отправить</button>
         </div>
       </article>
     </section>
@@ -188,31 +189,72 @@
     const grid = document.getElementById("service-grid");
     if (![...grid.children].some((item) => !item.hidden)) grid.closest("section").hidden = true;
 
-    const copyButton = document.getElementById("copy-act");
+    // CRM passes the generated PDF URL as the URL-encoded ?act_pdf= parameter.
+    const downloadButton = document.getElementById("download-act");
+    const shareButton = document.getElementById("share-act");
     const toast = document.getElementById("copy-toast");
     let toastTimer;
-    copyButton.addEventListener("click", async () => {
-      const link = new URL("akt_osmotra_pdf/akt_osmotra_pdf.html", window.location.href).href;
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(link);
-          copied = true;
-        } else {
-          const field = document.createElement("textarea");
-          field.value = link;
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          copied = document.execCommand("copy");
-          field.remove();
-        }
-      } catch (_) { copied = false; }
-      toast.textContent = copied ? "Ссылка на акт скопирована" : "Не удалось скопировать ссылку";
+    const showToast = (message) => {
+      toast.textContent = message;
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    };
+
+    const rawActPdfUrl = new URLSearchParams(window.location.search).get("act_pdf");
+    // Demo fallback: a local sample PDF keeps the buttons usable before CRM supplies its URL.
+    let actPdfUrl = "";
+    if (rawActPdfUrl) {
+      try {
+        const parsedUrl = new URL(rawActPdfUrl, window.location.href);
+        if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") actPdfUrl = parsedUrl.href;
+      } catch (_) {}
+    } else if (window.location.protocol === "file:") {
+      actPdfUrl = new URL("пример документа без фото.pdf", window.location.href).href;
+    }
+
+    if (actPdfUrl) {
+      const downloadLink = document.createElement("a");
+      downloadLink.className = "button button--primary";
+      downloadLink.id = "download-act";
+      downloadLink.href = actPdfUrl;
+      downloadLink.download = "Акт осмотра.pdf";
+      downloadLink.textContent = "Скачать";
+      downloadButton.replaceWith(downloadLink);
+      shareButton.disabled = false;
+    }
+
+    async function copyActLink(link) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(link);
+          return true;
+        }
+        const field = document.createElement("textarea");
+        field.value = link;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        return copied;
+      } catch (_) { return false; }
+    }
+
+    shareButton.addEventListener("click", async () => {
+      if (!actPdfUrl) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Акт осмотра PDF", text: "Акт осмотра PDF", url: actPdfUrl });
+          showToast("Ссылка на акт отправлена");
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      const copied = await copyActLink(actPdfUrl);
+      showToast(copied ? "Ссылка на акт скопирована" : "Не удалось отправить или скопировать ссылку");
     });
   </script>
 </body>
