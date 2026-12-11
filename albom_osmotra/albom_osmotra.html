@@ -461,36 +461,47 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
   .pdf-download-button{top:5px;right:17px;min-height:42px;padding:9px 12px;font-size:13px}
 }
 @media print{
-  @page{size:A4 portrait;margin:16mm 17mm 18mm}
+  @page{
+    size:A4 portrait;
+    margin:16mm 17mm 10mm;
+  }
+  @page act-print{
+    size:A4 portrait;
+    margin:0 17mm 10mm;
+    @bottom-right{
+      content:counter(page) " из " counter(pages);
+      color:#667085;
+      font:8pt/1 Arial,"Helvetica Neue",sans-serif;
+      text-align:right;
+      vertical-align:top;
+    }
+  }
   body[data-act-print-mode]{background:#fff!important;color:#111!important;font-family:Arial,"Helvetica Neue",sans-serif!important;font-size:10.5pt!important;line-height:1.38!important}
   .pdf-download-button{display:none!important}
   body[data-act-print-mode]>.toolbar,
   body[data-act-print-mode]>.page,
   body[data-act-print-mode]>.back-to-priority{display:none!important}
   .print-actions{display:none!important}
-  body[data-act-print-mode]>#act-print-document{display:block!important;max-width:none!important;margin:0!important;padding:0!important;color:#111!important}
+  body[data-act-print-mode]>#act-print-document{page:act-print;display:block!important;max-width:none!important;margin:0!important;padding:8mm 0 0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#111!important}
   #act-print-document *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .act-print-header{display:grid;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr);align-items:start;gap:5mm;margin:0 0 12mm}
+  .act-print-header{display:grid;grid-template-columns:68mm minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5mm;margin:0 0 12mm}
   .act-print-logo{display:block;width:68mm;max-height:28mm;object-fit:contain;object-position:left top}
-  .act-print-contact-group{display:grid;align-content:start;gap:2mm;font-size:8pt;line-height:1.25}
-  .act-print-contact-row{display:flex;align-items:baseline;gap:1.5mm;min-width:0}
+  .act-print-contact-group{display:grid;align-content:center;justify-items:center;text-align:center;gap:2mm;font-size:8pt;line-height:1.25}
+  .act-print-contact-row{display:flex;align-items:baseline;justify-content:center;gap:1.5mm;min-width:0;flex-wrap:nowrap}
   .act-print-contact-row span{flex:0 0 auto;color:#555;font-size:7.5pt}
-  .act-print-contact-row a{min-width:0;color:#1454a0;text-decoration:underline;overflow-wrap:anywhere}
+  .act-print-contact-row a{min-width:0;color:rgb(93,138,163)!important;text-decoration:none!important;overflow-wrap:anywhere}
   .act-print-meta{display:grid;gap:2mm;margin:0 0 8mm;font-size:9.5pt}
   .act-print-meta p{margin:0}
   .act-print-meta strong{font-weight:400}
   .act-print-title{margin:0 0 5mm;text-align:center;font-size:18pt;line-height:1.2}
   .act-room{margin:0 0 5mm;break-inside:auto;page-break-inside:auto}
-  .act-room-title{margin:5mm 0 1mm;text-align:center;font-size:12pt;line-height:1.25;break-after:avoid;page-break-after:avoid}
+  .act-room-title{margin:5mm 0 1mm;text-align:center;font-size:12pt;font-weight:700;line-height:1.25;break-after:avoid;page-break-after:avoid}
   .act-construct{margin:0 0 3mm;break-inside:auto;page-break-inside:auto}
   .act-construct-title{margin:0 0 2mm;text-align:center;font-size:9.5pt;font-weight:400;line-height:1.25;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
   .act-defect{margin:0 0 5mm;text-align:left;orphans:2;widows:2;break-inside:avoid;page-break-inside:avoid}
   .act-defect.has-photo{display:grid;grid-template-columns:74mm minmax(0,1fr);gap:5mm;align-items:start}
   .act-defect-copy{min-width:0}
-  .act-defect-text{margin:0 0 2.5mm;font-weight:600}
-  .act-defect-recommendation{border-top:1px solid #d9dee6;padding-top:2mm}
-  .act-defect-recommendation-label{display:block;margin:0 0 1mm;color:#596575;font-size:8pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-  .act-defect-recommendation-text{margin:0;font-size:9.5pt;line-height:1.35}
+  .act-defect-text{margin:0 0 2.5mm;font-weight:400}
   .act-defect-photo{margin:0;break-inside:avoid;page-break-inside:avoid}
   .act-defect-photo img{display:block;width:100%;height:104mm;max-width:74mm;object-fit:contain;object-position:top left}
   .act-appendices{margin-top:8mm;break-before:page;page-break-before:always}
@@ -510,10 +521,61 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 }
 </style>
 <style>
-@media screen and (max-width:900px){
-  .contacts-v12{display:flex!important;flex-direction:column!important;gap:8px!important}
-  .contacts-v12 .contacts-group{display:contents!important}
+@media screen{
+  body{background:#EEF2F6!important;font-family:Arial,"Helvetica Neue",sans-serif!important;font-size:16px;line-height:1.48}
+  .page,.toolbar-inner{max-width:1180px}
+  .page{padding-left:20px;padding-right:20px}
+  .cover{padding:34px}
+  .header{grid-template-columns:330px minmax(0,1fr)!important;gap:36px!important}
+  .logo img{width:300px!important;max-width:100%!important}
+  .contacts-v12{grid-template-columns:repeat(2,minmax(260px,1fr))!important;gap:10px 32px!important;padding-top:8px!important;font-size:14px}
+  .contacts-group{display:grid!important;gap:10px!important;text-align:center}
+  .contacts-v12 .contact-row{justify-content:center!important;gap:8px!important}
+  .contacts-v12 .contact-row span,.contacts span{color:#667085!important}
+  .contacts a,.contacts a:hover,.contacts a:focus,.contacts a:active{color:rgb(93,138,163)!important;text-decoration:none!important}
+  .title-block h1,h1{font-size:40px!important}
+  .room summary{font-size:24px}
+  .pdf-download-button{right:17px}
 }
+@media screen and (min-width:901px) and (max-width:1059px){
+  .header{grid-template-columns:1fr!important;gap:20px!important}
+}
+@media screen and (min-width:1140px){
+  .pdf-download-button{right:calc((100vw - 1180px)/2 + 25px)}
+  .back-to-priority{right:calc((100vw - 1140px)/2 + 30px)}
+}
+@media screen and (max-width:900px){
+  body{font-size:17px;line-height:1.55}
+  .page{max-width:784px;padding:52px 12px 80px}
+  .toolbar-inner{max-width:784px}
+  .cover{padding:22px 18px!important}
+  .header{grid-template-columns:1fr!important;gap:20px!important}
+  .contacts-v12{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-top:0!important}
+  .contacts-v12 .contacts-group{display:contents!important}
+  .contacts-v12 .contact-row{justify-content:flex-start!important}
+  .title-block{text-align:left!important}
+  .title-block h1,h1{font-size:34px!important}
+  .room summary{font-size:20px}
+}
+</style>
+<style>
+.photo-image{display:block;width:100%;height:auto;cursor:zoom-in}
+.photo-image:focus-visible{outline:3px solid #8bb9cf;outline-offset:3px}
+.photo-viewer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:transparent;color:#fff}
+.photo-viewer::backdrop{background:rgba(13,20,30,.94);backdrop-filter:blur(8px)}
+.viewer-panel{position:relative;display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.viewer-stage{position:relative;display:grid;flex:1 1 auto;width:100%;min-width:0;min-height:0;place-items:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.viewer-stage.is-zoomed{cursor:grab}
+.viewer-stage.is-dragging{cursor:grabbing}
+.viewer-stage.slide-from-right{animation:photo-slide-from-right .24s ease-out both}
+.viewer-stage.slide-from-left{animation:photo-slide-from-left .24s ease-out both}
+@keyframes photo-slide-from-right{from{opacity:0;transform:translate3d(30px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes photo-slide-from-left{from{opacity:0;transform:translate3d(-30px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.viewer-image{display:block;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;place-self:center;transform:translate3d(0,0,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.viewer-close{position:absolute;top:16px;right:18px;z-index:2;display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(30,40,52,.75);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.viewer-stage.slide-from-right,.viewer-stage.slide-from-left{animation-duration:.01ms}}
+@media(max-width:900px){.viewer-panel{padding:52px 8px max(16px,env(safe-area-inset-bottom))}.viewer-close{top:10px;right:10px}}
+@media print{.photo-viewer{display:none!important}}
 </style>
 </head>
 <body id="top">
@@ -1511,6 +1573,14 @@ h1{font-size:44px;line-height:1.04;margin:0;color:var(--brand);letter-spacing:-.
 <div class="appendix-images"><img alt="Приложение №4 · Сведения о приборах и оборудовании — img84.jpg" src="assets/img84.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img85.jpg" src="assets/img85.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img86.jpg" src="assets/img86.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img87.jpg" src="assets/img87.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img88.jpg" src="assets/img88.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img89.jpg" src="assets/img89.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img90.jpg" src="assets/img90.jpg"/><img alt="Приложение №4 · Сведения о приборах и оборудовании — img91.jpg" src="assets/img91.jpg"/></div></div>
 </section>
 </main><a aria-label="В начало страницы" class="back-to-priority" href="#top" title="В начало страницы">↑</a>
+<dialog aria-label="Просмотр фотографии" class="photo-viewer" id="photo-viewer">
+  <div class="viewer-panel" id="viewer-panel">
+    <button aria-label="Закрыть фото" class="viewer-close" id="viewer-close" type="button">×</button>
+    <div class="viewer-stage" id="viewer-stage">
+      <img alt="" class="viewer-image" id="viewer-image"/>
+    </div>
+  </div>
+</dialog>
 <div aria-hidden="true" id="act-print-document"></div>
 <script>
 function printInspectionAct(mode) {
@@ -1536,7 +1606,6 @@ function printInspectionAct(mode) {
       var link = row.querySelector('a');
       if (label) {
         var labelText = label.textContent.trim();
-        if (labelText === 'TG') labelText = 'ТГ';
         var labelNode = document.createElement('span');
         labelNode.textContent = labelText;
         line.appendChild(labelNode);
@@ -1552,6 +1621,7 @@ function printInspectionAct(mode) {
   var meta = document.createElement('div');
   meta.className = 'act-print-meta';
   document.querySelectorAll('[data-component="inspection-meta"] [data-field]').forEach(function (sourceRow) {
+    if (sourceRow.getAttribute('data-field') === 'inspection_date') return;
     var value = sourceRow.querySelector('.meta-value');
     if (!value || !value.textContent.trim()) return;
     var line = document.createElement('p');
@@ -1562,11 +1632,6 @@ function printInspectionAct(mode) {
     meta.appendChild(line);
   });
   report.appendChild(meta);
-
-  var title = document.createElement('h1');
-  title.className = 'act-print-title';
-  title.textContent = mode === 'photos' ? 'АКТ ОСМОТРА + ФОТО' : 'АКТ ОСМОТРА';
-  report.appendChild(title);
 
   document.querySelectorAll('details.room').forEach(function (room) {
     var roomName = room.querySelector('summary span');
@@ -1598,26 +1663,6 @@ function printInspectionAct(mode) {
           defectLine.className = 'act-defect-text';
           defectLine.textContent = defectTitle.textContent.trim();
           defectCopy.appendChild(defectLine);
-        }
-        var sourceRecommendation = card.querySelector('.recommendation');
-        if (sourceRecommendation) {
-          var recommendation = document.createElement('div');
-          recommendation.className = 'act-defect-recommendation';
-          var sourceLabel = sourceRecommendation.querySelector('span');
-          var sourceText = sourceRecommendation.querySelector('p');
-          if (sourceLabel) {
-            var recommendationLabel = document.createElement('span');
-            recommendationLabel.className = 'act-defect-recommendation-label';
-            recommendationLabel.textContent = sourceLabel.textContent.trim();
-            recommendation.appendChild(recommendationLabel);
-          }
-          if (sourceText) {
-            var recommendationText = document.createElement('p');
-            recommendationText.className = 'act-defect-recommendation-text';
-            recommendationText.textContent = sourceText.textContent.trim();
-            recommendation.appendChild(recommendationText);
-          }
-          if (recommendation.childElementCount) defectCopy.appendChild(recommendation);
         }
         var image = card.querySelector('.defect-media img');
         if (image && mode === 'photos') {
@@ -1749,5 +1794,274 @@ document.addEventListener('DOMContentLoaded', function () {
     new MutationObserver(align).observe(document.body,{childList:true,subtree:true});
   }
 })();
+</script><script>
+  const photoDialog = document.getElementById("photo-viewer");
+  const viewerStage = document.getElementById("viewer-stage");
+  const viewerImage = document.getElementById("viewer-image");
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let pinchStart = null;
+  let dragStart = null;
+  let swipeStart = null;
+  let currentPhotoIndex = -1;
+  let pendingTransitionDirection = 0;
+  let transitionTimer = 0;
+  const activePointers = new Map();
+  const photoImages = Array.from(document.querySelectorAll(".defect-media img"));
+  photoImages.forEach(function(sourceImage) {
+    sourceImage.classList.add("photo-image");
+    sourceImage.tabIndex = 0;
+  });
+
+  function clampZoom(value) {
+    return Math.max(1, Math.min(8, value));
+  }
+
+  function renderZoom() {
+    const stageWidth = viewerStage.clientWidth || window.innerWidth;
+    const stageHeight = viewerStage.clientHeight || window.innerHeight;
+    const imageWidth = viewerImage.offsetWidth || viewerStage.clientWidth;
+    const imageHeight = viewerImage.offsetHeight || viewerStage.clientHeight;
+    const maxX = Math.max(0, (imageWidth * zoom - stageWidth) / 2);
+    const maxY = Math.max(0, (imageHeight * zoom - stageHeight) / 2);
+    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+    if (zoom === 1) {
+      offsetX = 0;
+      offsetY = 0;
+    }
+    viewerImage.style.transform = "translate3d(" + offsetX + "px," + offsetY + "px,0) scale(" + zoom + ")";
+    viewerStage.classList.toggle("is-zoomed", zoom > 1);
+  }
+
+  function setZoom(value) {
+    zoom = clampZoom(value);
+    renderZoom();
+  }
+
+  function zoomAtPoint(value, clientX, clientY) {
+    const nextZoom = clampZoom(value);
+    if (nextZoom === zoom) return;
+    const stageRect = viewerStage.getBoundingClientRect();
+    const imageRect = viewerImage.getBoundingClientRect();
+    const anchorX = Math.max(imageRect.left, Math.min(imageRect.right, clientX));
+    const anchorY = Math.max(imageRect.top, Math.min(imageRect.bottom, clientY));
+    const pointX = anchorX - (stageRect.left + stageRect.width / 2);
+    const pointY = anchorY - (stageRect.top + stageRect.height / 2);
+    offsetX = pointX - (pointX - offsetX) * (nextZoom / zoom);
+    offsetY = pointY - (pointY - offsetY) * (nextZoom / zoom);
+    zoom = nextZoom;
+    renderZoom();
+  }
+
+  function resetZoom() {
+    zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
+    renderZoom();
+  }
+
+  function playPhotoTransition(direction) {
+    if (!direction) return;
+    window.clearTimeout(transitionTimer);
+    viewerStage.classList.remove("slide-from-right", "slide-from-left");
+    void viewerStage.offsetWidth;
+    viewerStage.classList.add(direction > 0 ? "slide-from-right" : "slide-from-left");
+    transitionTimer = window.setTimeout(function() {
+      viewerStage.classList.remove("slide-from-right", "slide-from-left");
+    }, 280);
+  }
+
+  function handleViewerImageLoad() {
+    const direction = pendingTransitionDirection;
+    pendingTransitionDirection = 0;
+    fitViewerImage();
+    playPhotoTransition(direction);
+  }
+
+  function fitViewerImage() {
+    if (!viewerImage.naturalWidth || !viewerImage.naturalHeight) return;
+    const availableWidth = viewerStage.clientWidth;
+    const availableHeight = viewerStage.clientHeight;
+    if (!availableWidth || !availableHeight) {
+      requestAnimationFrame(fitViewerImage);
+      return;
+    }
+    const fitScale = Math.min(1, availableWidth / viewerImage.naturalWidth, availableHeight / viewerImage.naturalHeight);
+    viewerImage.style.width = (viewerImage.naturalWidth * fitScale) + "px";
+    viewerImage.style.height = (viewerImage.naturalHeight * fitScale) + "px";
+    resetZoom();
+  }
+
+  function showPhotoAt(index, direction) {
+    if (!photoImages.length) return;
+    currentPhotoIndex = (index + photoImages.length) % photoImages.length;
+    const sourceImage = photoImages[currentPhotoIndex];
+    const photoSource = sourceImage.currentSrc || sourceImage.src;
+    pendingTransitionDirection = direction || 0;
+    viewerImage.style.width = "0px";
+    viewerImage.style.height = "0px";
+    viewerImage.src = photoSource;
+    viewerImage.alt = sourceImage.alt || "Фото замечания";
+    if (viewerImage.complete && viewerImage.naturalWidth && viewerImage.currentSrc === photoSource) {
+      requestAnimationFrame(handleViewerImageLoad);
+    }
+  }
+
+  function openPhoto(sourceImage) {
+    const index = photoImages.indexOf(sourceImage);
+    if (index < 0) return;
+    if (!photoDialog.open) photoDialog.showModal();
+    showPhotoAt(index);
+  }
+
+  function stepPhoto(direction) {
+    if (currentPhotoIndex >= 0) showPhotoAt(currentPhotoIndex + direction, direction);
+  }
+
+  viewerImage.addEventListener("load", handleViewerImageLoad);
+  window.addEventListener("resize", function() {
+    if (photoDialog.open) fitViewerImage();
+  });
+
+  document.querySelectorAll(".photo-image").forEach(function(sourceImage) {
+    sourceImage.addEventListener("click", function() {
+      openPhoto(sourceImage);
+    });
+    sourceImage.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPhoto(sourceImage);
+      }
+    });
+  });
+
+  document.getElementById("viewer-close").addEventListener("click", function() {
+    photoDialog.close();
+  });
+
+  photoDialog.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepPhoto(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepPhoto(-1);
+    } else if (!event.ctrlKey && !event.metaKey && !event.altKey && (event.key === "+" || event.key === "=" || event.code === "NumpadAdd")) {
+      event.preventDefault();
+      setZoom(zoom * 1.25);
+    } else if (!event.ctrlKey && !event.metaKey && !event.altKey && (event.key === "-" || event.key === "_" || event.code === "NumpadSubtract")) {
+      event.preventDefault();
+      setZoom(zoom / 1.25);
+    }
+  });
+
+  photoDialog.addEventListener("click", function(event) {
+    if (event.target === photoDialog) {
+      photoDialog.close();
+    }
+  });
+  photoDialog.addEventListener("close", function() {
+    activePointers.clear();
+    pinchStart = null;
+    dragStart = null;
+    swipeStart = null;
+    currentPhotoIndex = -1;
+    pendingTransitionDirection = 0;
+    window.clearTimeout(transitionTimer);
+    viewerStage.classList.remove("slide-from-right", "slide-from-left");
+    viewerImage.removeAttribute("src");
+    viewerImage.style.width = "0px";
+    viewerImage.style.height = "0px";
+    resetZoom();
+  });
+
+  viewerStage.addEventListener("wheel", function(event) {
+    event.preventDefault();
+    zoomAtPoint(zoom * Math.exp(-event.deltaY * 0.001), event.clientX, event.clientY);
+  }, {passive:false});
+
+  function pointerDistance(points) {
+    const first = points[0];
+    const second = points[1];
+    return Math.hypot(second.x - first.x, second.y - first.y);
+  }
+
+  viewerStage.addEventListener("pointerdown", function(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    viewerStage.setPointerCapture(event.pointerId);
+    activePointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+
+    if (activePointers.size === 2) {
+      const points = Array.from(activePointers.values());
+      pinchStart = {distance:pointerDistance(points), zoom:zoom};
+      dragStart = null;
+      swipeStart = null;
+      viewerStage.classList.remove("is-dragging");
+    } else if (activePointers.size === 1 && zoom > 1) {
+      dragStart = {x:event.clientX, y:event.clientY, offsetX:offsetX, offsetY:offsetY};
+      swipeStart = null;
+      viewerStage.classList.add("is-dragging");
+    } else if (activePointers.size === 1 && event.pointerType !== "mouse") {
+      dragStart = null;
+      swipeStart = {pointerId:event.pointerId, x:event.clientX, y:event.clientY};
+    }
+  });
+
+  viewerStage.addEventListener("pointermove", function(event) {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+
+    if (activePointers.size >= 2 && pinchStart) {
+      const points = Array.from(activePointers.values());
+      const midpointX = (points[0].x + points[1].x) / 2;
+      const midpointY = (points[0].y + points[1].y) / 2;
+      zoomAtPoint(pinchStart.zoom * pointerDistance(points) / Math.max(1, pinchStart.distance), midpointX, midpointY);
+    } else if (activePointers.size === 1 && zoom > 1 && dragStart) {
+      offsetX = dragStart.offsetX + event.clientX - dragStart.x;
+      offsetY = dragStart.offsetY + event.clientY - dragStart.y;
+      renderZoom();
+      viewerStage.classList.add("is-dragging");
+    }
+  });
+
+  function finishPointer(event) {
+    const swipe = swipeStart && swipeStart.pointerId === event.pointerId && activePointers.size === 1
+      ? {x:swipeStart.x, y:swipeStart.y, endX:event.clientX, endY:event.clientY}
+      : null;
+    activePointers.delete(event.pointerId);
+    if (viewerStage.hasPointerCapture(event.pointerId)) {
+      viewerStage.releasePointerCapture(event.pointerId);
+    }
+    if (activePointers.size === 2) {
+      const points = Array.from(activePointers.values());
+      pinchStart = {distance:pointerDistance(points), zoom:zoom};
+      dragStart = null;
+      viewerStage.classList.remove("is-dragging");
+    } else if (activePointers.size === 1 && zoom > 1) {
+      const point = Array.from(activePointers.values())[0];
+      dragStart = {x:point.x, y:point.y, offsetX:offsetX, offsetY:offsetY};
+      pinchStart = null;
+      viewerStage.classList.add("is-dragging");
+    } else {
+      pinchStart = null;
+      dragStart = null;
+      swipeStart = null;
+      viewerStage.classList.remove("is-dragging");
+    }
+    if (swipe && event.type === "pointerup" && zoom === 1) {
+      const deltaX = swipe.endX - swipe.x;
+      const deltaY = swipe.endY - swipe.y;
+      if (Math.abs(deltaX) >= 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        stepPhoto(deltaX < 0 ? 1 : -1);
+      }
+    }
+  }
+
+  viewerStage.addEventListener("pointerup", finishPointer);
+  viewerStage.addEventListener("pointercancel", finishPointer);
+
 </script></body>
 </html>
